@@ -467,6 +467,10 @@ enum MsgId {
   MsgGoDrawAgreeResp = 2314;       // 围棋同意和棋响应
   MsgGoDrawDisagreeReq = 2315;     // 围棋拒绝和棋请求
   MsgGoDrawDisagreeResp = 2316;    // 围棋拒绝和棋响应
+  MsgGoCountingReq = 2317;         // 围棋申请数子请求
+  MsgGoCountingResp = 2318;        // 围棋申请数子响应
+  MsgGoCountingRespondReq = 2319;  // 围棋回应数子结果请求
+  MsgGoCountingRespondResp = 2320; // 围棋回应数子结果响应
 
   MsgGoMatchSuccessPush = 2350;    // 围棋匹配成功通知推送
   MsgGoRoomSnapshotPush = 2352;    // 围棋房间与棋盘全量快照推送
@@ -475,4 +479,6 @@ enum MsgId {
   MsgGoDrawOfferPush = 2358;       // 收到对手围棋求和请求推送
   MsgGoDrawResultPush = 2360;      // 围棋求和回应结果推送
   MsgGoPlayerStatusPush = 2362;    // 围棋对手在线状态变化推送
+  MsgGoCountingOfferPush = 2364;   // 围棋数子结果待确认推送
+  MsgGoCountingResultPush = 2366;  // 围棋数子回应结果推送
 }

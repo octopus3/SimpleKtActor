@@ -72,6 +72,12 @@ export function errorCodeText(code: number | null | undefined): string {
       return '已有待处理的求和申请'
     case E.GoDrawNoPending:
       return '当前无待处理的求和申请'
+    case E.GoCountingPending:
+      return '正在数子，请等待数子结果确认'
+    case E.GoCountingNoPending:
+      return '当前没有待确认的数子结果'
+    case E.GoCountingTooEarly:
+      return '对局手数太少，暂不能申请数子'
     case E.ChatEmptyContent:
       return '聊天内容不能为空'
     case E.ChatTooLong:

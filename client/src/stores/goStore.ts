@@ -28,9 +28,15 @@ export const useGoStore = defineStore('go', () => {
   const pendingDrawOfferBy = ref('')
   const incomingDrawOffer = ref<{ fromPlayerId: string; fromNickname: string } | null>(null)
   const finishData = ref<ProtoView<proto.IGoFinishPush> | null>(null)
+  // 服务端正在判定死子（申请数子或双方连续虚着后）
+  const countingComputing = ref(false)
+  // 待确认的数子结果
+  const countingOffer = ref<ProtoView<proto.IGoCountingOfferPush> | null>(null)
 
   const myRoomPlayer = computed(() => roomPlayers.value.find((p) => p.brief?.playerId === gameStore.myPlayerId) ?? null)
   const isMyTurn = computed(() => !roomFinished.value && !!myRoomPlayer.value && myRoomPlayer.value.color === currentTurn.value)
+  const countingInProgress = computed(() => countingComputing.value || !!countingOffer.value)
+  const needMyCountingConfirm = computed(() => !!countingOffer.value?.waitingPlayerIds?.includes(gameStore.myPlayerId))
 
   function send(msgId: proto.MsgId, body?: Uint8Array) {
     gameStore.sendProto(msgId, body)
@@ -72,6 +78,14 @@ export const useGoStore = defineStore('go', () => {
     incomingDrawOffer.value = null
   }
 
+  function requestCounting() {
+    send(proto.MsgId.MsgGoCountingReq, proto.GoCountingReq.encode({}).finish())
+  }
+
+  function respondCounting(accept: boolean) {
+    send(proto.MsgId.MsgGoCountingRespondReq, proto.GoCountingRespondReq.encode({ accept }).finish())
+  }
+
   function clearRoom() {
     roomId.value = ''
     roomPlayers.value = []
@@ -86,6 +100,8 @@ export const useGoStore = defineStore('go', () => {
     pendingDrawOfferBy.value = ''
     incomingDrawOffer.value = null
     finishData.value = null
+    countingComputing.value = false
+    countingOffer.value = null
   }
 
   function leaveFinishedRoom() {
@@ -120,6 +136,8 @@ export const useGoStore = defineStore('go', () => {
     whiteCaptured.value = snap.whiteCaptured || 0
     roomFinished.value = !!snap.finished
     pendingDrawOfferBy.value = snap.pendingDrawOfferBy || ''
+    countingComputing.value = !!snap.countingComputing
+    countingOffer.value = snap.pendingCounting ?? null
     gameStore.roomChats = snap.recentChats || []
     // 重连时若对手的求和仍待回应，恢复求和确认弹窗
     if (pendingDrawOfferBy.value && pendingDrawOfferBy.value !== gameStore.myPlayerId) {
@@ -150,6 +168,12 @@ export const useGoStore = defineStore('go', () => {
     // 任意一手都会让未回应的求和失效
     pendingDrawOfferBy.value = ''
     incomingDrawOffer.value = null
+    // 双方连续各虚着一次，服务端随即进入数子判定
+    if (consecutivePasses.value >= 2 && currentTurn.value === proto.GoPieceColor.GoEmpty) {
+      countingComputing.value = !countingOffer.value
+      gameStore.showToast('双方连续虚着，正在判定死子并数子...')
+      return
+    }
     if (move?.isPass && move.playerId !== gameStore.myPlayerId && !roomFinished.value) {
       gameStore.showToast('对手选择了虚着（停一手）')
     }
@@ -162,6 +186,7 @@ export const useGoStore = defineStore('go', () => {
     [proto.MsgId.MsgGoResignResp]: proto.GoResignResp,
     [proto.MsgId.MsgGoDrawAgreeResp]: proto.GoDrawAgreeResp,
     [proto.MsgId.MsgGoDrawDisagreeResp]: proto.GoDrawDisagreeResp,
+    [proto.MsgId.MsgGoCountingRespondResp]: proto.GoCountingRespondResp,
   }
 
   gameStore.registerResetListener(resetAll)
@@ -245,12 +270,43 @@ export const useGoStore = defineStore('go', () => {
         }
         break
       }
+      case proto.MsgId.MsgGoCountingResp: {
+        const resp = decodeView(proto.GoCountingResp, body)
+        if (resp.code !== proto.ErrorCode.ErrOk) {
+          gameStore.showToast(errorCodeText(resp.code), true)
+          return
+        }
+        // 未接入引擎时判定极快，结果推送可能先于本回包到达
+        if (!countingOffer.value && !roomFinished.value) {
+          countingComputing.value = true
+        }
+        gameStore.showToast('已申请数子，正在判定死子...')
+        break
+      }
+      case proto.MsgId.MsgGoCountingOfferPush: {
+        countingComputing.value = false
+        countingOffer.value = decodeView(proto.GoCountingOfferPush, body)
+        break
+      }
+      case proto.MsgId.MsgGoCountingResultPush: {
+        const push = decodeView(proto.GoCountingResultPush, body)
+        countingComputing.value = false
+        countingOffer.value = null
+        if (!push.accepted) {
+          currentTurn.value = push.nextTurn ?? proto.GoPieceColor.GoEmpty
+          consecutivePasses.value = 0
+          gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已拒绝数子结果，继续对局' : '对手拒绝了数子结果，继续对局')
+        }
+        break
+      }
       case proto.MsgId.MsgGoFinishPush: {
         const push = decodeView(proto.GoFinishPush, body)
         roomFinished.value = true
         currentTurn.value = proto.GoPieceColor.GoEmpty
         pendingDrawOfferBy.value = ''
         incomingDrawOffer.value = null
+        countingComputing.value = false
+        countingOffer.value = null
         finishData.value = push
         break
       }
@@ -282,8 +338,12 @@ export const useGoStore = defineStore('go', () => {
     pendingDrawOfferBy,
     incomingDrawOffer,
     finishData,
+    countingComputing,
+    countingOffer,
     myRoomPlayer,
     isMyTurn,
+    countingInProgress,
+    needMyCountingConfirm,
     startMatch,
     cancelMatch,
     makeMove,
@@ -291,6 +351,8 @@ export const useGoStore = defineStore('go', () => {
     resign,
     offerDraw,
     respondDraw,
+    requestCounting,
+    respondCounting,
     leaveFinishedRoom,
   }
 })

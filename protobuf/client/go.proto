@@ -70,6 +70,21 @@ message GoDrawDisagreeResp {
   ErrorCode code = 1; // 错误码（ErrOk 表示拒绝和棋成功）
 }
 
+// 围棋申请数子（服务端判定死子后按中国规则数子，结果经 GoCountingOfferPush 下发待对手确认）
+message GoCountingReq {
+}
+message GoCountingResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示已开始判定死子）
+}
+
+// 围棋回应数子结果
+message GoCountingRespondReq {
+  bool accept = 1; // 是否同意数子结果（同意则终局，拒绝则继续对局）
+}
+message GoCountingRespondResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示回应成功）
+}
+
 // 围棋匹配成功推送
 message GoMatchSuccessPush {
   int64 roomId = 1;        // 分配的对局房间 ID
@@ -80,19 +95,21 @@ message GoMatchSuccessPush {
 
 // 围棋全量房间快照推送（进房与断线重连恢复使用）
 message GoRoomSnapshotPush {
-  int64 roomId = 1;                      // 对局房间 ID
-  int32 boardSize = 2;                   // 棋盘尺寸（默认 19）
-  repeated GoRoomPlayerInfo players = 3; // 双方玩家信息列表（黑白双方）
-  repeated int32 board = 4;              // 长度为 boardSize*boardSize 的棋盘数组，索引 y*boardSize+x 存储 GoPieceColor 枚举值
-  GoPieceColor currentTurn = 5;          // 当前轮到落子的颜色
-  GoMoveRecord lastMove = 6;             // 最后一手落子/虚着记录（开局尚未落子时为空）
-  int32 totalSteps = 7;                  // 当前已落子总步数
-  int32 consecutivePasses = 8;           // 连续虚着次数（达到 2 次触发终局数目）
-  int32 blackCaptured = 9;               // 黑方累计提子数
-  int32 whiteCaptured = 10;              // 白方累计提子数
-  bool finished = 11;                    // 对局是否已结束
-  int64 pendingDrawOfferBy = 12;         // 待回应的求和发起方玩家 ID（无待处理求和时为 0）
-  repeated ChatMessage recentChats = 13; // 房间内近期聊天记录（最多 50 条）
+  int64 roomId = 1;                         // 对局房间 ID
+  int32 boardSize = 2;                      // 棋盘尺寸（默认 19）
+  repeated GoRoomPlayerInfo players = 3;    // 双方玩家信息列表（黑白双方）
+  repeated int32 board = 4;                 // 长度为 boardSize*boardSize 的棋盘数组，索引 y*boardSize+x 存储 GoPieceColor 枚举值
+  GoPieceColor currentTurn = 5;             // 当前轮到落子的颜色（数子判定与确认期间为 GoEmpty）
+  GoMoveRecord lastMove = 6;                // 最后一手落子/虚着记录（开局尚未落子时为空）
+  int32 totalSteps = 7;                     // 当前已落子总步数
+  int32 consecutivePasses = 8;              // 连续虚着次数（达到 2 次触发数子）
+  int32 blackCaptured = 9;                  // 黑方累计提子数
+  int32 whiteCaptured = 10;                 // 白方累计提子数
+  bool finished = 11;                       // 对局是否已结束
+  int64 pendingDrawOfferBy = 12;            // 待回应的求和发起方玩家 ID（无待处理求和时为 0）
+  repeated ChatMessage recentChats = 13;    // 房间内近期聊天记录（最多 50 条）
+  bool countingComputing = 14;              // 是否正在判定死子（判定期间双方暂停落子）
+  GoCountingOfferPush pendingCounting = 15; // 待确认的数子结果（无待确认数子时为空）
 }
 
 // 围棋落子/虚着广播推送
@@ -127,15 +144,34 @@ message GoPlayerStatusPush {
   bool online = 3;    // 当前是否在线
 }
 
+// 围棋数子结果待确认推送（申请数子或双方连续虚着后下发，部分玩家确认后会再次推送最新待确认名单）
+message GoCountingOfferPush {
+  int64 roomId = 1;                    // 对局房间 ID
+  int64 requesterId = 2;               // 申请数子的玩家 ID（双方连续虚着触发时为 0）
+  repeated int32 deadStones = 3;       // 判定为死子的棋子索引列表（y*boardSize+x）
+  int32 blackScore = 4;                // 黑方数子得分（中国规则子+空，10 倍定点数）
+  int32 whiteScore = 5;                // 白方数子得分（含贴目，10 倍定点数）
+  repeated int64 waitingPlayerIds = 6; // 尚未确认的玩家 ID 列表
+}
+
+// 围棋数子回应结果推送
+message GoCountingResultPush {
+  int64 roomId = 1;          // 对局房间 ID
+  bool accepted = 2;         // 是否全部同意（同意后紧接着下发 GoFinishPush）
+  int64 responderId = 3;     // 最后回应的玩家 ID
+  GoPieceColor nextTurn = 4; // 拒绝后继续对局轮到落子的颜色（同意时为 GoEmpty）
+}
+
 // 围棋对局结束结算推送
 message GoFinishPush {
-  int64 roomId = 1;                  // 对局房间 ID
-  GoFinishReason reason = 2;         // 终局原因
-  int64 winnerPlayerId = 3;          // 胜方玩家 ID（和棋时为 0）
-  GoPieceColor winnerColor = 4;      // 胜方执子颜色（和棋时为 GoEmpty）
-  int32 blackScore = 5;              // 黑方数目得分（子+空，10 倍定点数以支持半目，如 1850=185.0）
-  int32 whiteScore = 6;              // 白方数目得分（含贴目，10 倍定点数）
+  int64 roomId = 1;                    // 对局房间 ID
+  GoFinishReason reason = 2;           // 终局原因
+  int64 winnerPlayerId = 3;            // 胜方玩家 ID（和棋时为 0）
+  GoPieceColor winnerColor = 4;        // 胜方执子颜色（和棋时为 GoEmpty）
+  int32 blackScore = 5;                // 黑方数目得分（子+空，10 倍定点数以支持半目，如 1850=185.0）
+  int32 whiteScore = 6;                // 白方数目得分（含贴目，10 倍定点数）
   repeated GoPlayerSettle settles = 7; // 双方积分与豆子结算明细
+  repeated int32 deadStones = 8;       // 数子终局时判定的死子索引列表
 }
 
 //////////下面是一些结构//////////
@@ -150,7 +186,7 @@ enum GoPieceColor {
 // 围棋终局原因枚举
 enum GoFinishReason {
   GoFinishUnknown = 0; // 未知
-  GoFinishCount = 1;   // 双方连续虚着数目终局
+  GoFinishCount = 1;   // 双方确认数子结果后按中国规则数子终局
   GoFinishResign = 2;  // 一方认输
   GoFinishDraw = 3;    // 双方协议和棋
 }

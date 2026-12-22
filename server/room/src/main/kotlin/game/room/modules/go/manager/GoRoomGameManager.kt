@@ -54,7 +54,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
  */
 object GoRoomGameManager : IService {
     // 白方贴目（10 倍定点数，75 = 7.5 目，半目保证数子不会平局）
-    private const val KOMI_TENTHS = 75
+    const val KOMI_TENTHS = 75
 
     // 支持的棋盘尺寸
     private val supportedBoardSizeSet = setOf(9, 13, 19)
@@ -67,6 +67,9 @@ object GoRoomGameManager : IService {
 
     private val goAiManager: GoAiManager
         get() = SingletonFactory.getInst(GoAiManager::class.java)
+
+    private val goCountingManager: GoCountingManager
+        get() = SingletonFactory.getInst(GoCountingManager::class.java)
 
     // 模块日志
     private val logger = KotlinLogging.logger {}
@@ -153,6 +156,9 @@ object GoRoomGameManager : IService {
         if (state.finished) {
             return GoMoveResp.newBuilder().setCode(ErrorCode.GoGameAlreadyFinished).build()
         }
+        if (state.isCountingInProgress()) {
+            return GoMoveResp.newBuilder().setCode(ErrorCode.GoCountingPending).build()
+        }
         val roomPlayer = state.playerId2RoomPlayerStateMap[playerId]
             ?: return GoMoveResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
         if (roomPlayer.color != state.currentTurn) {
@@ -172,12 +178,15 @@ object GoRoomGameManager : IService {
     }
 
     /*
-     功能：处理虚着，双方连续虚着时按中国规则数子终局。
+     功能：处理虚着，双方连续各虚着一次时进入数子流程（判定死子后按中国规则数子，待双方确认）。
      */
     fun handleGoPass(actor: GoRoomActor, playerId: Long): GoPassResp {
         val state = actor.state
         if (state.finished) {
             return GoPassResp.newBuilder().setCode(ErrorCode.GoGameAlreadyFinished).build()
+        }
+        if (state.isCountingInProgress()) {
+            return GoPassResp.newBuilder().setCode(ErrorCode.GoCountingPending).build()
         }
         val roomPlayer = state.playerId2RoomPlayerStateMap[playerId]
             ?: return GoPassResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
@@ -187,23 +196,16 @@ object GoRoomGameManager : IService {
 
         state.board.pass(roomPlayer.color, playerId)
         state.pendingDrawOfferBy = null
-        val countFinished = state.board.consecutivePasses >= 2
-        state.currentTurn = if (countFinished) {
+        val countingTriggered = state.board.consecutivePasses >= 2
+        state.currentTurn = if (countingTriggered) {
             GoPieceColor.GoEmpty
         } else {
             opponentColor(roomPlayer.color)
         }
         broadcastMove(state, emptyList())
 
-        if (countFinished) {
-            val areaScore = state.board.countAreaScore(KOMI_TENTHS)
-            val winnerColor = if (areaScore.blackScore > areaScore.whiteScore) {
-                GoPieceColor.GoBlack
-            } else {
-                GoPieceColor.GoWhite
-            }
-            val winner = state.playerId2RoomPlayerStateMap.values.firstOrNull { it.color == winnerColor }
-            finishGame(actor, winner, GoFinishReason.GoFinishCount, areaScore)
+        if (countingTriggered) {
+            goCountingManager.startCounting(state, requesterId = 0L, resumeTurn = opponentColor(roomPlayer.color))
         } else {
             goAiManager.scheduleAiTurnIfNeeded(state, KOMI_TENTHS / 10.0)
         }
@@ -234,6 +236,9 @@ object GoRoomGameManager : IService {
         }
         val roomPlayer = state.playerId2RoomPlayerStateMap[playerId]
             ?: return GoDrawResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        if (state.isCountingInProgress()) {
+            return GoDrawResp.newBuilder().setCode(ErrorCode.GoCountingPending).build()
+        }
         if (state.pendingDrawOfferBy != null) {
             return GoDrawResp.newBuilder().setCode(ErrorCode.GoDrawAlreadyPending).build()
         }
@@ -241,7 +246,8 @@ object GoRoomGameManager : IService {
         state.pendingDrawOfferBy = playerId
         val opponent = state.opponentOf(playerId)
         if (opponent != null && opponent.isAi) {
-            goAiManager.scheduleAiDeclineDraw(state.roomId, opponent.playerId)
+            val shouldAccept = state.board.totalSteps >= GoAiManager.AI_AUTO_ACCEPT_MIN_STEPS
+            goAiManager.scheduleAiRespondDraw(state.roomId, opponent.playerId, shouldAccept)
             return GoDrawResp.newBuilder().setCode(ErrorCode.ErrOk).build()
         }
         if (opponent != null && opponent.online) {
@@ -349,13 +355,14 @@ object GoRoomGameManager : IService {
     }
 
     /*
-     功能：结束围棋对局，关闭房间 Actor 后再回调 Game 结算，避免两个 Actor 相互等待。
+     功能：结束围棋对局，关闭房间 Actor 后再回调 Game 结算，避免两个 Actor 相互等待（数子终局时附带死子列表）。
      */
-    private fun finishGame(
+    fun finishGame(
         actor: GoRoomActor,
         winner: GoRoomPlayerState?,
         reason: GoFinishReason,
         areaScore: GoAreaScore?,
+        deadIndexList: List<Int> = emptyList(),
     ) {
         val state = actor.state
         if (state.finished) {
@@ -363,9 +370,11 @@ object GoRoomGameManager : IService {
         }
         state.finished = true
         state.pendingDrawOfferBy = null
+        state.countingComputing = false
+        state.pendingCounting = null
         state.currentTurn = GoPieceColor.GoEmpty
         actor.onClose {
-            settleFinishedRoom(state, winner, reason, areaScore)
+            settleFinishedRoom(state, winner, reason, areaScore, deadIndexList)
         }
         actor.close()
     }
@@ -378,6 +387,7 @@ object GoRoomGameManager : IService {
         winner: GoRoomPlayerState?,
         reason: GoFinishReason,
         areaScore: GoAreaScore?,
+        deadIndexList: List<Int>,
     ) {
         Cluster.postCenter { stub ->
             stub.goRoomFinished(
@@ -449,6 +459,7 @@ object GoRoomGameManager : IService {
             .setWinnerPlayerId(winnerPlayerId)
             .setWinnerColor(winnerColor)
             .addAllSettles(settleList)
+            .addAllDeadStones(deadIndexList)
         if (areaScore != null) {
             finishPushBuilder.setBlackScore(areaScore.blackScore).setWhiteScore(areaScore.whiteScore)
         }
@@ -508,9 +519,14 @@ object GoRoomGameManager : IService {
             .setFinished(state.finished)
             .setPendingDrawOfferBy(state.pendingDrawOfferBy ?: 0L)
             .addAllRecentChats(state.recentChats)
+            .setCountingComputing(state.countingComputing)
         val lastMoveRecord = board.lastMove
         if (lastMoveRecord != null) {
             snapshotBuilder.setLastMove(lastMoveRecord)
+        }
+        val countingProposal = state.pendingCounting
+        if (countingProposal != null) {
+            snapshotBuilder.setPendingCounting(goCountingManager.buildCountingOfferPush(state, countingProposal))
         }
         return snapshotBuilder.build()
     }
@@ -523,7 +539,10 @@ object GoRoomGameManager : IService {
         }
     }
 
-    private fun broadcastToOnlinePlayers(state: GoRoomActorState, message: Message) {
+    /*
+     功能：向房间内所有在线真人玩家推送消息。
+     */
+    fun broadcastToOnlinePlayers(state: GoRoomActorState, message: Message) {
         for (roomPlayer in state.playerId2RoomPlayerStateMap.values) {
             if (roomPlayer.online) {
                 postGamePushToPlayer(roomPlayer, message)

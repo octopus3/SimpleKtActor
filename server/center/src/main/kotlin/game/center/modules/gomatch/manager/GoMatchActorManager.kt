@@ -60,17 +60,37 @@ object GoMatchActorManager : IService {
     // AI 棋手的固定玩家 ID（负数，不与真人冲突，也不登记房间路由）
     private const val AI_PLAYER_ID = -1L
 
-    // KataGo humanSLProfile 与显示段位
+    // KataGo humanSLProfile 列表（内部随机实力，不对外展示段位）
     private val AI_PROFILE_LIST = listOf(
-        "rank_20k" to "业余20级",
-        "rank_15k" to "业余15级",
-        "rank_10k" to "业余10级",
-        "rank_5k" to "业余5级",
-        "rank_1k" to "业余1级",
-        "rank_1d" to "业余1段",
-        "rank_3d" to "业余3段",
-        "rank_5d" to "业余5段",
-        "rank_9d" to "业余9段",
+        "rank_20k",
+        "rank_15k",
+        "rank_10k",
+        "rank_5k",
+        "rank_1k",
+        "rank_1d",
+        "rank_3d",
+        "rank_5d",
+        "rank_9d",
+    )
+
+    // 拟人化昵称池，避免暴露 AI 身份与段位
+    private val AI_NICKNAME_LIST = listOf(
+        "莫妮卡",
+        "林深见鹿",
+        "青衫客",
+        "苏晚晴",
+        "顾言",
+        "阿泽",
+        "南风知我意",
+        "沈墨",
+        "小橘子",
+        "程景行",
+        "白露",
+        "陆川",
+        "温酒",
+        "季风",
+        "许清欢",
+        "陈默",
     )
 
     private val actorManagerService: ActorManagerService
@@ -257,12 +277,13 @@ object GoMatchActorManager : IService {
         }
         state.playerId2MatchEntryMap.remove(request.playerId)
 
-        val (aiProfile, aiRankName) = AI_PROFILE_LIST.random()
+        val aiProfile = AI_PROFILE_LIST.random()
+        val aiNickname = AI_NICKNAME_LIST.random()
         val aiPlayerInit = GoRoomPlayerInit.newBuilder()
             .setBrief(
                 PlayerBrief.newBuilder()
                     .setPlayerId(AI_PLAYER_ID)
-                    .setNickname("KataGo·$aiRankName")
+                    .setNickname(aiNickname)
                     .setOnline(true)
                     .build(),
             )

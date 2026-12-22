@@ -125,14 +125,25 @@ class GoBoard(val boardSize: Int) {
     }
 
     /*
-     功能：按中国规则数子（活子 + 只被单色包围的空点），返回黑白双方 10 倍定点得分，白方已含贴目。
+     功能：拒绝数子后继续对局时清零连续虚着次数，双方需重新各虚着一次才再次触发数子。
      */
-    fun countAreaScore(komiTenths: Int): GoAreaScore {
+    fun resetConsecutivePasses() {
+        consecutivePasses = 0
+    }
+
+    /*
+     功能：按中国规则数子（先提掉死子，再计活子 + 只被单色包围的空点），返回黑白双方 10 倍定点得分，白方已含贴目。
+     */
+    fun countAreaScore(komiTenths: Int, deadIndexSet: Set<Int> = emptySet()): GoAreaScore {
+        val countingCells = cells.copyOf()
+        for (deadIndex in deadIndexSet) {
+            countingCells[deadIndex] = GoPieceColor.GoEmpty.number
+        }
         var blackPoints = 0
         var whitePoints = 0
-        val visited = BooleanArray(cells.size)
-        for (index in cells.indices) {
-            when (cells[index]) {
+        val visited = BooleanArray(countingCells.size)
+        for (index in countingCells.indices) {
+            when (countingCells[index]) {
                 GoPieceColor.GoBlack.number -> {
                     blackPoints++
                 }
@@ -141,9 +152,9 @@ class GoBoard(val boardSize: Int) {
                 }
                 else -> {
                     if (!visited[index]) {
-                        val emptyRegion = collectEmptyRegion(index, visited)
+                        val emptyRegion = collectEmptyRegion(countingCells, index, visited)
                         val borderColorSet = emptyRegion.flatMap { neighborsOf(it) }
-                            .map { cells[it] }
+                            .map { countingCells[it] }
                             .filter { it != GoPieceColor.GoEmpty.number }
                             .toSet()
                         if (borderColorSet == setOf(GoPieceColor.GoBlack.number)) {
@@ -255,7 +266,7 @@ class GoBoard(val boardSize: Int) {
         }
     }
 
-    private fun collectEmptyRegion(startIndex: Int, visited: BooleanArray): List<Int> {
+    private fun collectEmptyRegion(countingCells: IntArray, startIndex: Int, visited: BooleanArray): List<Int> {
         val regionIndexList = mutableListOf<Int>()
         val pendingIndexDeque = ArrayDeque<Int>()
         visited[startIndex] = true
@@ -264,7 +275,7 @@ class GoBoard(val boardSize: Int) {
             val currentIndex = pendingIndexDeque.removeFirst()
             regionIndexList.add(currentIndex)
             for (neighborIndex in neighborsOf(currentIndex)) {
-                if (!visited[neighborIndex] && cells[neighborIndex] == GoPieceColor.GoEmpty.number) {
+                if (!visited[neighborIndex] && countingCells[neighborIndex] == GoPieceColor.GoEmpty.number) {
                     visited[neighborIndex] = true
                     pendingIndexDeque.addLast(neighborIndex)
                 }

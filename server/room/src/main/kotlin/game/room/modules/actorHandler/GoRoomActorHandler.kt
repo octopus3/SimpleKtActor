@@ -12,6 +12,12 @@ import game.rpc.proto.GoRoomChatHistoryAnswer
 import game.rpc.proto.GoRoomChatHistoryAsk
 import game.rpc.proto.GoRoomChatSendAnswer
 import game.rpc.proto.GoRoomChatSendAsk
+import game.rpc.proto.GoRoomCountingAnswer
+import game.rpc.proto.GoRoomCountingAsk
+import game.rpc.proto.GoRoomCountingReadyAnswer
+import game.rpc.proto.GoRoomCountingReadyAsk
+import game.rpc.proto.GoRoomCountingRespondAnswer
+import game.rpc.proto.GoRoomCountingRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -96,6 +102,18 @@ class GoRoomActorHandler : IActorHandler {
                 GoRoomDrawDisagreeAnswer.newBuilder().setResponse(response).build()
             }
 
+            //功能：（Game.PlayerActor -> Room.GoRoomActor）申请数子，暂停落子并异步判定死子。
+            protoRequest<GoRoomCountingAsk, GoRoomCountingAnswer> { actor ->
+                val response = goRoomService.handleGoCounting(actor, playerId)
+                GoRoomCountingAnswer.newBuilder().setResponse(response).build()
+            }
+
+            //功能：（Game.PlayerActor -> Room.GoRoomActor）同意或拒绝数子结果，全部同意则数子终局。
+            protoRequest<GoRoomCountingRespondAsk, GoRoomCountingRespondAnswer> { actor ->
+                val response = goRoomService.handleGoCountingRespond(actor, playerId, request)
+                GoRoomCountingRespondAnswer.newBuilder().setResponse(response).build()
+            }
+
             /*******************非玩家请求*******************/
 
             //功能：（Center.GoMatchActor -> Room.GoRoomActor）创建围棋对局 Actor，初始化棋盘、双方玩家和执子颜色。
@@ -122,6 +140,11 @@ class GoRoomActorHandler : IActorHandler {
             //功能：（Room.GoAiManager KataGo 思考完成 -> Room.GoRoomActor）执行人机棋手的一手落子或虚着。
             protoRequest<GoRoomAiActAsk, GoRoomAiActAnswer> { actor ->
                 goRoomService.handleGoRoomAiAct(actor, this)
+            }
+
+            //功能：（Room.GoCountingManager KataGo 死子判定完成 -> Room.GoRoomActor）按中国规则数子并推送待确认结果。
+            protoRequest<GoRoomCountingReadyAsk, GoRoomCountingReadyAnswer> { actor ->
+                goRoomService.handleGoRoomCountingReady(actor, this)
             }
         }
     }

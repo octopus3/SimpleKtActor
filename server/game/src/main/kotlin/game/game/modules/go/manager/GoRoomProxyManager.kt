@@ -11,6 +11,9 @@ import game.proto.ChatSendReq
 import game.proto.ChatSendResp
 import game.proto.ErrorCode
 import game.proto.GameType
+import game.proto.GoCountingResp
+import game.proto.GoCountingRespondReq
+import game.proto.GoCountingRespondResp
 import game.proto.GoDrawAgreeResp
 import game.proto.GoDrawDisagreeResp
 import game.proto.GoDrawResp
@@ -20,6 +23,8 @@ import game.proto.GoPassResp
 import game.proto.GoResignResp
 import game.rpc.proto.GoRoomChatHistoryAsk
 import game.rpc.proto.GoRoomChatSendAsk
+import game.rpc.proto.GoRoomCountingAsk
+import game.rpc.proto.GoRoomCountingRespondAsk
 import game.rpc.proto.GoRoomDrawAgreeAsk
 import game.rpc.proto.GoRoomDrawDisagreeAsk
 import game.rpc.proto.GoRoomDrawOfferAsk
@@ -123,6 +128,37 @@ object GoRoomProxyManager : IService {
                     .build(),
             )
         }?.response ?: GoDrawDisagreeResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        playerService.postToClient(player, response)
+    }
+
+    /*
+     功能：转发申请数子请求至当前围棋房间。
+     */
+    suspend fun handleGoCounting(player: Player) {
+        val response = callCurrentGoRoom(player) { roomId ->
+            goCounting(
+                GoRoomCountingAsk.newBuilder()
+                    .setPlayerId(player.playerId)
+                    .setRoomId(roomId)
+                    .build(),
+            )
+        }?.response ?: GoCountingResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        playerService.postToClient(player, response)
+    }
+
+    /*
+     功能：转发同意或拒绝数子结果请求至当前围棋房间。
+     */
+    suspend fun handleGoCountingRespond(player: Player, request: GoCountingRespondReq) {
+        val response = callCurrentGoRoom(player) { roomId ->
+            goCountingRespond(
+                GoRoomCountingRespondAsk.newBuilder()
+                    .setPlayerId(player.playerId)
+                    .setRoomId(roomId)
+                    .setRequest(request)
+                    .build(),
+            )
+        }?.response ?: GoCountingRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
         playerService.postToClient(player, response)
     }
 

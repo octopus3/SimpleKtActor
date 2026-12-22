@@ -8,13 +8,13 @@ import game.common.service.IService
 import game.common.service.SingletonFactory
 import game.proto.ErrorCode
 import game.proto.GoMoveReq
-import game.proto.GoPieceColor
 import game.room.modules.go.actor.GoRoomActor
 import game.room.modules.go.actor.GoRoomActorId
 import game.room.modules.go.actor.GoRoomActorState
 import game.room.modules.go.model.GoAiMoveQuery
 import game.rpc.proto.GoRoomAiActAnswer
 import game.rpc.proto.GoRoomAiActAsk
+import game.rpc.proto.GoRoomDrawAgreeAsk
 import game.rpc.proto.GoRoomDrawDisagreeAsk
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CoroutineScope
@@ -26,12 +26,15 @@ import kotlin.random.Random
  功能：围棋 KataGo 人机棋手调度管理器：轮到 AI 时在 Actor 外异步思考，结果回投房间 Actor 串行落子，引擎不可用时随机合法着兜底。
  */
 object GoAiManager : IService {
+    // AI 自动同意求和与申请数子的最少手数门槛
+    const val AI_AUTO_ACCEPT_MIN_STEPS = 100
+
     // AI 每手最短思考展示时间区间（毫秒），避免秒下显得生硬
     private const val MIN_THINK_MILLIS = 600L
     private const val MAX_THINK_MILLIS = 1500L
 
-    // AI 收到求和后延迟多久拒绝
-    private const val DECLINE_DRAW_DELAY_MILLIS = 1000L
+    // AI 收到求和后延迟多久回应
+    private const val RESPOND_DRAW_DELAY_MILLIS = 1000L
 
     private val actorManagerService: ActorManagerService
         get() = SingletonFactory.getInst(ActorManagerService::class.java)
@@ -55,20 +58,11 @@ object GoAiManager : IService {
             ?: return
 
         val board = state.board
-        val gtpMoveList = board.moveRecords.map { moveRecord ->
-            val gtpColor = if (moveRecord.color == GoPieceColor.GoBlack) "B" else "W"
-            val gtpCoordinate = if (moveRecord.isPass) {
-                "pass"
-            } else {
-                kataGoEngineManager.toGtpCoordinate(moveRecord.x, moveRecord.y, board.boardSize)
-            }
-            gtpColor to gtpCoordinate
-        }
         val aiMoveQuery = GoAiMoveQuery(
             boardSize = board.boardSize,
             komi = komi,
             aiProfile = aiPlayer.aiProfile,
-            gtpMoveList = gtpMoveList,
+            gtpMoveList = kataGoEngineManager.buildGtpMoveList(board),
             opponentJustPassed = board.lastMove?.isPass == true,
         )
         val roomId = state.roomId
@@ -98,20 +92,25 @@ object GoAiManager : IService {
     }
 
     /*
-     功能：AI 一律拒绝求和；稍作延迟后以 AI 身份回投拒绝请求，保证玩家先收到求和受理回包再收到拒绝结果。
+     功能：AI 回应求和：达到手数门槛后自动同意，否则拒绝；稍作延迟后以 AI 身份回投，保证玩家先收到求和受理回包再收到结果。
      */
-    fun scheduleAiDeclineDraw(roomId: Long, aiPlayerId: Long) {
+    fun scheduleAiRespondDraw(roomId: Long, aiPlayerId: Long, accept: Boolean) {
         CoroutineScope(Dispatcher.Scheduler).launch(
-            CallOriginContext(CallOrigin.formatComponent("GoAiManager.declineDraw")),
+            CallOriginContext(CallOrigin.formatComponent("GoAiManager.respondDraw")),
         ) {
-            delay(DECLINE_DRAW_DELAY_MILLIS)
-            actorManagerService.postProto(
-                GoRoomActorId(roomId),
+            delay(RESPOND_DRAW_DELAY_MILLIS)
+            val drawRespondAsk = if (accept) {
+                GoRoomDrawAgreeAsk.newBuilder()
+                    .setRoomId(roomId)
+                    .setPlayerId(aiPlayerId)
+                    .build()
+            } else {
                 GoRoomDrawDisagreeAsk.newBuilder()
                     .setRoomId(roomId)
                     .setPlayerId(aiPlayerId)
-                    .build(),
-            )
+                    .build()
+            }
+            actorManagerService.postProto(GoRoomActorId(roomId), drawRespondAsk)
         }
     }
 

@@ -5,6 +5,9 @@ import game.common.service.SingletonFactory
 import game.proto.ChatHistoryResp
 import game.proto.ChatSendReq
 import game.proto.ChatSendResp
+import game.proto.GoCountingResp
+import game.proto.GoCountingRespondReq
+import game.proto.GoCountingRespondResp
 import game.proto.GoDrawAgreeResp
 import game.proto.GoDrawDisagreeResp
 import game.proto.GoDrawResp
@@ -15,6 +18,7 @@ import game.proto.GoResignResp
 import game.room.modules.go.actor.GoRoomActor
 import game.room.modules.go.actor.GoRoomActorState
 import game.room.modules.go.manager.GoAiManager
+import game.room.modules.go.manager.GoCountingManager
 import game.room.modules.go.manager.GoRoomActorManager
 import game.room.modules.go.manager.GoRoomGameManager
 import game.rpc.proto.GoRoomAiActAnswer
@@ -23,6 +27,12 @@ import game.rpc.proto.GoRoomChatHistoryAnswer
 import game.rpc.proto.GoRoomChatHistoryAsk
 import game.rpc.proto.GoRoomChatSendAnswer
 import game.rpc.proto.GoRoomChatSendAsk
+import game.rpc.proto.GoRoomCountingAnswer
+import game.rpc.proto.GoRoomCountingAsk
+import game.rpc.proto.GoRoomCountingReadyAnswer
+import game.rpc.proto.GoRoomCountingReadyAsk
+import game.rpc.proto.GoRoomCountingRespondAnswer
+import game.rpc.proto.GoRoomCountingRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -54,6 +64,9 @@ object GoRoomService : IService {
 
     private val goAiManager: GoAiManager
         get() = SingletonFactory.getInst(GoAiManager::class.java)
+
+    private val goCountingManager: GoCountingManager
+        get() = SingletonFactory.getInst(GoCountingManager::class.java)
 
     /*
      功能：创建纯内存围棋对局房间。
@@ -116,6 +129,20 @@ object GoRoomService : IService {
      */
     suspend fun callGoRoomActorDrawDisagree(request: GoRoomDrawDisagreeAsk): GoRoomDrawDisagreeAnswer {
         return goRoomActorManager.callGoRoomActorDrawDisagree(request)
+    }
+
+    /*
+     功能：将申请数子交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorCounting(request: GoRoomCountingAsk): GoRoomCountingAnswer {
+        return goRoomActorManager.callGoRoomActorCounting(request)
+    }
+
+    /*
+     功能：将回应数子结果交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorCountingRespond(request: GoRoomCountingRespondAsk): GoRoomCountingRespondAnswer {
+        return goRoomActorManager.callGoRoomActorCountingRespond(request)
     }
 
     /*
@@ -228,5 +255,26 @@ object GoRoomService : IService {
      */
     fun handleGoRoomAiAct(actor: GoRoomActor, request: GoRoomAiActAsk): GoRoomAiActAnswer {
         return goAiManager.handleGoRoomAiAct(actor, request)
+    }
+
+    /*
+     功能：处理玩家申请数子，校验后暂停落子并异步判定死子。
+     */
+    fun handleGoCounting(actor: GoRoomActor, playerId: Long): GoCountingResp {
+        return goCountingManager.handleGoCounting(actor, playerId)
+    }
+
+    /*
+     功能：处理玩家同意或拒绝数子结果，全部同意则按中国规则数子终局。
+     */
+    fun handleGoCountingRespond(actor: GoRoomActor, playerId: Long, request: GoCountingRespondReq): GoCountingRespondResp {
+        return goCountingManager.handleGoCountingRespond(actor, playerId, request.accept)
+    }
+
+    /*
+     功能：死子判定完成后生成待确认的数子结果（对手为 AI 时直接终局）。
+     */
+    fun handleGoRoomCountingReady(actor: GoRoomActor, request: GoRoomCountingReadyAsk): GoRoomCountingReadyAnswer {
+        return goCountingManager.handleGoRoomCountingReady(actor, request)
     }
 }

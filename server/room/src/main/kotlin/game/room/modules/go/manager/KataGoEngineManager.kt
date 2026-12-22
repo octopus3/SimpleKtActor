@@ -1,8 +1,10 @@
 package game.room.modules.go.manager
 
 import game.common.service.IService
+import game.proto.GoPieceColor
 import game.room.modules.go.model.GoAiMoveQuery
 import game.room.modules.go.model.GoAiMoveResult
+import game.room.modules.go.model.GoBoard
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +19,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -43,6 +46,9 @@ object KataGoEngineManager : IService {
 
     // 人类策略中低于该概率的点不参与抽样，过滤噪声
     private const val HUMAN_POLICY_MIN_PROB = 0.001
+
+    // 判定死子时的搜索量（比落子查询多，归属判断更稳定）
+    private const val OWNERSHIP_MAX_VISITS = 200
 
     private val logger = KotlinLogging.logger {}
 
@@ -85,12 +91,64 @@ object KataGoEngineManager : IService {
      功能：查询 AI 在给定局面的下一手；引擎未配置、未启动或超时返回 null，由调用方兜底。
      */
     suspend fun queryAiMove(query: GoAiMoveQuery): GoAiMoveResult? {
+        val response = sendQuery { requestId ->
+            buildQueryJson(requestId, query.boardSize, query.komi, query.gtpMoveList, readMaxVisits()) {
+                if (hasHumanModel && query.aiProfile.isNotEmpty()) {
+                    put("includePolicy", true)
+                    put(
+                        "overrideSettings",
+                        buildJsonObject {
+                            put("humanSLProfile", query.aiProfile)
+                        },
+                    )
+                }
+            }
+        } ?: return null
+        return chooseMove(response, query)
+    }
+
+    /*
+     功能：查询当前局面每个点的归属（ownership，按黑方视角，+1 属黑、-1 属白），用于数子前判定死子；引擎不可用返回 null。
+     */
+    suspend fun queryOwnership(boardSize: Int, komi: Double, gtpMoveList: List<Pair<String, String>>): List<Double>? {
+        val response = sendQuery { requestId ->
+            buildQueryJson(requestId, boardSize, komi, gtpMoveList, OWNERSHIP_MAX_VISITS) {
+                put("includeOwnership", true)
+            }
+        } ?: return null
+        val ownershipList = response["ownership"]?.jsonArray?.map { it.jsonPrimitive.doubleOrNull ?: 0.0 }
+        if (ownershipList == null || ownershipList.size != boardSize * boardSize) {
+            logger.warn { "KataGo 未返回有效的 ownership: size=${ownershipList?.size}" }
+            return null
+        }
+        return ownershipList
+    }
+
+    /*
+     功能：把棋盘着手记录转换为 KataGo 所需的 GTP 着手序列。
+     */
+    fun buildGtpMoveList(board: GoBoard): List<Pair<String, String>> {
+        return board.moveRecords.map { moveRecord ->
+            val gtpColor = if (moveRecord.color == GoPieceColor.GoBlack) "B" else "W"
+            val gtpCoordinate = if (moveRecord.isPass) {
+                "pass"
+            } else {
+                toGtpCoordinate(moveRecord.x, moveRecord.y, board.boardSize)
+            }
+            gtpColor to gtpCoordinate
+        }
+    }
+
+    /*
+     功能：写入一条查询并等待同 ID 的结果，引擎不可用、超时或返回错误时返回 null。
+     */
+    private suspend fun sendQuery(buildRequest: (String) -> JsonObject): JsonObject? {
         val stdinWriter = ensureEngineStarted() ?: return null
         val requestId = "go-${requestSeq.incrementAndGet()}"
         val responseDeferred = CompletableDeferred<JsonObject?>()
         requestId2ResponseDeferredMap[requestId] = responseDeferred
         try {
-            val requestLine = buildQueryJson(requestId, query).toString()
+            val requestLine = buildRequest(requestId).toString()
             writeMutex.withLock {
                 withContext(Dispatchers.IO) {
                     stdinWriter.write(requestLine)
@@ -107,7 +165,7 @@ object KataGoEngineManager : IService {
                 logger.warn { "KataGo 返回错误: requestId=$requestId, error=${response["error"]}" }
                 return null
             }
-            return chooseMove(response, query)
+            return response
         } catch (exception: Exception) {
             logger.warn(exception) { "KataGo 查询异常: requestId=$requestId" }
             return null
@@ -175,31 +233,30 @@ object KataGoEngineManager : IService {
         return (0 until passIndex).lastOrNull { probabilityList[it] >= HUMAN_POLICY_MIN_PROB }
     }
 
-    private fun buildQueryJson(requestId: String, query: GoAiMoveQuery): JsonObject {
+    private fun buildQueryJson(
+        requestId: String,
+        boardSize: Int,
+        komi: Double,
+        gtpMoveList: List<Pair<String, String>>,
+        maxVisits: Int,
+        appendExtraFields: JsonObjectBuilder.() -> Unit,
+    ): JsonObject {
         return buildJsonObject {
             put("id", requestId)
             put(
                 "moves",
                 buildJsonArray {
-                    for ((gtpColor, gtpCoordinate) in query.gtpMoveList) {
+                    for ((gtpColor, gtpCoordinate) in gtpMoveList) {
                         add(JsonArray(listOf(JsonPrimitive(gtpColor), JsonPrimitive(gtpCoordinate))))
                     }
                 },
             )
             put("rules", "chinese")
-            put("komi", query.komi)
-            put("boardXSize", query.boardSize)
-            put("boardYSize", query.boardSize)
-            put("maxVisits", readMaxVisits())
-            if (hasHumanModel && query.aiProfile.isNotEmpty()) {
-                put("includePolicy", true)
-                put(
-                    "overrideSettings",
-                    buildJsonObject {
-                        put("humanSLProfile", query.aiProfile)
-                    },
-                )
-            }
+            put("komi", komi)
+            put("boardXSize", boardSize)
+            put("boardYSize", boardSize)
+            put("maxVisits", maxVisits)
+            appendExtraFields()
         }
     }
 

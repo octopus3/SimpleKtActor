@@ -7,6 +7,8 @@ import game.proto.ChatChannel
 import game.proto.ChatHistoryResp
 import game.proto.ChatSendResp
 import game.proto.ErrorCode
+import game.proto.GoCountingResp
+import game.proto.GoCountingRespondResp
 import game.proto.GoDrawAgreeResp
 import game.proto.GoDrawDisagreeResp
 import game.proto.GoDrawResp
@@ -18,6 +20,10 @@ import game.rpc.proto.GoRoomChatHistoryAnswer
 import game.rpc.proto.GoRoomChatHistoryAsk
 import game.rpc.proto.GoRoomChatSendAnswer
 import game.rpc.proto.GoRoomChatSendAsk
+import game.rpc.proto.GoRoomCountingAnswer
+import game.rpc.proto.GoRoomCountingAsk
+import game.rpc.proto.GoRoomCountingRespondAnswer
+import game.rpc.proto.GoRoomCountingRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -126,6 +132,26 @@ object GoRoomActorManager : IService {
         return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
             ?: GoRoomDrawDisagreeAnswer.newBuilder()
                 .setResponse(GoDrawDisagreeResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
+                .build()
+    }
+
+    /*
+     功能：将申请数子交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorCounting(request: GoRoomCountingAsk): GoRoomCountingAnswer {
+        return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
+            ?: GoRoomCountingAnswer.newBuilder()
+                .setResponse(GoCountingResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
+                .build()
+    }
+
+    /*
+     功能：将回应数子结果交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorCountingRespond(request: GoRoomCountingRespondAsk): GoRoomCountingRespondAnswer {
+        return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
+            ?: GoRoomCountingRespondAnswer.newBuilder()
+                .setResponse(GoCountingRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
                 .build()
     }
 

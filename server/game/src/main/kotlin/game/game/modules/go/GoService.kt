@@ -8,6 +8,7 @@ import game.game.modules.go.manager.GoSettleManager
 import game.game.modules.player.actor.PlayerActor
 import game.game.modules.player.model.Player
 import game.proto.ChatSendReq
+import game.proto.GoCountingRespondReq
 import game.proto.GoMoveReq
 import game.rpc.proto.GameGoMatchSuccessAsk
 import game.rpc.proto.GameGoSettleAnswer
@@ -87,6 +88,20 @@ object GoService : IService {
      */
     suspend fun handleGoDrawDisagree(player: Player) {
         goRoomProxyManager.handleGoDrawDisagree(player)
+    }
+
+    /*
+     功能：处理围棋申请数子请求。
+     */
+    suspend fun handleGoCounting(player: Player) {
+        goRoomProxyManager.handleGoCounting(player)
+    }
+
+    /*
+     功能：处理围棋同意或拒绝数子结果请求。
+     */
+    suspend fun handleGoCountingRespond(player: Player, request: GoCountingRespondReq) {
+        goRoomProxyManager.handleGoCountingRespond(player, request)
     }
 
     /*

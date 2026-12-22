@@ -53,10 +53,36 @@
         <circle
           v-if="cell !== 0"
           class="board-stone"
-          :class="cell === 1 ? 'is-black' : 'is-white'"
+          :class="[cell === 1 ? 'is-black' : 'is-white', { 'is-dead': deadStoneSet.has(index) }]"
           :cx="toPos(index % boardSize)"
           :cy="toPos(Math.floor(index / boardSize))"
           :r="cellSize * 0.46"
+        />
+      </template>
+    </g>
+
+    <!-- 地盘归属标记（空点与死子位置显示归属方小方块） -->
+    <g v-if="territory">
+      <template v-for="(owner, index) in territory" :key="`t-${index}`">
+        <rect
+          v-if="owner !== 0 && (!cells[index] || deadStoneSet.has(index))"
+          class="board-territory"
+          :class="owner > 0 ? 'is-black' : 'is-white'"
+          :x="toPos(index % boardSize) - cellSize * 0.16"
+          :y="toPos(Math.floor(index / boardSize)) - cellSize * 0.16"
+          :width="cellSize * 0.32"
+          :height="cellSize * 0.32"
+        />
+      </template>
+    </g>
+
+    <!-- 死子叉号 -->
+    <g class="board-dead">
+      <template v-for="index in deadStoneSet" :key="`d-${index}`">
+        <path
+          v-if="!territory"
+          :class="cells[index] === 1 ? 'is-on-black' : 'is-on-white'"
+          :d="crossPath(index)"
         />
       </template>
     </g>
@@ -92,6 +118,10 @@ const props = defineProps<{
   lastMove?: { x?: number | null; y?: number | null; isPass?: boolean | null } | null
   interactive?: boolean
   previewColor?: number | null
+  // 需要标记的死子索引（数子确认、终局展示与形势判断）
+  deadStones?: number[] | null
+  // 每个点的归属（1 黑、-1 白、0 未定），传入时显示地盘方块
+  territory?: number[] | null
 }>()
 const emit = defineEmits<{ move: [x: number, y: number] }>()
 
@@ -99,6 +129,15 @@ const cellSize = 32
 const padding = 40
 const svgRef = ref<SVGSVGElement | null>(null)
 const hoverIndex = ref(-1)
+
+const deadStoneSet = computed(() => new Set(props.deadStones ?? []))
+
+function crossPath(index: number): string {
+  const centerX = toPos(index % props.boardSize)
+  const centerY = toPos(Math.floor(index / props.boardSize))
+  const arm = cellSize * 0.2
+  return `M${centerX - arm} ${centerY - arm}L${centerX + arm} ${centerY + arm}M${centerX + arm} ${centerY - arm}L${centerX - arm} ${centerY + arm}`
+}
 
 const svgSize = computed(() => padding * 2 + (props.boardSize - 1) * cellSize)
 
@@ -195,6 +234,31 @@ function onBoardClick(event: MouseEvent) {
   fill: url(#go-white-stone);
   stroke: #8d8b7e;
   stroke-width: 1;
+}
+.board-stone.is-dead {
+  opacity: 0.4;
+}
+.board-territory {
+  pointer-events: none;
+}
+.board-territory.is-black {
+  fill: #111827;
+}
+.board-territory.is-white {
+  fill: #f8fafc;
+  stroke: #475569;
+  stroke-width: 0.6;
+}
+.board-dead path {
+  pointer-events: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.board-dead .is-on-black {
+  stroke: #f87171;
+}
+.board-dead .is-on-white {
+  stroke: #dc2626;
 }
 .board-preview {
   pointer-events: none;

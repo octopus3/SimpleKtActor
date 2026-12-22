@@ -11,7 +11,11 @@
             聊天室<NoticeDot v-if="store.hasChatUnread" label="有未读聊天" />
           </button>
           <button class="btn" :disabled="!go.isMyTurn" @click="onPass">虚着</button>
-          <button class="btn warn" :disabled="go.roomFinished || !!go.pendingDrawOfferBy" @click="go.offerDraw()">
+          <button class="btn" :class="{ 'is-active': showSituation }" :disabled="go.roomFinished" @click="showSituation = !showSituation">
+            {{ showSituation ? '关闭形势' : '形势判断' }}
+          </button>
+          <button class="btn" :disabled="go.roomFinished || go.countingInProgress" @click="onRequestCounting">申请数子</button>
+          <button class="btn warn" :disabled="go.roomFinished || go.countingInProgress || !!go.pendingDrawOfferBy" @click="go.offerDraw()">
             {{ go.pendingDrawOfferBy === store.myPlayerId ? '已发起求和...' : '求和' }}
           </button>
           <button class="btn danger" :disabled="go.roomFinished" @click="onResign">认输</button>
@@ -51,11 +55,39 @@
               :last-move="go.lastMove"
               :interactive="go.isMyTurn"
               :preview-color="go.myRoomPlayer?.color"
+              :dead-stones="boardDeadStones"
+              :territory="situation?.ownership"
               @move="go.makeMove"
             />
           </div>
           <div class="board-desc">
-            第 {{ go.totalSteps }} 手 · {{ passText }} · 中国规则数子，双方连续虚着即终局
+            第 {{ go.totalSteps }} 手 · {{ passText }} · 中国规则数子，双方连续各虚着一次或申请数子后进入数子确认
+          </div>
+          <div v-if="situation" class="board-situation">
+            <div class="situation-main">
+              <span>形势判断：黑 {{ situation.blackScore.toFixed(1) }} 目 · 白 {{ situation.whiteScore.toFixed(1) }} 目（含贴目 7.5）</span>
+              <span class="situation-diff" :class="situationDiffClass">{{ situationMyLeadText }}</span>
+            </div>
+            <div class="situation-desc">前端粗略估算，仅供参考，最终以数子结果为准</div>
+          </div>
+
+          <!-- 数子判定与确认面板（不遮挡棋盘，便于查看死子标记） -->
+          <div v-if="go.countingComputing" class="board-counting">
+            <div class="counting-title">正在判定死子并按中国规则数子...</div>
+          </div>
+          <div v-else-if="go.countingOffer" class="board-counting">
+            <div class="counting-title">{{ countingTitle }}</div>
+            <div class="counting-score">
+              黑 {{ formatScore(go.countingOffer.blackScore) }} 目 : 白 {{ formatScore(go.countingOffer.whiteScore) }} 目（含贴目）· {{ countingLeadText }}
+            </div>
+            <div class="counting-desc">
+              棋盘上半透明并打叉的棋子为判定的死子（共 {{ go.countingOffer.deadStones?.length ?? 0 }} 颗），已计入对方。
+            </div>
+            <div v-if="go.needMyCountingConfirm" class="counting-actions">
+              <button class="btn success" @click="go.respondCounting(true)">同意结果并终局</button>
+              <button class="btn danger" @click="go.respondCounting(false)">不同意，继续下</button>
+            </div>
+            <div v-else class="counting-desc">已确认，等待对手确认数子结果...</div>
           </div>
         </section>
 
@@ -87,6 +119,7 @@
           <p class="settle-desc">{{ reasonText }}</p>
           <p v-if="isCountFinish" class="settle-score">
             黑 {{ formatScore(go.finishData.blackScore) }} 目 : 白 {{ formatScore(go.finishData.whiteScore) }} 目（含贴目）
+            <span v-if="go.finishData.deadStones?.length">· 提掉死子 {{ go.finishData.deadStones.length }} 颗</span>
           </p>
           <div class="settle-list">
             <div
@@ -117,12 +150,75 @@ import ChatPanel from '../ChatPanel.vue'
 import { proto } from '../../proto/game_proto'
 import { useGameStore } from '../../stores/gameStore'
 import { useGoStore } from '../../stores/goStore'
+import { estimateGoSituation } from '../../utils/goSituation'
 
 const BLACK = proto.GoPieceColor.GoBlack
 
 const store = useGameStore()
 const go = useGoStore()
 const showChat = ref(false)
+const showSituation = ref(false)
+
+// 形势判断只在打开时计算，数子确认与终局阶段以服务端结果为准
+const situation = computed(() => {
+  if (!showSituation.value || go.roomFinished || go.countingOffer) {
+    return null
+  }
+  return estimateGoSituation(go.board, go.boardSize)
+})
+
+// 以当前玩家视角计算的目数差（正数表示我方领先，负数表示我方落后）
+const situationMyDiff = computed(() => {
+  if (!situation.value || !go.myRoomPlayer) {
+    return null
+  }
+  const diff = situation.value.blackScore - situation.value.whiteScore
+  return go.myRoomPlayer.color === BLACK ? diff : -diff
+})
+
+const situationMyLeadText = computed(() => {
+  if (!situation.value) {
+    return ''
+  }
+  if (situationMyDiff.value === null) {
+    return leadText(situation.value.blackScore * 10, situation.value.whiteScore * 10)
+  }
+  if (situationMyDiff.value === 0) {
+    return '双方持平'
+  }
+  return situationMyDiff.value > 0
+    ? `我方领先 ${situationMyDiff.value.toFixed(1)} 目`
+    : `我方落后 ${(-situationMyDiff.value).toFixed(1)} 目`
+})
+
+const situationDiffClass = computed(() => {
+  if (situationMyDiff.value === null || situationMyDiff.value === 0) {
+    return ''
+  }
+  return situationMyDiff.value > 0 ? 'is-ahead' : 'is-behind'
+})
+
+// 数子待确认时标记服务端判定的死子；终局后保留数子终局的死子；形势判断时标记估算的死子
+const boardDeadStones = computed(() => go.countingOffer?.deadStones ?? go.finishData?.deadStones ?? situation.value?.deadStones ?? [])
+
+const countingTitle = computed(() => {
+  const requesterId = go.countingOffer?.requesterId
+  if (!requesterId) {
+    return '双方连续虚着，请确认数子结果'
+  }
+  return requesterId === store.myPlayerId ? '您申请了数子，等待对手确认' : '对手申请数子，请确认结果'
+})
+
+const countingLeadText = computed(() => leadText(go.countingOffer?.blackScore ?? 0, go.countingOffer?.whiteScore ?? 0))
+
+// 得分为 10 倍定点数
+function leadText(blackScoreTenths: number, whiteScoreTenths: number): string {
+  const diff = (blackScoreTenths - whiteScoreTenths) / 10
+  if (diff === 0) {
+    return '双方持平'
+  }
+  return diff > 0 ? `黑领先 ${diff.toFixed(1)} 目` : `白领先 ${(-diff).toFixed(1)} 目`
+}
 
 // 黑方固定显示在左侧
 const sortedPlayers = computed(() => [...go.roomPlayers].sort((a, b) => (a.color ?? 0) - (b.color ?? 0)))
@@ -130,6 +226,12 @@ const sortedPlayers = computed(() => [...go.roomPlayers].sort((a, b) => (a.color
 const turnText = computed(() => {
   if (go.roomFinished) {
     return '对局已结束'
+  }
+  if (go.countingComputing) {
+    return '数子判定中'
+  }
+  if (go.countingOffer) {
+    return '等待确认数子结果'
   }
   const colorName = go.currentTurn === BLACK ? '黑棋' : '白棋'
   return go.isMyTurn ? `轮到您落子（${colorName}）` : `等待对手落子（${colorName}）`
@@ -150,7 +252,7 @@ const finishTitle = computed(() => {
 const reasonText = computed(() => {
   switch (go.finishData?.reason) {
     case proto.GoFinishReason.GoFinishCount:
-      return '结束原因：双方连续虚着，数子定胜负'
+      return '结束原因：双方确认数子结果，按中国规则定胜负'
     case proto.GoFinishReason.GoFinishResign:
       return '结束原因：一方认输'
     case proto.GoFinishReason.GoFinishDraw:
@@ -200,9 +302,15 @@ function toNum(value: number | { toNumber(): number } | null | undefined): numbe
 }
 
 function onPass() {
-  const hint = go.consecutivePasses > 0 ? '对手刚刚已虚着，您再虚着将立即数子终局，确认吗？' : '确认虚着（停一手）吗？'
+  const hint = go.consecutivePasses > 0 ? '对手刚刚已虚着，您再虚着将进入数子确认，确认吗？' : '确认虚着（停一手）吗？'
   if (window.confirm(hint)) {
     go.pass()
+  }
+}
+
+function onRequestCounting() {
+  if (window.confirm('确认申请数子吗？系统将判定死子并按中国规则数子，对手同意后终局。')) {
+    go.requestCounting()
   }
 }
 
@@ -254,6 +362,10 @@ function onResign() {
   background: #059669;
   color: #fff;
   font-weight: 600;
+}
+.header-actions .btn.is-active {
+  color: #1f2937;
+  background: #f4d386;
 }
 .header-actions {
   display: flex;
@@ -345,6 +457,76 @@ function onResign() {
   margin-top: 10px;
   font-size: 12px;
   color: #94a3b8;
+}
+.board-situation {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  text-align: center;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+.situation-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+.situation-diff {
+  padding: 2px 10px;
+  font-weight: 700;
+  color: #f4d386;
+  background: #1e293b;
+  border-radius: 999px;
+}
+.situation-diff.is-ahead {
+  color: #4ade80;
+  background: #14532d66;
+}
+.situation-diff.is-behind {
+  color: #f87171;
+  background: #7f1d1d66;
+}
+.situation-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.board-counting {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  text-align: center;
+  background: #0f172a;
+  border: 1px solid #dec38e88;
+  border-radius: 10px;
+}
+.counting-title {
+  font-weight: 700;
+  color: #f2d59b;
+}
+.counting-score {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4d386;
+}
+.counting-desc {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.counting-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
 }
 .body-chat {
   display: flex;

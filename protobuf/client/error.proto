@@ -237,4 +237,7 @@ enum ErrorCode {
   GoGameAlreadyFinished = 2309;     // 围棋对局已结束
   GoDrawAlreadyPending = 2310;      // 已有待回应的围棋求和
   GoDrawNoPending = 2311;           // 当前没有可回应的围棋求和
+  GoCountingPending = 2312;         // 正在数子判定或等待确认，暂不能进行该操作
+  GoCountingNoPending = 2313;       // 当前没有需要你确认的数子结果
+  GoCountingTooEarly = 2314;        // 对局手数过少，暂不能申请数子
 }

@@ -177,6 +177,16 @@ message GoRoomAiActAnswer {
   bool ok = 1; // 是否处理成功
 }
 
+// KataGo 死子判定完成后回投房间生成数子结果
+message GoRoomCountingReadyAsk {
+  int64 roomId = 1;              // 围棋房间 ID
+  int32 expectedStep = 2;        // 发起判定时的棋盘手数（不一致说明局面已变化，丢弃结果）
+  repeated int32 deadStones = 3; // 判定为死子的棋子索引列表（引擎不可用时为空）
+}
+message GoRoomCountingReadyAnswer {
+  bool ok = 1; // 是否处理成功
+}
+
 // Room 节点停服时广播关闭全部 GoRoomActor
 message GoRoomShutdownAsk {
   string reason = 1; // 关闭原因说明
