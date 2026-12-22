@@ -174,11 +174,8 @@ const go = useGoStore()
 const showChat = ref(false)
 const showSituation = ref(false)
 
-// 轮到自己时需要至少下过 2 手（退回对手一手+自己一手），轮到对手时至少 1 手（退回自己刚下的一手）
-const canRequestUndo = computed(() => {
-  const requiredSteps = go.isMyTurn ? 2 : 1
-  return go.totalSteps >= requiredSteps
-})
+// 棋盘上只要有棋子即可随时悔棋
+const canRequestUndo = computed(() => go.totalSteps > 0)
 
 // 形势判断只在打开时计算，数子确认与终局阶段以服务端结果为准
 const situation = computed(() => {

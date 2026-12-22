@@ -308,12 +308,13 @@ object GoRoomGameManager : IService {
             return GoUndoResp.newBuilder().setCode(ErrorCode.GoUndoUnavailable).build()
         }
 
-        state.pendingUndoOfferBy = playerId
         val opponent = state.opponentOf(playerId)
         if (opponent != null && opponent.isAi) {
-            goAiManager.scheduleAiAcceptUndo(state.roomId, opponent.playerId)
+            // 对手为 AI 时立即自动同意并回退，避免 AI 正在思考落子引发竞态
+            executeUndo(state, responderId = opponent.playerId, undoStepCount = undoStepCount)
             return GoUndoResp.newBuilder().setCode(ErrorCode.ErrOk).build()
         }
+        state.pendingUndoOfferBy = playerId
         if (opponent != null && opponent.online) {
             postGamePushToPlayer(
                 opponent,
@@ -358,27 +359,46 @@ object GoRoomGameManager : IService {
         }
 
         val undoStepCount = calculateUndoStepCount(state, requester.color)
-        if (undoStepCount <= 0 || !state.board.undoSteps(undoStepCount)) {
+        if (undoStepCount <= 0) {
             return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoUndoUnavailable).build()
         }
+        executeUndo(state, responderId = playerId, undoStepCount = undoStepCount)
+        return GoUndoRespondResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+    }
+
+    private fun executeUndo(state: GoRoomActorState, responderId: Long, undoStepCount: Int) {
+        if (!state.board.undoSteps(undoStepCount)) {
+            return
+        }
         state.pendingDrawOfferBy = null
-        state.currentTurn = requester.color
+        state.pendingUndoOfferBy = null
+        state.currentTurn = if (state.board.totalSteps % 2 == 0) {
+            GoPieceColor.GoBlack
+        } else {
+            GoPieceColor.GoWhite
+        }
         broadcastToOnlinePlayers(
             state,
             GoUndoResultPush.newBuilder()
                 .setRoomId(state.roomId)
                 .setAccepted(true)
-                .setResponderId(playerId)
+                .setResponderId(responderId)
                 .build(),
         )
         broadcastToOnlinePlayers(state, buildSnapshot(state))
-        return GoUndoRespondResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+        goAiManager.scheduleAiTurnIfNeeded(state, KOMI_TENTHS / 10.0)
     }
 
     private fun calculateUndoStepCount(state: GoRoomActorState, requesterColor: GoPieceColor): Int {
-        // 轮到申请方说明对手刚下完，需退 2 手回到自己上一手；轮到对手说明自己刚下完，退 1 手即可
-        val requiredSteps = if (state.currentTurn == requesterColor) 2 else 1
-        return if (state.board.totalSteps >= requiredSteps) requiredSteps else 0
+        if (state.board.totalSteps <= 0) {
+            return 0
+        }
+        // 轮到申请方且至少下过 2 手时退 2 手回到自己上一手；其余情况随时允许退 1 手
+        return if (state.currentTurn == requesterColor && state.board.totalSteps >= 2) {
+            2
+        } else {
+            1
+        }
     }
 
     /*

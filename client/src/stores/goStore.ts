@@ -321,10 +321,7 @@ export const useGoStore = defineStore('go', () => {
       }
       case proto.MsgId.MsgGoUndoResp: {
         const resp = decodeView(proto.GoUndoResp, body)
-        if (resp.code === proto.ErrorCode.ErrOk) {
-          pendingUndoOfferBy.value = gameStore.myPlayerId
-          gameStore.showToast('已向对手申请悔棋，等待对方回应')
-        } else {
+        if (resp.code !== proto.ErrorCode.ErrOk) {
           gameStore.showToast(errorCodeText(resp.code), true)
         }
         break
