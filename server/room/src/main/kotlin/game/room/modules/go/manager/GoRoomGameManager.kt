@@ -320,7 +320,7 @@ object GoRoomGameManager : IService {
                 GoUndoOfferPush.newBuilder()
                     .setRoomId(state.roomId)
                     .setFromPlayerId(playerId)
-                    .setFromNickname(roomPlayer.nickname)
+                    .setFromNickname(roomPlayer.brief.nickname)
                     .build(),
             )
         }
