@@ -37,6 +37,10 @@ coverage/
 # 部署脚本生成的发行包和容器数据
 /deploy/data/
 
+# KataGo 神经网络模型体积过大需单独下载，运行日志不入库
+/tools/katago/models/*.bin.gz
+/tools/katago/analysis_logs/
+
 # 各模块的运行日志和滚动压缩日志
 logs/
 *.log

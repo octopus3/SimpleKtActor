@@ -48,6 +48,30 @@ export function errorCodeText(code: number | null | undefined): string {
       return '已有待处理的求和申请'
     case E.GomokuDrawNoPending:
       return '当前无待处理的求和申请'
+    case E.GoAlreadyMatching:
+      return '已在围棋匹配队列中'
+    case E.GoNotMatching:
+      return '当前不在围棋匹配队列中'
+    case E.GoAlreadyInRoom:
+      return '您已在围棋对局中'
+    case E.GoRoomNotFound:
+      return '围棋房间不存在或已结束'
+    case E.GoNotYourTurn:
+      return '当前尚未轮到您落子'
+    case E.GoPosInvalid:
+      return '落子坐标超出棋盘范围'
+    case E.GoPosOccupied:
+      return '该位置已有棋子'
+    case E.GoSuicideForbidden:
+      return '禁止自杀：落子后没有气且无法提子'
+    case E.GoKoForbidden:
+      return '打劫：不能立即回提，请先在别处走一手'
+    case E.GoGameAlreadyFinished:
+      return '对局已经结束'
+    case E.GoDrawAlreadyPending:
+      return '已有待处理的求和申请'
+    case E.GoDrawNoPending:
+      return '当前无待处理的求和申请'
     case E.ChatEmptyContent:
       return '聊天内容不能为空'
     case E.ChatTooLong:

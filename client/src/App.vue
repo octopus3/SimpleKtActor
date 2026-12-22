@@ -12,6 +12,7 @@
     <MobaRoomView v-else-if="store.stage === 'room' && store.activeGameType === GameMoba" />
     <BallRoomView v-else-if="store.stage === 'room' && store.activeGameType === GameBall" />
     <SlgWorldView v-else-if="store.stage === 'room' && store.activeGameType === GameSlg" />
+    <GoRoomView v-else-if="store.stage === 'room' && store.activeGameType === GameGo" />
     <GomokuRoomView v-else-if="store.stage === 'room'" />
 
     <!-- 全局 5v5 好友约战邀请弹窗 -->
@@ -37,6 +38,7 @@ import { useFishStore } from './stores/fishStore'
 import { useMobaStore } from './stores/mobaStore'
 import { useBallStore } from './stores/ballStore'
 import { useSlgStore } from './stores/slgStore'
+import { useGoStore } from './stores/goStore'
 import { useMailStore } from './stores/mailStore'
 import { useItemStore } from './stores/itemStore'
 import LoginView from './components/LoginView.vue'
@@ -48,6 +50,7 @@ import FishRoomView from './components/fish/FishRoomView.vue'
 import MobaRoomView from './components/moba/MobaRoomView.vue'
 import BallRoomView from './components/ball/BallRoomView.vue'
 import SlgWorldView from './components/slg/SlgWorldView.vue'
+import GoRoomView from './components/go/GoRoomView.vue'
 import MobaInviteToast from './components/moba/MobaInviteToast.vue'
 
 const store = useGameStore()
@@ -58,6 +61,7 @@ useFishStore()
 useMobaStore()
 useBallStore()
 useSlgStore()
+useGoStore()
 useMailStore()
 useItemStore()
 const GameDdz = proto.GameType.GameDdz
@@ -66,6 +70,7 @@ const GameFishing = proto.GameType.GameFishing
 const GameMoba = proto.GameType.GameMoba
 const GameBall = proto.GameType.GameBall
 const GameSlg = proto.GameType.GameSlg
+const GameGo = proto.GameType.GameGo
 </script>
 
 <style>

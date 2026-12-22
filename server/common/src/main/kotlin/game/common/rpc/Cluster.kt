@@ -15,6 +15,7 @@ import game.rpc.proto.DdzRoomRpcServiceGrpcKt
 import game.rpc.proto.FishSceneRpcServiceGrpcKt
 import game.rpc.proto.GameRpcServiceGrpcKt
 import game.rpc.proto.GomokuRoomRpcServiceGrpcKt
+import game.rpc.proto.GoRoomRpcServiceGrpcKt
 import game.rpc.proto.MjRoomRpcServiceGrpcKt
 import game.rpc.proto.MobaRoomRpcServiceGrpcKt
 import game.rpc.proto.SlgMapRpcServiceGrpcKt
@@ -198,6 +199,11 @@ object Cluster {
             .withDeadlineAfter(DEFAULT_TIMEOUT_SEC, TimeUnit.SECONDS)
     }
 
+    private fun goRoomStub(client: RpcClient): GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub {
+        return GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub(client.channel)
+            .withDeadlineAfter(DEFAULT_TIMEOUT_SEC, TimeUnit.SECONDS)
+    }
+
     private fun ddzRoomStub(client: RpcClient): DdzRoomRpcServiceGrpcKt.DdzRoomRpcServiceCoroutineStub {
         return DdzRoomRpcServiceGrpcKt.DdzRoomRpcServiceCoroutineStub(client.channel)
             .withDeadlineAfter(DEFAULT_TIMEOUT_SEC, TimeUnit.SECONDS)
@@ -279,6 +285,20 @@ object Cluster {
         block: suspend (GomokuRoomRpcServiceGrpcKt.GomokuRoomRpcServiceCoroutineStub) -> Unit,
     ) {
         post(NodeKind.room, roomNodeId, ::gomokuRoomStub, block)
+    }
+
+    suspend fun <R> callGoRoom(
+        roomNodeId: NodeId,
+        block: suspend (GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub) -> R,
+    ): R? {
+        return call(NodeKind.room, roomNodeId, ::goRoomStub, block)
+    }
+
+    fun postGoRoom(
+        roomNodeId: NodeId,
+        block: suspend (GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub) -> Unit,
+    ) {
+        post(NodeKind.room, roomNodeId, ::goRoomStub, block)
     }
 
     suspend fun <R> callDdzRoom(

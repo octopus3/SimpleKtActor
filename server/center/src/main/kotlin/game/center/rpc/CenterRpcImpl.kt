@@ -9,8 +9,10 @@ import game.center.modules.ddzmatch.DdzMatchService
 import game.center.modules.ddzroommgr.DdzRoomRouteService
 import game.center.modules.fishroommgr.FishRoomRouteService
 import game.center.modules.friend.FriendService
+import game.center.modules.gomatch.GoMatchService
 import game.center.modules.gomokumatch.GomokuMatchService
 import game.center.modules.gomokuroommgr.GomokuRoomRouteService
+import game.center.modules.goroommgr.GoRoomRouteService
 import game.center.modules.guild.GuildService
 import game.center.modules.mail.MailService
 import game.center.modules.mjmatch.MjMatchService
@@ -65,6 +67,8 @@ import game.rpc.proto.CenterAuctionListAnswer
 import game.rpc.proto.CenterAuctionListAsk
 import game.rpc.proto.CenterCancelDdzMatchAnswer
 import game.rpc.proto.CenterCancelDdzMatchAsk
+import game.rpc.proto.CenterCancelGoMatchAnswer
+import game.rpc.proto.CenterCancelGoMatchAsk
 import game.rpc.proto.CenterCancelGomokuMatchAnswer
 import game.rpc.proto.CenterCancelGomokuMatchAsk
 import game.rpc.proto.CenterCancelMjMatchAnswer
@@ -137,6 +141,8 @@ import game.rpc.proto.CenterGuildUpdateSettingAnswer
 import game.rpc.proto.CenterGuildUpdateSettingAsk
 import game.rpc.proto.CenterJoinDdzMatchAnswer
 import game.rpc.proto.CenterJoinDdzMatchAsk
+import game.rpc.proto.CenterJoinGoMatchAnswer
+import game.rpc.proto.CenterJoinGoMatchAsk
 import game.rpc.proto.CenterJoinGomokuMatchAnswer
 import game.rpc.proto.CenterJoinGomokuMatchAsk
 import game.rpc.proto.CenterJoinMjMatchAnswer
@@ -201,6 +207,8 @@ import game.rpc.proto.CenterPlayerOfflineAnswer
 import game.rpc.proto.CenterPlayerOfflineAsk
 import game.rpc.proto.CenterPlayerOnlineAnswer
 import game.rpc.proto.CenterPlayerOnlineAsk
+import game.rpc.proto.CenterGoRoomFinishedAnswer
+import game.rpc.proto.CenterGoRoomFinishedAsk
 import game.rpc.proto.CenterGomokuRoomFinishedAnswer
 import game.rpc.proto.CenterGomokuRoomFinishedAsk
 import game.rpc.proto.CenterRpcServiceGrpcKt
@@ -210,6 +218,7 @@ import game.rpc.proto.CenterUpdateBriefAnswer
 import game.rpc.proto.CenterUpdateBriefAsk
 import game.rpc.proto.DdzRoomMgrQueryPlayerAsk
 import game.rpc.proto.FishRoomMgrQueryPlayerAsk
+import game.rpc.proto.GoRoomMgrQueryPlayerAsk
 import game.rpc.proto.GomokuRoomMgrQueryPlayerAsk
 import game.rpc.proto.MjRoomMgrQueryPlayerAsk
 import game.rpc.proto.MobaRoomMgrQueryPlayerAsk
@@ -226,6 +235,12 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
 
     private val gomokuMatchService: GomokuMatchService
         get() = SingletonFactory.getInst(GomokuMatchService::class.java)
+
+    private val goRoomRouteService: GoRoomRouteService
+        get() = SingletonFactory.getInst(GoRoomRouteService::class.java)
+
+    private val goMatchService: GoMatchService
+        get() = SingletonFactory.getInst(GoMatchService::class.java)
 
     private val chatService: ChatService
         get() = SingletonFactory.getInst(ChatService::class.java)
@@ -279,6 +294,9 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
         val gomokuRoomQuery = gomokuRoomRouteService.callGomokuRoomMgrActorQueryPlayerRoom(
             GomokuRoomMgrQueryPlayerAsk.newBuilder().setPlayerId(request.brief.playerId).build(),
         )
+        val goRoomQuery = goRoomRouteService.callGoRoomMgrActorQueryPlayerRoom(
+            GoRoomMgrQueryPlayerAsk.newBuilder().setPlayerId(request.brief.playerId).build(),
+        )
         val guildLookup = guildService.callGuildManagerActorLookupPlayerGuild(request.brief.playerId)
 
         var inRoom = false
@@ -291,6 +309,11 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
             roomId = gomokuRoomQuery.roomId
             roomNodeId = gomokuRoomQuery.roomNodeId
             activeGameType = GameType.GameGomoku
+        } else if (goRoomQuery.inRoom) {
+            inRoom = true
+            roomId = goRoomQuery.roomId
+            roomNodeId = goRoomQuery.roomNodeId
+            activeGameType = GameType.GameGo
         } else {
             val ddzRoomQuery = ddzRoomRouteService.callDdzRoomMgrActorQueryPlayerRoom(
                 DdzRoomMgrQueryPlayerAsk.newBuilder().setPlayerId(request.brief.playerId).build(),
@@ -376,6 +399,9 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
         val ballCancelResp = ballMatchService.callBallMatchActorCancelMatch(
             CenterBallMatchCancelAsk.newBuilder().setPlayerId(request.playerId).build(),
         )
+        val goCancelResp = goMatchService.callGoMatchActorCancelMatch(
+            CenterCancelGoMatchAsk.newBuilder().setPlayerId(request.playerId).build(),
+        )
         return CenterPlayerOfflineAnswer.newBuilder()
             .setOk(true)
             .setRemovedFromGomokuMatch(cancelResp.removed)
@@ -384,6 +410,7 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
             .setRemovedFromBallMatch(ballCancelResp.removed)
             .setBallMatchRefundBeans(ballCancelResp.refundBeans)
             .setBallMatchRefundBoost(ballCancelResp.refundBoost)
+            .setRemovedFromGoMatch(goCancelResp.removed)
             .build()
     }
 
@@ -414,6 +441,27 @@ class CenterRpcImpl : CenterRpcServiceGrpcKt.CenterRpcServiceCoroutineImplBase()
      */
     override suspend fun gomokuRoomFinished(request: CenterGomokuRoomFinishedAsk): CenterGomokuRoomFinishedAnswer {
         return gomokuRoomRouteService.callGomokuRoomMgrActorFinishRoom(request)
+    }
+
+    /*
+     功能：受理玩家加入围棋快速匹配队列请求。
+     */
+    override suspend fun joinGoMatch(request: CenterJoinGoMatchAsk): CenterJoinGoMatchAnswer {
+        return goMatchService.callGoMatchActorJoinMatch(request)
+    }
+
+    /*
+     功能：受理玩家取消围棋快速匹配请求并移出队列。
+     */
+    override suspend fun cancelGoMatch(request: CenterCancelGoMatchAsk): CenterCancelGoMatchAnswer {
+        return goMatchService.callGoMatchActorCancelMatch(request)
+    }
+
+    /*
+     功能：受理 Room 节点围棋终局通知并清理房间路由索引。
+     */
+    override suspend fun goRoomFinished(request: CenterGoRoomFinishedAsk): CenterGoRoomFinishedAnswer {
+        return goRoomRouteService.callGoRoomMgrActorFinishRoom(request)
     }
 
     /*

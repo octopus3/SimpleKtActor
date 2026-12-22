@@ -1611,7 +1611,19 @@ export namespace proto {
         SlgKvkNotFighting = 2212,
         SlgKvkAlreadyIn = 2213,
         SlgKvkNotIn = 2214,
-        SlgKvkItemNotEnough = 2215
+        SlgKvkItemNotEnough = 2215,
+        GoAlreadyMatching = 2300,
+        GoNotMatching = 2301,
+        GoAlreadyInRoom = 2302,
+        GoRoomNotFound = 2303,
+        GoNotYourTurn = 2304,
+        GoPosInvalid = 2305,
+        GoPosOccupied = 2306,
+        GoSuicideForbidden = 2307,
+        GoKoForbidden = 2308,
+        GoGameAlreadyFinished = 2309,
+        GoDrawAlreadyPending = 2310,
+        GoDrawNoPending = 2311
     }
 
     /** Properties of an AuctionListReq. */
@@ -7199,7 +7211,8 @@ export namespace proto {
         GameFishing = 4,
         GameMoba = 5,
         GameBall = 6,
-        GameSlg = 7
+        GameSlg = 7,
+        GameGo = 8
     }
 
     /** Properties of a GomokuStatsBrief. */
@@ -8523,7 +8536,30 @@ export namespace proto {
         MsgSlgKvkExitReq = 2225,
         MsgSlgKvkExitResp = 2226,
         MsgSlgMigrateSuccessPush = 2250,
-        MsgSlgKvkStatePush = 2252
+        MsgSlgKvkStatePush = 2252,
+        MsgGoMatchStartReq = 2301,
+        MsgGoMatchStartResp = 2302,
+        MsgGoMatchCancelReq = 2303,
+        MsgGoMatchCancelResp = 2304,
+        MsgGoMoveReq = 2305,
+        MsgGoMoveResp = 2306,
+        MsgGoPassReq = 2307,
+        MsgGoPassResp = 2308,
+        MsgGoResignReq = 2309,
+        MsgGoResignResp = 2310,
+        MsgGoDrawReq = 2311,
+        MsgGoDrawResp = 2312,
+        MsgGoDrawAgreeReq = 2313,
+        MsgGoDrawAgreeResp = 2314,
+        MsgGoDrawDisagreeReq = 2315,
+        MsgGoDrawDisagreeResp = 2316,
+        MsgGoMatchSuccessPush = 2350,
+        MsgGoRoomSnapshotPush = 2352,
+        MsgGoMovePush = 2354,
+        MsgGoFinishPush = 2356,
+        MsgGoDrawOfferPush = 2358,
+        MsgGoDrawResultPush = 2360,
+        MsgGoPlayerStatusPush = 2362
     }
 
     /** Properties of a DdzTierListReq. */
@@ -20050,6 +20086,2783 @@ export namespace proto {
 
         /**
          * Gets the default type url for FriendApplyItem
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMatchStartReq. */
+    interface IGoMatchStartReq {
+    }
+
+    /** Represents a GoMatchStartReq. */
+    class GoMatchStartReq implements IGoMatchStartReq {
+
+        /**
+         * Constructs a new GoMatchStartReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMatchStartReq);
+
+        /**
+         * Creates a new GoMatchStartReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMatchStartReq instance
+         */
+        public static create(properties?: proto.IGoMatchStartReq): proto.GoMatchStartReq;
+
+        /**
+         * Encodes the specified GoMatchStartReq message. Does not implicitly {@link proto.GoMatchStartReq.verify|verify} messages.
+         * @param message GoMatchStartReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMatchStartReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMatchStartReq message, length delimited. Does not implicitly {@link proto.GoMatchStartReq.verify|verify} messages.
+         * @param message GoMatchStartReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMatchStartReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMatchStartReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMatchStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMatchStartReq;
+
+        /**
+         * Decodes a GoMatchStartReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMatchStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMatchStartReq;
+
+        /**
+         * Verifies a GoMatchStartReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMatchStartReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMatchStartReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMatchStartReq;
+
+        /**
+         * Creates a plain object from a GoMatchStartReq message. Also converts values to other types if specified.
+         * @param message GoMatchStartReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMatchStartReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMatchStartReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMatchStartReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMatchStartResp. */
+    interface IGoMatchStartResp {
+
+        /** GoMatchStartResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** GoMatchStartResp remainBeans */
+        remainBeans?: (number|Long|null);
+
+        /** GoMatchStartResp queueSize */
+        queueSize?: (number|null);
+    }
+
+    /** Represents a GoMatchStartResp. */
+    class GoMatchStartResp implements IGoMatchStartResp {
+
+        /**
+         * Constructs a new GoMatchStartResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMatchStartResp);
+
+        /** GoMatchStartResp code. */
+        public code: proto.ErrorCode;
+
+        /** GoMatchStartResp remainBeans. */
+        public remainBeans: (number|Long);
+
+        /** GoMatchStartResp queueSize. */
+        public queueSize: number;
+
+        /**
+         * Creates a new GoMatchStartResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMatchStartResp instance
+         */
+        public static create(properties?: proto.IGoMatchStartResp): proto.GoMatchStartResp;
+
+        /**
+         * Encodes the specified GoMatchStartResp message. Does not implicitly {@link proto.GoMatchStartResp.verify|verify} messages.
+         * @param message GoMatchStartResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMatchStartResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMatchStartResp message, length delimited. Does not implicitly {@link proto.GoMatchStartResp.verify|verify} messages.
+         * @param message GoMatchStartResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMatchStartResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMatchStartResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMatchStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMatchStartResp;
+
+        /**
+         * Decodes a GoMatchStartResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMatchStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMatchStartResp;
+
+        /**
+         * Verifies a GoMatchStartResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMatchStartResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMatchStartResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMatchStartResp;
+
+        /**
+         * Creates a plain object from a GoMatchStartResp message. Also converts values to other types if specified.
+         * @param message GoMatchStartResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMatchStartResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMatchStartResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMatchStartResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMatchCancelReq. */
+    interface IGoMatchCancelReq {
+    }
+
+    /** Represents a GoMatchCancelReq. */
+    class GoMatchCancelReq implements IGoMatchCancelReq {
+
+        /**
+         * Constructs a new GoMatchCancelReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMatchCancelReq);
+
+        /**
+         * Creates a new GoMatchCancelReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMatchCancelReq instance
+         */
+        public static create(properties?: proto.IGoMatchCancelReq): proto.GoMatchCancelReq;
+
+        /**
+         * Encodes the specified GoMatchCancelReq message. Does not implicitly {@link proto.GoMatchCancelReq.verify|verify} messages.
+         * @param message GoMatchCancelReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMatchCancelReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMatchCancelReq message, length delimited. Does not implicitly {@link proto.GoMatchCancelReq.verify|verify} messages.
+         * @param message GoMatchCancelReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMatchCancelReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMatchCancelReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMatchCancelReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMatchCancelReq;
+
+        /**
+         * Decodes a GoMatchCancelReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMatchCancelReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMatchCancelReq;
+
+        /**
+         * Verifies a GoMatchCancelReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMatchCancelReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMatchCancelReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMatchCancelReq;
+
+        /**
+         * Creates a plain object from a GoMatchCancelReq message. Also converts values to other types if specified.
+         * @param message GoMatchCancelReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMatchCancelReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMatchCancelReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMatchCancelReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMatchCancelResp. */
+    interface IGoMatchCancelResp {
+
+        /** GoMatchCancelResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** GoMatchCancelResp remainBeans */
+        remainBeans?: (number|Long|null);
+    }
+
+    /** Represents a GoMatchCancelResp. */
+    class GoMatchCancelResp implements IGoMatchCancelResp {
+
+        /**
+         * Constructs a new GoMatchCancelResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMatchCancelResp);
+
+        /** GoMatchCancelResp code. */
+        public code: proto.ErrorCode;
+
+        /** GoMatchCancelResp remainBeans. */
+        public remainBeans: (number|Long);
+
+        /**
+         * Creates a new GoMatchCancelResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMatchCancelResp instance
+         */
+        public static create(properties?: proto.IGoMatchCancelResp): proto.GoMatchCancelResp;
+
+        /**
+         * Encodes the specified GoMatchCancelResp message. Does not implicitly {@link proto.GoMatchCancelResp.verify|verify} messages.
+         * @param message GoMatchCancelResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMatchCancelResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMatchCancelResp message, length delimited. Does not implicitly {@link proto.GoMatchCancelResp.verify|verify} messages.
+         * @param message GoMatchCancelResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMatchCancelResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMatchCancelResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMatchCancelResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMatchCancelResp;
+
+        /**
+         * Decodes a GoMatchCancelResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMatchCancelResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMatchCancelResp;
+
+        /**
+         * Verifies a GoMatchCancelResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMatchCancelResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMatchCancelResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMatchCancelResp;
+
+        /**
+         * Creates a plain object from a GoMatchCancelResp message. Also converts values to other types if specified.
+         * @param message GoMatchCancelResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMatchCancelResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMatchCancelResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMatchCancelResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMoveReq. */
+    interface IGoMoveReq {
+
+        /** GoMoveReq x */
+        x?: (number|null);
+
+        /** GoMoveReq y */
+        y?: (number|null);
+    }
+
+    /** Represents a GoMoveReq. */
+    class GoMoveReq implements IGoMoveReq {
+
+        /**
+         * Constructs a new GoMoveReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMoveReq);
+
+        /** GoMoveReq x. */
+        public x: number;
+
+        /** GoMoveReq y. */
+        public y: number;
+
+        /**
+         * Creates a new GoMoveReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMoveReq instance
+         */
+        public static create(properties?: proto.IGoMoveReq): proto.GoMoveReq;
+
+        /**
+         * Encodes the specified GoMoveReq message. Does not implicitly {@link proto.GoMoveReq.verify|verify} messages.
+         * @param message GoMoveReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMoveReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMoveReq message, length delimited. Does not implicitly {@link proto.GoMoveReq.verify|verify} messages.
+         * @param message GoMoveReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMoveReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMoveReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMoveReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMoveReq;
+
+        /**
+         * Decodes a GoMoveReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMoveReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMoveReq;
+
+        /**
+         * Verifies a GoMoveReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMoveReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMoveReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMoveReq;
+
+        /**
+         * Creates a plain object from a GoMoveReq message. Also converts values to other types if specified.
+         * @param message GoMoveReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMoveReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMoveReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMoveReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMoveResp. */
+    interface IGoMoveResp {
+
+        /** GoMoveResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoMoveResp. */
+    class GoMoveResp implements IGoMoveResp {
+
+        /**
+         * Constructs a new GoMoveResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMoveResp);
+
+        /** GoMoveResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoMoveResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMoveResp instance
+         */
+        public static create(properties?: proto.IGoMoveResp): proto.GoMoveResp;
+
+        /**
+         * Encodes the specified GoMoveResp message. Does not implicitly {@link proto.GoMoveResp.verify|verify} messages.
+         * @param message GoMoveResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMoveResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMoveResp message, length delimited. Does not implicitly {@link proto.GoMoveResp.verify|verify} messages.
+         * @param message GoMoveResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMoveResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMoveResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMoveResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMoveResp;
+
+        /**
+         * Decodes a GoMoveResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMoveResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMoveResp;
+
+        /**
+         * Verifies a GoMoveResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMoveResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMoveResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMoveResp;
+
+        /**
+         * Creates a plain object from a GoMoveResp message. Also converts values to other types if specified.
+         * @param message GoMoveResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMoveResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMoveResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMoveResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoPassReq. */
+    interface IGoPassReq {
+    }
+
+    /** Represents a GoPassReq. */
+    class GoPassReq implements IGoPassReq {
+
+        /**
+         * Constructs a new GoPassReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoPassReq);
+
+        /**
+         * Creates a new GoPassReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoPassReq instance
+         */
+        public static create(properties?: proto.IGoPassReq): proto.GoPassReq;
+
+        /**
+         * Encodes the specified GoPassReq message. Does not implicitly {@link proto.GoPassReq.verify|verify} messages.
+         * @param message GoPassReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoPassReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoPassReq message, length delimited. Does not implicitly {@link proto.GoPassReq.verify|verify} messages.
+         * @param message GoPassReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoPassReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoPassReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoPassReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoPassReq;
+
+        /**
+         * Decodes a GoPassReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoPassReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoPassReq;
+
+        /**
+         * Verifies a GoPassReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoPassReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoPassReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoPassReq;
+
+        /**
+         * Creates a plain object from a GoPassReq message. Also converts values to other types if specified.
+         * @param message GoPassReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoPassReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoPassReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoPassReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoPassResp. */
+    interface IGoPassResp {
+
+        /** GoPassResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoPassResp. */
+    class GoPassResp implements IGoPassResp {
+
+        /**
+         * Constructs a new GoPassResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoPassResp);
+
+        /** GoPassResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoPassResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoPassResp instance
+         */
+        public static create(properties?: proto.IGoPassResp): proto.GoPassResp;
+
+        /**
+         * Encodes the specified GoPassResp message. Does not implicitly {@link proto.GoPassResp.verify|verify} messages.
+         * @param message GoPassResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoPassResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoPassResp message, length delimited. Does not implicitly {@link proto.GoPassResp.verify|verify} messages.
+         * @param message GoPassResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoPassResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoPassResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoPassResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoPassResp;
+
+        /**
+         * Decodes a GoPassResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoPassResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoPassResp;
+
+        /**
+         * Verifies a GoPassResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoPassResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoPassResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoPassResp;
+
+        /**
+         * Creates a plain object from a GoPassResp message. Also converts values to other types if specified.
+         * @param message GoPassResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoPassResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoPassResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoPassResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoResignReq. */
+    interface IGoResignReq {
+    }
+
+    /** Represents a GoResignReq. */
+    class GoResignReq implements IGoResignReq {
+
+        /**
+         * Constructs a new GoResignReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoResignReq);
+
+        /**
+         * Creates a new GoResignReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoResignReq instance
+         */
+        public static create(properties?: proto.IGoResignReq): proto.GoResignReq;
+
+        /**
+         * Encodes the specified GoResignReq message. Does not implicitly {@link proto.GoResignReq.verify|verify} messages.
+         * @param message GoResignReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoResignReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoResignReq message, length delimited. Does not implicitly {@link proto.GoResignReq.verify|verify} messages.
+         * @param message GoResignReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoResignReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoResignReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoResignReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoResignReq;
+
+        /**
+         * Decodes a GoResignReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoResignReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoResignReq;
+
+        /**
+         * Verifies a GoResignReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoResignReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoResignReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoResignReq;
+
+        /**
+         * Creates a plain object from a GoResignReq message. Also converts values to other types if specified.
+         * @param message GoResignReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoResignReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoResignReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoResignReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoResignResp. */
+    interface IGoResignResp {
+
+        /** GoResignResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoResignResp. */
+    class GoResignResp implements IGoResignResp {
+
+        /**
+         * Constructs a new GoResignResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoResignResp);
+
+        /** GoResignResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoResignResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoResignResp instance
+         */
+        public static create(properties?: proto.IGoResignResp): proto.GoResignResp;
+
+        /**
+         * Encodes the specified GoResignResp message. Does not implicitly {@link proto.GoResignResp.verify|verify} messages.
+         * @param message GoResignResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoResignResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoResignResp message, length delimited. Does not implicitly {@link proto.GoResignResp.verify|verify} messages.
+         * @param message GoResignResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoResignResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoResignResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoResignResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoResignResp;
+
+        /**
+         * Decodes a GoResignResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoResignResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoResignResp;
+
+        /**
+         * Verifies a GoResignResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoResignResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoResignResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoResignResp;
+
+        /**
+         * Creates a plain object from a GoResignResp message. Also converts values to other types if specified.
+         * @param message GoResignResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoResignResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoResignResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoResignResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawReq. */
+    interface IGoDrawReq {
+    }
+
+    /** Represents a GoDrawReq. */
+    class GoDrawReq implements IGoDrawReq {
+
+        /**
+         * Constructs a new GoDrawReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawReq);
+
+        /**
+         * Creates a new GoDrawReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawReq instance
+         */
+        public static create(properties?: proto.IGoDrawReq): proto.GoDrawReq;
+
+        /**
+         * Encodes the specified GoDrawReq message. Does not implicitly {@link proto.GoDrawReq.verify|verify} messages.
+         * @param message GoDrawReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawReq message, length delimited. Does not implicitly {@link proto.GoDrawReq.verify|verify} messages.
+         * @param message GoDrawReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawReq;
+
+        /**
+         * Decodes a GoDrawReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawReq;
+
+        /**
+         * Verifies a GoDrawReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawReq;
+
+        /**
+         * Creates a plain object from a GoDrawReq message. Also converts values to other types if specified.
+         * @param message GoDrawReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawResp. */
+    interface IGoDrawResp {
+
+        /** GoDrawResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoDrawResp. */
+    class GoDrawResp implements IGoDrawResp {
+
+        /**
+         * Constructs a new GoDrawResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawResp);
+
+        /** GoDrawResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoDrawResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawResp instance
+         */
+        public static create(properties?: proto.IGoDrawResp): proto.GoDrawResp;
+
+        /**
+         * Encodes the specified GoDrawResp message. Does not implicitly {@link proto.GoDrawResp.verify|verify} messages.
+         * @param message GoDrawResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawResp message, length delimited. Does not implicitly {@link proto.GoDrawResp.verify|verify} messages.
+         * @param message GoDrawResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawResp;
+
+        /**
+         * Decodes a GoDrawResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawResp;
+
+        /**
+         * Verifies a GoDrawResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawResp;
+
+        /**
+         * Creates a plain object from a GoDrawResp message. Also converts values to other types if specified.
+         * @param message GoDrawResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawAgreeReq. */
+    interface IGoDrawAgreeReq {
+    }
+
+    /** Represents a GoDrawAgreeReq. */
+    class GoDrawAgreeReq implements IGoDrawAgreeReq {
+
+        /**
+         * Constructs a new GoDrawAgreeReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawAgreeReq);
+
+        /**
+         * Creates a new GoDrawAgreeReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawAgreeReq instance
+         */
+        public static create(properties?: proto.IGoDrawAgreeReq): proto.GoDrawAgreeReq;
+
+        /**
+         * Encodes the specified GoDrawAgreeReq message. Does not implicitly {@link proto.GoDrawAgreeReq.verify|verify} messages.
+         * @param message GoDrawAgreeReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawAgreeReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawAgreeReq message, length delimited. Does not implicitly {@link proto.GoDrawAgreeReq.verify|verify} messages.
+         * @param message GoDrawAgreeReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawAgreeReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawAgreeReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawAgreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawAgreeReq;
+
+        /**
+         * Decodes a GoDrawAgreeReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawAgreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawAgreeReq;
+
+        /**
+         * Verifies a GoDrawAgreeReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawAgreeReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawAgreeReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawAgreeReq;
+
+        /**
+         * Creates a plain object from a GoDrawAgreeReq message. Also converts values to other types if specified.
+         * @param message GoDrawAgreeReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawAgreeReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawAgreeReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawAgreeReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawAgreeResp. */
+    interface IGoDrawAgreeResp {
+
+        /** GoDrawAgreeResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoDrawAgreeResp. */
+    class GoDrawAgreeResp implements IGoDrawAgreeResp {
+
+        /**
+         * Constructs a new GoDrawAgreeResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawAgreeResp);
+
+        /** GoDrawAgreeResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoDrawAgreeResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawAgreeResp instance
+         */
+        public static create(properties?: proto.IGoDrawAgreeResp): proto.GoDrawAgreeResp;
+
+        /**
+         * Encodes the specified GoDrawAgreeResp message. Does not implicitly {@link proto.GoDrawAgreeResp.verify|verify} messages.
+         * @param message GoDrawAgreeResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawAgreeResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawAgreeResp message, length delimited. Does not implicitly {@link proto.GoDrawAgreeResp.verify|verify} messages.
+         * @param message GoDrawAgreeResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawAgreeResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawAgreeResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawAgreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawAgreeResp;
+
+        /**
+         * Decodes a GoDrawAgreeResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawAgreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawAgreeResp;
+
+        /**
+         * Verifies a GoDrawAgreeResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawAgreeResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawAgreeResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawAgreeResp;
+
+        /**
+         * Creates a plain object from a GoDrawAgreeResp message. Also converts values to other types if specified.
+         * @param message GoDrawAgreeResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawAgreeResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawAgreeResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawAgreeResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawDisagreeReq. */
+    interface IGoDrawDisagreeReq {
+    }
+
+    /** Represents a GoDrawDisagreeReq. */
+    class GoDrawDisagreeReq implements IGoDrawDisagreeReq {
+
+        /**
+         * Constructs a new GoDrawDisagreeReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawDisagreeReq);
+
+        /**
+         * Creates a new GoDrawDisagreeReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawDisagreeReq instance
+         */
+        public static create(properties?: proto.IGoDrawDisagreeReq): proto.GoDrawDisagreeReq;
+
+        /**
+         * Encodes the specified GoDrawDisagreeReq message. Does not implicitly {@link proto.GoDrawDisagreeReq.verify|verify} messages.
+         * @param message GoDrawDisagreeReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawDisagreeReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawDisagreeReq message, length delimited. Does not implicitly {@link proto.GoDrawDisagreeReq.verify|verify} messages.
+         * @param message GoDrawDisagreeReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawDisagreeReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawDisagreeReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawDisagreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawDisagreeReq;
+
+        /**
+         * Decodes a GoDrawDisagreeReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawDisagreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawDisagreeReq;
+
+        /**
+         * Verifies a GoDrawDisagreeReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawDisagreeReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawDisagreeReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawDisagreeReq;
+
+        /**
+         * Creates a plain object from a GoDrawDisagreeReq message. Also converts values to other types if specified.
+         * @param message GoDrawDisagreeReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawDisagreeReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawDisagreeReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawDisagreeReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawDisagreeResp. */
+    interface IGoDrawDisagreeResp {
+
+        /** GoDrawDisagreeResp code */
+        code?: (proto.ErrorCode|null);
+    }
+
+    /** Represents a GoDrawDisagreeResp. */
+    class GoDrawDisagreeResp implements IGoDrawDisagreeResp {
+
+        /**
+         * Constructs a new GoDrawDisagreeResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawDisagreeResp);
+
+        /** GoDrawDisagreeResp code. */
+        public code: proto.ErrorCode;
+
+        /**
+         * Creates a new GoDrawDisagreeResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawDisagreeResp instance
+         */
+        public static create(properties?: proto.IGoDrawDisagreeResp): proto.GoDrawDisagreeResp;
+
+        /**
+         * Encodes the specified GoDrawDisagreeResp message. Does not implicitly {@link proto.GoDrawDisagreeResp.verify|verify} messages.
+         * @param message GoDrawDisagreeResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawDisagreeResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawDisagreeResp message, length delimited. Does not implicitly {@link proto.GoDrawDisagreeResp.verify|verify} messages.
+         * @param message GoDrawDisagreeResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawDisagreeResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawDisagreeResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawDisagreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawDisagreeResp;
+
+        /**
+         * Decodes a GoDrawDisagreeResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawDisagreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawDisagreeResp;
+
+        /**
+         * Verifies a GoDrawDisagreeResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawDisagreeResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawDisagreeResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawDisagreeResp;
+
+        /**
+         * Creates a plain object from a GoDrawDisagreeResp message. Also converts values to other types if specified.
+         * @param message GoDrawDisagreeResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawDisagreeResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawDisagreeResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawDisagreeResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMatchSuccessPush. */
+    interface IGoMatchSuccessPush {
+
+        /** GoMatchSuccessPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoMatchSuccessPush opponentId */
+        opponentId?: (number|Long|null);
+
+        /** GoMatchSuccessPush opponentName */
+        opponentName?: (string|null);
+
+        /** GoMatchSuccessPush myColor */
+        myColor?: (number|null);
+    }
+
+    /** Represents a GoMatchSuccessPush. */
+    class GoMatchSuccessPush implements IGoMatchSuccessPush {
+
+        /**
+         * Constructs a new GoMatchSuccessPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMatchSuccessPush);
+
+        /** GoMatchSuccessPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoMatchSuccessPush opponentId. */
+        public opponentId: (number|Long);
+
+        /** GoMatchSuccessPush opponentName. */
+        public opponentName: string;
+
+        /** GoMatchSuccessPush myColor. */
+        public myColor: number;
+
+        /**
+         * Creates a new GoMatchSuccessPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMatchSuccessPush instance
+         */
+        public static create(properties?: proto.IGoMatchSuccessPush): proto.GoMatchSuccessPush;
+
+        /**
+         * Encodes the specified GoMatchSuccessPush message. Does not implicitly {@link proto.GoMatchSuccessPush.verify|verify} messages.
+         * @param message GoMatchSuccessPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMatchSuccessPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMatchSuccessPush message, length delimited. Does not implicitly {@link proto.GoMatchSuccessPush.verify|verify} messages.
+         * @param message GoMatchSuccessPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMatchSuccessPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMatchSuccessPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMatchSuccessPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMatchSuccessPush;
+
+        /**
+         * Decodes a GoMatchSuccessPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMatchSuccessPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMatchSuccessPush;
+
+        /**
+         * Verifies a GoMatchSuccessPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMatchSuccessPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMatchSuccessPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMatchSuccessPush;
+
+        /**
+         * Creates a plain object from a GoMatchSuccessPush message. Also converts values to other types if specified.
+         * @param message GoMatchSuccessPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMatchSuccessPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMatchSuccessPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMatchSuccessPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoRoomSnapshotPush. */
+    interface IGoRoomSnapshotPush {
+
+        /** GoRoomSnapshotPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoRoomSnapshotPush boardSize */
+        boardSize?: (number|null);
+
+        /** GoRoomSnapshotPush players */
+        players?: (proto.IGoRoomPlayerInfo[]|null);
+
+        /** GoRoomSnapshotPush board */
+        board?: (number[]|null);
+
+        /** GoRoomSnapshotPush currentTurn */
+        currentTurn?: (proto.GoPieceColor|null);
+
+        /** GoRoomSnapshotPush lastMove */
+        lastMove?: (proto.IGoMoveRecord|null);
+
+        /** GoRoomSnapshotPush totalSteps */
+        totalSteps?: (number|null);
+
+        /** GoRoomSnapshotPush consecutivePasses */
+        consecutivePasses?: (number|null);
+
+        /** GoRoomSnapshotPush blackCaptured */
+        blackCaptured?: (number|null);
+
+        /** GoRoomSnapshotPush whiteCaptured */
+        whiteCaptured?: (number|null);
+
+        /** GoRoomSnapshotPush finished */
+        finished?: (boolean|null);
+
+        /** GoRoomSnapshotPush pendingDrawOfferBy */
+        pendingDrawOfferBy?: (number|Long|null);
+
+        /** GoRoomSnapshotPush recentChats */
+        recentChats?: (proto.IChatMessage[]|null);
+    }
+
+    /** Represents a GoRoomSnapshotPush. */
+    class GoRoomSnapshotPush implements IGoRoomSnapshotPush {
+
+        /**
+         * Constructs a new GoRoomSnapshotPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoRoomSnapshotPush);
+
+        /** GoRoomSnapshotPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoRoomSnapshotPush boardSize. */
+        public boardSize: number;
+
+        /** GoRoomSnapshotPush players. */
+        public players: proto.IGoRoomPlayerInfo[];
+
+        /** GoRoomSnapshotPush board. */
+        public board: number[];
+
+        /** GoRoomSnapshotPush currentTurn. */
+        public currentTurn: proto.GoPieceColor;
+
+        /** GoRoomSnapshotPush lastMove. */
+        public lastMove?: (proto.IGoMoveRecord|null);
+
+        /** GoRoomSnapshotPush totalSteps. */
+        public totalSteps: number;
+
+        /** GoRoomSnapshotPush consecutivePasses. */
+        public consecutivePasses: number;
+
+        /** GoRoomSnapshotPush blackCaptured. */
+        public blackCaptured: number;
+
+        /** GoRoomSnapshotPush whiteCaptured. */
+        public whiteCaptured: number;
+
+        /** GoRoomSnapshotPush finished. */
+        public finished: boolean;
+
+        /** GoRoomSnapshotPush pendingDrawOfferBy. */
+        public pendingDrawOfferBy: (number|Long);
+
+        /** GoRoomSnapshotPush recentChats. */
+        public recentChats: proto.IChatMessage[];
+
+        /**
+         * Creates a new GoRoomSnapshotPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoRoomSnapshotPush instance
+         */
+        public static create(properties?: proto.IGoRoomSnapshotPush): proto.GoRoomSnapshotPush;
+
+        /**
+         * Encodes the specified GoRoomSnapshotPush message. Does not implicitly {@link proto.GoRoomSnapshotPush.verify|verify} messages.
+         * @param message GoRoomSnapshotPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoRoomSnapshotPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoRoomSnapshotPush message, length delimited. Does not implicitly {@link proto.GoRoomSnapshotPush.verify|verify} messages.
+         * @param message GoRoomSnapshotPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoRoomSnapshotPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoRoomSnapshotPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoRoomSnapshotPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoRoomSnapshotPush;
+
+        /**
+         * Decodes a GoRoomSnapshotPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoRoomSnapshotPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoRoomSnapshotPush;
+
+        /**
+         * Verifies a GoRoomSnapshotPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoRoomSnapshotPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoRoomSnapshotPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoRoomSnapshotPush;
+
+        /**
+         * Creates a plain object from a GoRoomSnapshotPush message. Also converts values to other types if specified.
+         * @param message GoRoomSnapshotPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoRoomSnapshotPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoRoomSnapshotPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoRoomSnapshotPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMovePush. */
+    interface IGoMovePush {
+
+        /** GoMovePush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoMovePush move */
+        move?: (proto.IGoMoveRecord|null);
+
+        /** GoMovePush captured */
+        captured?: (number[]|null);
+
+        /** GoMovePush blackCaptured */
+        blackCaptured?: (number|null);
+
+        /** GoMovePush whiteCaptured */
+        whiteCaptured?: (number|null);
+
+        /** GoMovePush consecutivePasses */
+        consecutivePasses?: (number|null);
+
+        /** GoMovePush nextTurn */
+        nextTurn?: (proto.GoPieceColor|null);
+    }
+
+    /** Represents a GoMovePush. */
+    class GoMovePush implements IGoMovePush {
+
+        /**
+         * Constructs a new GoMovePush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMovePush);
+
+        /** GoMovePush roomId. */
+        public roomId: (number|Long);
+
+        /** GoMovePush move. */
+        public move?: (proto.IGoMoveRecord|null);
+
+        /** GoMovePush captured. */
+        public captured: number[];
+
+        /** GoMovePush blackCaptured. */
+        public blackCaptured: number;
+
+        /** GoMovePush whiteCaptured. */
+        public whiteCaptured: number;
+
+        /** GoMovePush consecutivePasses. */
+        public consecutivePasses: number;
+
+        /** GoMovePush nextTurn. */
+        public nextTurn: proto.GoPieceColor;
+
+        /**
+         * Creates a new GoMovePush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMovePush instance
+         */
+        public static create(properties?: proto.IGoMovePush): proto.GoMovePush;
+
+        /**
+         * Encodes the specified GoMovePush message. Does not implicitly {@link proto.GoMovePush.verify|verify} messages.
+         * @param message GoMovePush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMovePush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMovePush message, length delimited. Does not implicitly {@link proto.GoMovePush.verify|verify} messages.
+         * @param message GoMovePush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMovePush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMovePush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMovePush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMovePush;
+
+        /**
+         * Decodes a GoMovePush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMovePush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMovePush;
+
+        /**
+         * Verifies a GoMovePush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMovePush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMovePush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMovePush;
+
+        /**
+         * Creates a plain object from a GoMovePush message. Also converts values to other types if specified.
+         * @param message GoMovePush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMovePush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMovePush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMovePush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawOfferPush. */
+    interface IGoDrawOfferPush {
+
+        /** GoDrawOfferPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoDrawOfferPush fromPlayerId */
+        fromPlayerId?: (number|Long|null);
+
+        /** GoDrawOfferPush fromNickname */
+        fromNickname?: (string|null);
+    }
+
+    /** Represents a GoDrawOfferPush. */
+    class GoDrawOfferPush implements IGoDrawOfferPush {
+
+        /**
+         * Constructs a new GoDrawOfferPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawOfferPush);
+
+        /** GoDrawOfferPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoDrawOfferPush fromPlayerId. */
+        public fromPlayerId: (number|Long);
+
+        /** GoDrawOfferPush fromNickname. */
+        public fromNickname: string;
+
+        /**
+         * Creates a new GoDrawOfferPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawOfferPush instance
+         */
+        public static create(properties?: proto.IGoDrawOfferPush): proto.GoDrawOfferPush;
+
+        /**
+         * Encodes the specified GoDrawOfferPush message. Does not implicitly {@link proto.GoDrawOfferPush.verify|verify} messages.
+         * @param message GoDrawOfferPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawOfferPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawOfferPush message, length delimited. Does not implicitly {@link proto.GoDrawOfferPush.verify|verify} messages.
+         * @param message GoDrawOfferPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawOfferPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawOfferPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawOfferPush;
+
+        /**
+         * Decodes a GoDrawOfferPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawOfferPush;
+
+        /**
+         * Verifies a GoDrawOfferPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawOfferPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawOfferPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawOfferPush;
+
+        /**
+         * Creates a plain object from a GoDrawOfferPush message. Also converts values to other types if specified.
+         * @param message GoDrawOfferPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawOfferPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawOfferPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawOfferPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoDrawResultPush. */
+    interface IGoDrawResultPush {
+
+        /** GoDrawResultPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoDrawResultPush accepted */
+        accepted?: (boolean|null);
+
+        /** GoDrawResultPush responderId */
+        responderId?: (number|Long|null);
+    }
+
+    /** Represents a GoDrawResultPush. */
+    class GoDrawResultPush implements IGoDrawResultPush {
+
+        /**
+         * Constructs a new GoDrawResultPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoDrawResultPush);
+
+        /** GoDrawResultPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoDrawResultPush accepted. */
+        public accepted: boolean;
+
+        /** GoDrawResultPush responderId. */
+        public responderId: (number|Long);
+
+        /**
+         * Creates a new GoDrawResultPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoDrawResultPush instance
+         */
+        public static create(properties?: proto.IGoDrawResultPush): proto.GoDrawResultPush;
+
+        /**
+         * Encodes the specified GoDrawResultPush message. Does not implicitly {@link proto.GoDrawResultPush.verify|verify} messages.
+         * @param message GoDrawResultPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoDrawResultPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoDrawResultPush message, length delimited. Does not implicitly {@link proto.GoDrawResultPush.verify|verify} messages.
+         * @param message GoDrawResultPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoDrawResultPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoDrawResultPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoDrawResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoDrawResultPush;
+
+        /**
+         * Decodes a GoDrawResultPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoDrawResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoDrawResultPush;
+
+        /**
+         * Verifies a GoDrawResultPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoDrawResultPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoDrawResultPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoDrawResultPush;
+
+        /**
+         * Creates a plain object from a GoDrawResultPush message. Also converts values to other types if specified.
+         * @param message GoDrawResultPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoDrawResultPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoDrawResultPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoDrawResultPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoPlayerStatusPush. */
+    interface IGoPlayerStatusPush {
+
+        /** GoPlayerStatusPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoPlayerStatusPush playerId */
+        playerId?: (number|Long|null);
+
+        /** GoPlayerStatusPush online */
+        online?: (boolean|null);
+    }
+
+    /** Represents a GoPlayerStatusPush. */
+    class GoPlayerStatusPush implements IGoPlayerStatusPush {
+
+        /**
+         * Constructs a new GoPlayerStatusPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoPlayerStatusPush);
+
+        /** GoPlayerStatusPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoPlayerStatusPush playerId. */
+        public playerId: (number|Long);
+
+        /** GoPlayerStatusPush online. */
+        public online: boolean;
+
+        /**
+         * Creates a new GoPlayerStatusPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoPlayerStatusPush instance
+         */
+        public static create(properties?: proto.IGoPlayerStatusPush): proto.GoPlayerStatusPush;
+
+        /**
+         * Encodes the specified GoPlayerStatusPush message. Does not implicitly {@link proto.GoPlayerStatusPush.verify|verify} messages.
+         * @param message GoPlayerStatusPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoPlayerStatusPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoPlayerStatusPush message, length delimited. Does not implicitly {@link proto.GoPlayerStatusPush.verify|verify} messages.
+         * @param message GoPlayerStatusPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoPlayerStatusPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoPlayerStatusPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoPlayerStatusPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoPlayerStatusPush;
+
+        /**
+         * Decodes a GoPlayerStatusPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoPlayerStatusPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoPlayerStatusPush;
+
+        /**
+         * Verifies a GoPlayerStatusPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoPlayerStatusPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoPlayerStatusPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoPlayerStatusPush;
+
+        /**
+         * Creates a plain object from a GoPlayerStatusPush message. Also converts values to other types if specified.
+         * @param message GoPlayerStatusPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoPlayerStatusPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoPlayerStatusPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoPlayerStatusPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoFinishPush. */
+    interface IGoFinishPush {
+
+        /** GoFinishPush roomId */
+        roomId?: (number|Long|null);
+
+        /** GoFinishPush reason */
+        reason?: (proto.GoFinishReason|null);
+
+        /** GoFinishPush winnerPlayerId */
+        winnerPlayerId?: (number|Long|null);
+
+        /** GoFinishPush winnerColor */
+        winnerColor?: (proto.GoPieceColor|null);
+
+        /** GoFinishPush blackScore */
+        blackScore?: (number|null);
+
+        /** GoFinishPush whiteScore */
+        whiteScore?: (number|null);
+
+        /** GoFinishPush settles */
+        settles?: (proto.IGoPlayerSettle[]|null);
+    }
+
+    /** Represents a GoFinishPush. */
+    class GoFinishPush implements IGoFinishPush {
+
+        /**
+         * Constructs a new GoFinishPush.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoFinishPush);
+
+        /** GoFinishPush roomId. */
+        public roomId: (number|Long);
+
+        /** GoFinishPush reason. */
+        public reason: proto.GoFinishReason;
+
+        /** GoFinishPush winnerPlayerId. */
+        public winnerPlayerId: (number|Long);
+
+        /** GoFinishPush winnerColor. */
+        public winnerColor: proto.GoPieceColor;
+
+        /** GoFinishPush blackScore. */
+        public blackScore: number;
+
+        /** GoFinishPush whiteScore. */
+        public whiteScore: number;
+
+        /** GoFinishPush settles. */
+        public settles: proto.IGoPlayerSettle[];
+
+        /**
+         * Creates a new GoFinishPush instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoFinishPush instance
+         */
+        public static create(properties?: proto.IGoFinishPush): proto.GoFinishPush;
+
+        /**
+         * Encodes the specified GoFinishPush message. Does not implicitly {@link proto.GoFinishPush.verify|verify} messages.
+         * @param message GoFinishPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoFinishPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoFinishPush message, length delimited. Does not implicitly {@link proto.GoFinishPush.verify|verify} messages.
+         * @param message GoFinishPush message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoFinishPush, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoFinishPush message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoFinishPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoFinishPush;
+
+        /**
+         * Decodes a GoFinishPush message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoFinishPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoFinishPush;
+
+        /**
+         * Verifies a GoFinishPush message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoFinishPush message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoFinishPush
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoFinishPush;
+
+        /**
+         * Creates a plain object from a GoFinishPush message. Also converts values to other types if specified.
+         * @param message GoFinishPush
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoFinishPush, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoFinishPush to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoFinishPush
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** GoPieceColor enum. */
+    enum GoPieceColor {
+        GoEmpty = 0,
+        GoBlack = 1,
+        GoWhite = 2
+    }
+
+    /** GoFinishReason enum. */
+    enum GoFinishReason {
+        GoFinishUnknown = 0,
+        GoFinishCount = 1,
+        GoFinishResign = 2,
+        GoFinishDraw = 3
+    }
+
+    /** Properties of a GoRoomPlayerInfo. */
+    interface IGoRoomPlayerInfo {
+
+        /** GoRoomPlayerInfo brief */
+        brief?: (proto.IPlayerBrief|null);
+
+        /** GoRoomPlayerInfo color */
+        color?: (proto.GoPieceColor|null);
+
+        /** GoRoomPlayerInfo online */
+        online?: (boolean|null);
+    }
+
+    /** Represents a GoRoomPlayerInfo. */
+    class GoRoomPlayerInfo implements IGoRoomPlayerInfo {
+
+        /**
+         * Constructs a new GoRoomPlayerInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoRoomPlayerInfo);
+
+        /** GoRoomPlayerInfo brief. */
+        public brief?: (proto.IPlayerBrief|null);
+
+        /** GoRoomPlayerInfo color. */
+        public color: proto.GoPieceColor;
+
+        /** GoRoomPlayerInfo online. */
+        public online: boolean;
+
+        /**
+         * Creates a new GoRoomPlayerInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoRoomPlayerInfo instance
+         */
+        public static create(properties?: proto.IGoRoomPlayerInfo): proto.GoRoomPlayerInfo;
+
+        /**
+         * Encodes the specified GoRoomPlayerInfo message. Does not implicitly {@link proto.GoRoomPlayerInfo.verify|verify} messages.
+         * @param message GoRoomPlayerInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoRoomPlayerInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoRoomPlayerInfo message, length delimited. Does not implicitly {@link proto.GoRoomPlayerInfo.verify|verify} messages.
+         * @param message GoRoomPlayerInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoRoomPlayerInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoRoomPlayerInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoRoomPlayerInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoRoomPlayerInfo;
+
+        /**
+         * Decodes a GoRoomPlayerInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoRoomPlayerInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoRoomPlayerInfo;
+
+        /**
+         * Verifies a GoRoomPlayerInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoRoomPlayerInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoRoomPlayerInfo
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoRoomPlayerInfo;
+
+        /**
+         * Creates a plain object from a GoRoomPlayerInfo message. Also converts values to other types if specified.
+         * @param message GoRoomPlayerInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoRoomPlayerInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoRoomPlayerInfo to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoRoomPlayerInfo
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoMoveRecord. */
+    interface IGoMoveRecord {
+
+        /** GoMoveRecord step */
+        step?: (number|null);
+
+        /** GoMoveRecord x */
+        x?: (number|null);
+
+        /** GoMoveRecord y */
+        y?: (number|null);
+
+        /** GoMoveRecord color */
+        color?: (proto.GoPieceColor|null);
+
+        /** GoMoveRecord playerId */
+        playerId?: (number|Long|null);
+
+        /** GoMoveRecord isPass */
+        isPass?: (boolean|null);
+    }
+
+    /** Represents a GoMoveRecord. */
+    class GoMoveRecord implements IGoMoveRecord {
+
+        /**
+         * Constructs a new GoMoveRecord.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoMoveRecord);
+
+        /** GoMoveRecord step. */
+        public step: number;
+
+        /** GoMoveRecord x. */
+        public x: number;
+
+        /** GoMoveRecord y. */
+        public y: number;
+
+        /** GoMoveRecord color. */
+        public color: proto.GoPieceColor;
+
+        /** GoMoveRecord playerId. */
+        public playerId: (number|Long);
+
+        /** GoMoveRecord isPass. */
+        public isPass: boolean;
+
+        /**
+         * Creates a new GoMoveRecord instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoMoveRecord instance
+         */
+        public static create(properties?: proto.IGoMoveRecord): proto.GoMoveRecord;
+
+        /**
+         * Encodes the specified GoMoveRecord message. Does not implicitly {@link proto.GoMoveRecord.verify|verify} messages.
+         * @param message GoMoveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoMoveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoMoveRecord message, length delimited. Does not implicitly {@link proto.GoMoveRecord.verify|verify} messages.
+         * @param message GoMoveRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoMoveRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoMoveRecord message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoMoveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoMoveRecord;
+
+        /**
+         * Decodes a GoMoveRecord message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoMoveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoMoveRecord;
+
+        /**
+         * Verifies a GoMoveRecord message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoMoveRecord message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoMoveRecord
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoMoveRecord;
+
+        /**
+         * Creates a plain object from a GoMoveRecord message. Also converts values to other types if specified.
+         * @param message GoMoveRecord
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoMoveRecord, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoMoveRecord to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoMoveRecord
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoPlayerSettle. */
+    interface IGoPlayerSettle {
+
+        /** GoPlayerSettle playerId */
+        playerId?: (number|Long|null);
+
+        /** GoPlayerSettle scoreDelta */
+        scoreDelta?: (number|null);
+
+        /** GoPlayerSettle newScore */
+        newScore?: (number|Long|null);
+
+        /** GoPlayerSettle newBeans */
+        newBeans?: (number|Long|null);
+    }
+
+    /** Represents a GoPlayerSettle. */
+    class GoPlayerSettle implements IGoPlayerSettle {
+
+        /**
+         * Constructs a new GoPlayerSettle.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoPlayerSettle);
+
+        /** GoPlayerSettle playerId. */
+        public playerId: (number|Long);
+
+        /** GoPlayerSettle scoreDelta. */
+        public scoreDelta: number;
+
+        /** GoPlayerSettle newScore. */
+        public newScore: (number|Long);
+
+        /** GoPlayerSettle newBeans. */
+        public newBeans: (number|Long);
+
+        /**
+         * Creates a new GoPlayerSettle instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoPlayerSettle instance
+         */
+        public static create(properties?: proto.IGoPlayerSettle): proto.GoPlayerSettle;
+
+        /**
+         * Encodes the specified GoPlayerSettle message. Does not implicitly {@link proto.GoPlayerSettle.verify|verify} messages.
+         * @param message GoPlayerSettle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoPlayerSettle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoPlayerSettle message, length delimited. Does not implicitly {@link proto.GoPlayerSettle.verify|verify} messages.
+         * @param message GoPlayerSettle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoPlayerSettle, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoPlayerSettle message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoPlayerSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoPlayerSettle;
+
+        /**
+         * Decodes a GoPlayerSettle message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoPlayerSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoPlayerSettle;
+
+        /**
+         * Verifies a GoPlayerSettle message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoPlayerSettle message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoPlayerSettle
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoPlayerSettle;
+
+        /**
+         * Creates a plain object from a GoPlayerSettle message. Also converts values to other types if specified.
+         * @param message GoPlayerSettle
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoPlayerSettle, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoPlayerSettle to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoPlayerSettle
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */

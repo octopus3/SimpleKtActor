@@ -30,6 +30,7 @@
           <strong v-else-if="ddz.matching">正在匹配 · 欢乐斗地主 · {{ ddz.matchingTierName }}（{{ ddz.matchingQueueSize }} / 3 人）</strong>
           <strong v-else-if="mj.matching">正在匹配 · 经典大众麻将 · {{ mj.matchingTierName }}（{{ mj.matchingQueueSize }} / 4 人）</strong>
           <strong v-else-if="ball.matching">正在匹配 · 球球大作战 · {{ ball.matchingTierName }}（排队 {{ ball.matchingQueueCount }} 人）</strong>
+          <strong v-else-if="go.matching">正在匹配 · 围棋（{{ go.matchQueueSize }} / 2 人）</strong>
           <strong v-else>正在匹配 · 5v5 英雄峡谷（{{ moba.pvpQueueSize }} / 10 人）</strong>
         </div>
         <button class="btn danger sm" @click="cancelCurrentMatch">取消匹配</button>
@@ -62,7 +63,7 @@
             <button
               v-else
               class="gold-action compact"
-              :disabled="ddz.matching || mj.matching || moba.matching || ball.matching"
+              :disabled="ddz.matching || mj.matching || moba.matching || ball.matching || go.matching"
               @click="store.startMatch()"
             >
               开始匹配 <small>›</small>
@@ -97,7 +98,7 @@
             <button
               v-else
               class="gold-action compact"
-              :disabled="store.matching || mj.matching || moba.matching || ball.matching"
+              :disabled="store.matching || mj.matching || moba.matching || ball.matching || go.matching"
               @click="open('ddzTiers')"
             >
               选择场次 <small>›</small>
@@ -132,7 +133,7 @@
             <button
               v-else
               class="gold-action compact"
-              :disabled="store.matching || ddz.matching || moba.matching || ball.matching"
+              :disabled="store.matching || ddz.matching || moba.matching || ball.matching || go.matching"
               @click="open('mjTiers')"
             >
               选择场次 <small>›</small>
@@ -194,7 +195,7 @@
             <button
               v-else
               class="gold-action compact"
-              :disabled="store.matching || ddz.matching || mj.matching || ball.matching"
+              :disabled="store.matching || ddz.matching || mj.matching || ball.matching || go.matching"
               @click="open('mobaEntry')"
             >
               进入峡谷 <small>›</small>
@@ -229,7 +230,7 @@
             <button
               v-else
               class="gold-action compact"
-              :disabled="store.matching || ddz.matching || mj.matching || moba.matching"
+              :disabled="store.matching || ddz.matching || mj.matching || moba.matching || go.matching"
               @click="open('ballTiers')"
             >
               选择场次 <small>›</small>
@@ -238,8 +239,36 @@
           </div>
         </article>
 
-        <!-- 卡片 7：王国远征 SLG -->
-        <article class="hall-card slg-card">
+        <!-- 卡片 7：围棋 -->
+        <article class="hall-card go-card">
+          <div class="card-top">
+            <span class="game-seal go">围</span>
+            <div>
+              <small>双人对弈 · 中国规则数子</small>
+              <h2>围棋</h2>
+            </div>
+          </div>
+          <p class="card-desc">十九路木盘黑白争地，提子、打劫、虚着数子一应俱全，断线不判负随时续盘。</p>
+          <div class="card-tags">
+            <span>入场 {{ globalConfig.matchEntryFee }} 豆</span>
+            <span>胜 +{{ globalConfig.scoreWinDelta }} 积分</span>
+            <span>白贴 7.5 目</span>
+          </div>
+          <div class="card-actions">
+            <button v-if="go.matching" class="gold-action compact" @click="go.cancelMatch()">取消匹配</button>
+            <button
+              v-else
+              class="gold-action compact"
+              :disabled="store.matching || ddz.matching || mj.matching || moba.matching || ball.matching"
+              @click="go.startMatch()"
+            >
+              开始匹配 <small>›</small>
+            </button>
+          </div>
+        </article>
+
+        <!-- 卡片 7：王国远征 SLG（暂隐藏，不开 slg 服时不展示入口） -->
+        <article v-if="false" class="hall-card slg-card">
           <div class="card-top">
             <span class="game-seal slg">王</span>
             <div>
@@ -493,6 +522,7 @@ import { useFishStore } from '../stores/fishStore'
 import { useMobaStore } from '../stores/mobaStore'
 import { useBallStore } from '../stores/ballStore'
 import { useSlgStore } from '../stores/slgStore'
+import { useGoStore } from '../stores/goStore'
 import { useMailStore } from '../stores/mailStore'
 import { useItemStore } from '../stores/itemStore'
 import GameDialog from './GameDialog.vue'
@@ -551,10 +581,11 @@ const fish = useFishStore()
 const moba = useMobaStore()
 const ball = useBallStore()
 const slg = useSlgStore()
+const go = useGoStore()
 const mailStore = useMailStore()
 const itemStore = useItemStore()
 
-const anyMatching = computed(() => store.matching || ddz.matching || mj.matching || moba.matching || ball.matching)
+const anyMatching = computed(() => store.matching || ddz.matching || mj.matching || moba.matching || ball.matching || go.matching)
 const gomokuStats = computed(() => ({
   wins: store.player?.gomokuStats?.wins ?? 0,
   losses: store.player?.gomokuStats?.losses ?? 0,
@@ -620,6 +651,7 @@ function cancelCurrentMatch() {
   else if (mj.matching) mj.cancelMatch()
   else if (moba.matching) moba.cancelPvpMatch()
   else if (ball.matching) ball.cancelMatch()
+  else if (go.matching) go.cancelMatch()
 }
 
 const notices = computed(() => ({
@@ -780,6 +812,7 @@ h1 { margin:8px 0 0; color:#fff2d5; font:600 clamp(34px,4.4vw,56px)/1.12 var(--d
 .fish-card { background:linear-gradient(160deg, rgba(11,56,74,0.92), rgba(7,26,38,0.95)); border-color:rgba(56,189,248,0.62); }
 .moba-card { background:linear-gradient(160deg, rgba(35,28,70,0.92), rgba(12,18,36,0.96)); border-color:rgba(167,139,250,0.68); }
 .ball-card { background:linear-gradient(160deg, rgba(12,48,74,0.92), rgba(14,22,48,0.96)); border-color:rgba(34,211,238,0.68); }
+.go-card { background:linear-gradient(160deg, rgba(58,42,20,0.92), rgba(24,18,12,0.95)); border-color:rgba(234,179,8,0.6); }
 .card-top { display:flex; align-items:center; gap:14px; }
 .game-seal {
   width:50px; height:50px; border-radius:10px; display:grid; place-items:center; flex-shrink:0;
@@ -792,6 +825,7 @@ h1 { margin:8px 0 0; color:#fff2d5; font:600 clamp(34px,4.4vw,56px)/1.12 var(--d
 .game-seal.fish { background:radial-gradient(at 25% 15%, #0284c7, #0c4a6e); border-color:#7dd3fc; }
 .game-seal.moba { background:radial-gradient(at 25% 15%, #7c3aed, #312e81); border-color:#c4b5fd; }
 .game-seal.ball { background:radial-gradient(at 25% 15%, #06b6d4, #1d4ed8); border-color:#67e8f9; }
+.game-seal.go { background:radial-gradient(at 25% 15%, #a16207, #422006); border-color:#fcd34d; }
 .card-top small { color:#ccb582; font-size:12px; letter-spacing:.08em; }
 .card-top h2 { margin:3px 0 0; font:600 24px var(--display); color:#fff1d0; }
 .card-desc { margin:0; font-size:13px; line-height:1.55; color:#cdd9d0; }

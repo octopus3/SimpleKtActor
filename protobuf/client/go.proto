@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package proto;
+
+option java_package = "game.proto";
+option java_multiple_files = true;
+
+import "common.proto";
+import "error.proto";
+import "chat.proto";
+
+// 开始围棋快速匹配（预扣 50 豆）
+message GoMatchStartReq {
+}
+message GoMatchStartResp {
+  ErrorCode code = 1;    // 错误码（ErrOk 表示入队成功，BeanNotEnough 表示豆子不足）
+  int64 remainBeans = 2; // 扣费后的剩余豆子余额
+  int32 queueSize = 3;   // 当前匹配队列人数
+}
+
+// 取消围棋快速匹配（移出队列后全额退还 50 豆）
+message GoMatchCancelReq {
+}
+message GoMatchCancelResp {
+  ErrorCode code = 1;    // 错误码（ErrOk 表示取消并退豆成功）
+  int64 remainBeans = 2; // 退费后的剩余豆子余额
+}
+
+// 围棋落子操作
+message GoMoveReq {
+  int32 x = 1; // 落子列坐标（0~boardSize-1）
+  int32 y = 2; // 落子行坐标（0~boardSize-1）
+}
+message GoMoveResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示落子成功）
+}
+
+// 围棋虚着（Pass）操作
+message GoPassReq {
+}
+message GoPassResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示虚着成功）
+}
+
+// 围棋认输操作
+message GoResignReq {
+}
+message GoResignResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示认输生效）
+}
+
+// 围棋发起和棋操作
+message GoDrawReq {
+}
+message GoDrawResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示求和请求已发出）
+}
+
+// 围棋同意和棋操作
+message GoDrawAgreeReq {
+}
+message GoDrawAgreeResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示同意和棋成功）
+}
+
+// 围棋拒绝和棋操作
+message GoDrawDisagreeReq {
+}
+message GoDrawDisagreeResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示拒绝和棋成功）
+}
+
+// 围棋匹配成功推送
+message GoMatchSuccessPush {
+  int64 roomId = 1;        // 分配的对局房间 ID
+  int64 opponentId = 2;    // 对手玩家 ID
+  string opponentName = 3; // 对手玩家昵称
+  int32 myColor = 4;       // 己方执子颜色（1=黑棋先手 2=白棋）
+}
+
+// 围棋全量房间快照推送（进房与断线重连恢复使用）
+message GoRoomSnapshotPush {
+  int64 roomId = 1;                      // 对局房间 ID
+  int32 boardSize = 2;                   // 棋盘尺寸（默认 19）
+  repeated GoRoomPlayerInfo players = 3; // 双方玩家信息列表（黑白双方）
+  repeated int32 board = 4;              // 长度为 boardSize*boardSize 的棋盘数组，索引 y*boardSize+x 存储 GoPieceColor 枚举值
+  GoPieceColor currentTurn = 5;          // 当前轮到落子的颜色
+  GoMoveRecord lastMove = 6;             // 最后一手落子/虚着记录（开局尚未落子时为空）
+  int32 totalSteps = 7;                  // 当前已落子总步数
+  int32 consecutivePasses = 8;           // 连续虚着次数（达到 2 次触发终局数目）
+  int32 blackCaptured = 9;               // 黑方累计提子数
+  int32 whiteCaptured = 10;              // 白方累计提子数
+  bool finished = 11;                    // 对局是否已结束
+  int64 pendingDrawOfferBy = 12;         // 待回应的求和发起方玩家 ID（无待处理求和时为 0）
+  repeated ChatMessage recentChats = 13; // 房间内近期聊天记录（最多 50 条）
+}
+
+// 围棋落子/虚着广播推送
+message GoMovePush {
+  int64 roomId = 1;              // 对局房间 ID
+  GoMoveRecord move = 2;         // 本次落子/虚着记录详情
+  repeated int32 captured = 3;   // 本手被提掉的棋子索引列表（y*boardSize+x）
+  int32 blackCaptured = 4;       // 黑方累计提子数
+  int32 whiteCaptured = 5;       // 白方累计提子数
+  int32 consecutivePasses = 6;   // 连续虚着次数
+  GoPieceColor nextTurn = 7;     // 下一手轮到落子的颜色
+}
+
+// 收到对手围棋求和请求推送
+message GoDrawOfferPush {
+  int64 roomId = 1;        // 对局房间 ID
+  int64 fromPlayerId = 2;  // 发起求和的对手玩家 ID
+  string fromNickname = 3; // 发起求和的对手昵称
+}
+
+// 围棋求和回应结果推送
+message GoDrawResultPush {
+  int64 roomId = 1;      // 对局房间 ID
+  bool accepted = 2;     // 对手是否同意和棋
+  int64 responderId = 3; // 回应求和的玩家 ID
+}
+
+// 围棋对手在线状态变化推送
+message GoPlayerStatusPush {
+  int64 roomId = 1;   // 对局房间 ID
+  int64 playerId = 2; // 状态变化的玩家 ID
+  bool online = 3;    // 当前是否在线
+}
+
+// 围棋对局结束结算推送
+message GoFinishPush {
+  int64 roomId = 1;                  // 对局房间 ID
+  GoFinishReason reason = 2;         // 终局原因
+  int64 winnerPlayerId = 3;          // 胜方玩家 ID（和棋时为 0）
+  GoPieceColor winnerColor = 4;      // 胜方执子颜色（和棋时为 GoEmpty）
+  int32 blackScore = 5;              // 黑方数目得分（子+空，10 倍定点数以支持半目，如 1850=185.0）
+  int32 whiteScore = 6;              // 白方数目得分（含贴目，10 倍定点数）
+  repeated GoPlayerSettle settles = 7; // 双方积分与豆子结算明细
+}
+
+//////////下面是一些结构//////////
+
+// 围棋棋子颜色枚举
+enum GoPieceColor {
+  GoEmpty = 0; // 空位
+  GoBlack = 1; // 黑棋（先手）
+  GoWhite = 2; // 白棋（后手）
+}
+
+// 围棋终局原因枚举
+enum GoFinishReason {
+  GoFinishUnknown = 0; // 未知
+  GoFinishCount = 1;   // 双方连续虚着数目终局
+  GoFinishResign = 2;  // 一方认输
+  GoFinishDraw = 3;    // 双方协议和棋
+}
+
+// 围棋房间内玩家信息
+message GoRoomPlayerInfo {
+  PlayerBrief brief = 1;   // 玩家基础档案
+  GoPieceColor color = 2;  // 执子颜色
+  bool online = 3;         // 当前是否在线
+}
+
+// 单步落子/虚着记录
+message GoMoveRecord {
+  int32 step = 1;         // 步数（从 1 开始）
+  int32 x = 2;            // 落子列坐标（虚着时为 -1）
+  int32 y = 3;            // 落子行坐标（虚着时为 -1）
+  GoPieceColor color = 4; // 执子颜色
+  int64 playerId = 5;     // 操作玩家 ID
+  bool isPass = 6;        // 是否为虚着（Pass）
+}
+
+// 单玩家终局结算明细
+message GoPlayerSettle {
+  int64 playerId = 1;   // 玩家 ID
+  int32 scoreDelta = 2; // 积分变化值（胜 +10 / 负 -10 / 和 0）
+  int64 newScore = 3;   // 结算后最新积分
+  int64 newBeans = 4;   // 结算后最新豆子余额
+}

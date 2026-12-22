@@ -1,0 +1,119 @@
+package game.game.modules.go
+
+import game.common.service.IService
+import game.common.service.SingletonFactory
+import game.game.modules.go.manager.GoMatchManager
+import game.game.modules.go.manager.GoRoomProxyManager
+import game.game.modules.go.manager.GoSettleManager
+import game.game.modules.player.actor.PlayerActor
+import game.game.modules.player.model.Player
+import game.proto.ChatSendReq
+import game.proto.GoMoveReq
+import game.rpc.proto.GameGoMatchSuccessAsk
+import game.rpc.proto.GameGoSettleAnswer
+import game.rpc.proto.GameGoSettleAsk
+
+/*
+ 功能：Game 节点围棋玩法领域唯一对外入口（匹配、对局转发、房间聊天与终局结算）。
+ */
+object GoService : IService {
+    private val goMatchManager: GoMatchManager
+        get() = SingletonFactory.getInst(GoMatchManager::class.java)
+
+    private val goRoomProxyManager: GoRoomProxyManager
+        get() = SingletonFactory.getInst(GoRoomProxyManager::class.java)
+
+    private val goSettleManager: GoSettleManager
+        get() = SingletonFactory.getInst(GoSettleManager::class.java)
+
+    /*
+     功能：处理开始围棋快速匹配请求（预扣入场费）。
+     */
+    suspend fun handleGoMatchStart(player: Player) {
+        goMatchManager.handleGoMatchStart(player)
+    }
+
+    /*
+     功能：处理取消围棋快速匹配请求（确认出队后退款）。
+     */
+    suspend fun handleGoMatchCancel(player: Player) {
+        goMatchManager.handleGoMatchCancel(player)
+    }
+
+    /*
+     功能：绑定围棋匹配成功的房间并推送对局信息。
+     */
+    fun applyGoMatchAssignment(actor: PlayerActor, req: GameGoMatchSuccessAsk) {
+        goMatchManager.applyGoMatchAssignment(actor, req)
+    }
+
+    /*
+     功能：处理围棋落子请求。
+     */
+    suspend fun handleGoMove(player: Player, request: GoMoveReq) {
+        goRoomProxyManager.handleGoMove(player, request)
+    }
+
+    /*
+     功能：处理围棋虚着请求。
+     */
+    suspend fun handleGoPass(player: Player) {
+        goRoomProxyManager.handleGoPass(player)
+    }
+
+    /*
+     功能：处理围棋认输请求。
+     */
+    suspend fun handleGoResign(player: Player) {
+        goRoomProxyManager.handleGoResign(player)
+    }
+
+    /*
+     功能：处理围棋发起求和请求。
+     */
+    suspend fun handleGoDraw(player: Player) {
+        goRoomProxyManager.handleGoDraw(player)
+    }
+
+    /*
+     功能：处理围棋同意求和请求。
+     */
+    suspend fun handleGoDrawAgree(player: Player) {
+        goRoomProxyManager.handleGoDrawAgree(player)
+    }
+
+    /*
+     功能：处理围棋拒绝求和请求。
+     */
+    suspend fun handleGoDrawDisagree(player: Player) {
+        goRoomProxyManager.handleGoDrawDisagree(player)
+    }
+
+    /*
+     功能：处理读取围棋房间聊天历史请求。
+     */
+    suspend fun handleGoRoomChatHistory(player: Player) {
+        goRoomProxyManager.handleGoRoomChatHistory(player)
+    }
+
+    /*
+     功能：处理发送围棋房间聊天消息请求。
+     */
+    suspend fun handleGoRoomChatSend(player: Player, request: ChatSendReq) {
+        goRoomProxyManager.handleGoRoomChatSend(player, request)
+    }
+
+    /*
+     功能：将在线围棋对局终局结算计入玩家主档。
+     */
+    suspend fun applyOnlineGoSettlement(actor: PlayerActor, req: GameGoSettleAsk): GameGoSettleAnswer {
+        return goSettleManager.applyGoSettlement(actor, req)
+    }
+
+    /*
+     功能：处理离线玩家围棋对局终局结算兜底落库。
+     */
+    suspend fun applyOfflineGoSettlement(req: GameGoSettleAsk): GameGoSettleAnswer {
+        return goSettleManager.applyOfflineGoSettlement(req)
+    }
+}

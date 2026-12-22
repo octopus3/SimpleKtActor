@@ -449,4 +449,30 @@ enum MsgId {
 
   MsgSlgMigrateSuccessPush = 2250; // 永久迁服成功零断线热切通知推送
   MsgSlgKvkStatePush = 2252;       // 跨服 KvK 阶段变更与实时战报推送
+
+  // ==================== 围棋对战系统 (2300~2399) ====================
+  MsgGoMatchStartReq = 2301;       // 加入围棋匹配队列请求
+  MsgGoMatchStartResp = 2302;      // 加入围棋匹配队列响应
+  MsgGoMatchCancelReq = 2303;      // 取消围棋匹配请求
+  MsgGoMatchCancelResp = 2304;     // 取消围棋匹配响应
+  MsgGoMoveReq = 2305;             // 围棋落子请求
+  MsgGoMoveResp = 2306;            // 围棋落子响应
+  MsgGoPassReq = 2307;             // 围棋虚着（Pass）请求
+  MsgGoPassResp = 2308;            // 围棋虚着（Pass）响应
+  MsgGoResignReq = 2309;           // 围棋认输请求
+  MsgGoResignResp = 2310;          // 围棋认输响应
+  MsgGoDrawReq = 2311;             // 围棋发起和棋请求
+  MsgGoDrawResp = 2312;            // 围棋发起和棋响应
+  MsgGoDrawAgreeReq = 2313;        // 围棋同意和棋请求
+  MsgGoDrawAgreeResp = 2314;       // 围棋同意和棋响应
+  MsgGoDrawDisagreeReq = 2315;     // 围棋拒绝和棋请求
+  MsgGoDrawDisagreeResp = 2316;    // 围棋拒绝和棋响应
+
+  MsgGoMatchSuccessPush = 2350;    // 围棋匹配成功通知推送
+  MsgGoRoomSnapshotPush = 2352;    // 围棋房间与棋盘全量快照推送
+  MsgGoMovePush = 2354;            // 围棋落子/虚着更新推送
+  MsgGoFinishPush = 2356;          // 围棋终局结算推送
+  MsgGoDrawOfferPush = 2358;       // 收到对手围棋求和请求推送
+  MsgGoDrawResultPush = 2360;      // 围棋求和回应结果推送
+  MsgGoPlayerStatusPush = 2362;    // 围棋对手在线状态变化推送
 }

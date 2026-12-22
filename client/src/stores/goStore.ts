@@ -1,0 +1,296 @@
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
+import { proto } from '../proto/game_proto'
+import { decodeView, type ProtoView } from '../net/protoView'
+import { errorCodeText } from '../net/errorText'
+import { globalConfig } from '../config/globalConfig'
+import { useGameStore } from './gameStore'
+
+export const useGoStore = defineStore('go', () => {
+  const gameStore = useGameStore()
+
+  // ==================== 匹配状态 ====================
+  const matching = ref(false)
+  const matchQueueSize = ref(0)
+
+  // ==================== 房间与棋盘状态 ====================
+  const roomId = ref('')
+  const boardSize = ref(19)
+  const roomPlayers = ref<ProtoView<proto.IGoRoomPlayerInfo>[]>([])
+  const board = ref<number[]>([])
+  const currentTurn = ref<number>(proto.GoPieceColor.GoBlack)
+  const lastMove = ref<ProtoView<proto.IGoMoveRecord> | null>(null)
+  const totalSteps = ref(0)
+  const consecutivePasses = ref(0)
+  const blackCaptured = ref(0)
+  const whiteCaptured = ref(0)
+  const roomFinished = ref(false)
+  const pendingDrawOfferBy = ref('')
+  const incomingDrawOffer = ref<{ fromPlayerId: string; fromNickname: string } | null>(null)
+  const finishData = ref<ProtoView<proto.IGoFinishPush> | null>(null)
+
+  const myRoomPlayer = computed(() => roomPlayers.value.find((p) => p.brief?.playerId === gameStore.myPlayerId) ?? null)
+  const isMyTurn = computed(() => !roomFinished.value && !!myRoomPlayer.value && myRoomPlayer.value.color === currentTurn.value)
+
+  function send(msgId: proto.MsgId, body?: Uint8Array) {
+    gameStore.sendProto(msgId, body)
+  }
+
+  function startMatch() {
+    send(proto.MsgId.MsgGoMatchStartReq, proto.GoMatchStartReq.encode({}).finish())
+  }
+
+  function cancelMatch() {
+    send(proto.MsgId.MsgGoMatchCancelReq, proto.GoMatchCancelReq.encode({}).finish())
+  }
+
+  function makeMove(x: number, y: number) {
+    if (!isMyTurn.value) {
+      return
+    }
+    send(proto.MsgId.MsgGoMoveReq, proto.GoMoveReq.encode({ x, y }).finish())
+  }
+
+  function pass() {
+    send(proto.MsgId.MsgGoPassReq, proto.GoPassReq.encode({}).finish())
+  }
+
+  function resign() {
+    send(proto.MsgId.MsgGoResignReq, proto.GoResignReq.encode({}).finish())
+  }
+
+  function offerDraw() {
+    send(proto.MsgId.MsgGoDrawReq, proto.GoDrawReq.encode({}).finish())
+  }
+
+  function respondDraw(accept: boolean) {
+    if (accept) {
+      send(proto.MsgId.MsgGoDrawAgreeReq, proto.GoDrawAgreeReq.encode({}).finish())
+    } else {
+      send(proto.MsgId.MsgGoDrawDisagreeReq, proto.GoDrawDisagreeReq.encode({}).finish())
+    }
+    incomingDrawOffer.value = null
+  }
+
+  function clearRoom() {
+    roomId.value = ''
+    roomPlayers.value = []
+    board.value = []
+    currentTurn.value = proto.GoPieceColor.GoBlack
+    lastMove.value = null
+    totalSteps.value = 0
+    consecutivePasses.value = 0
+    blackCaptured.value = 0
+    whiteCaptured.value = 0
+    roomFinished.value = false
+    pendingDrawOfferBy.value = ''
+    incomingDrawOffer.value = null
+    finishData.value = null
+  }
+
+  function leaveFinishedRoom() {
+    clearRoom()
+    gameStore.roomChats = []
+    gameStore.activeGameType = proto.GameType.GameUnknown
+    gameStore.stage = 'lobby'
+  }
+
+  function resetAll() {
+    matching.value = false
+    matchQueueSize.value = 0
+    clearRoom()
+  }
+
+  function enterRoomStage() {
+    gameStore.activeGameType = proto.GameType.GameGo
+    gameStore.stage = 'room'
+  }
+
+  function applySnapshot(snap: ProtoView<proto.IGoRoomSnapshotPush>) {
+    matching.value = false
+    roomId.value = snap.roomId || ''
+    boardSize.value = snap.boardSize || 19
+    roomPlayers.value = snap.players || []
+    board.value = snap.board?.length ? [...snap.board] : new Array(boardSize.value * boardSize.value).fill(0)
+    currentTurn.value = snap.currentTurn ?? proto.GoPieceColor.GoEmpty
+    lastMove.value = snap.lastMove ?? null
+    totalSteps.value = snap.totalSteps || 0
+    consecutivePasses.value = snap.consecutivePasses || 0
+    blackCaptured.value = snap.blackCaptured || 0
+    whiteCaptured.value = snap.whiteCaptured || 0
+    roomFinished.value = !!snap.finished
+    pendingDrawOfferBy.value = snap.pendingDrawOfferBy || ''
+    gameStore.roomChats = snap.recentChats || []
+    // 重连时若对手的求和仍待回应，恢复求和确认弹窗
+    if (pendingDrawOfferBy.value && pendingDrawOfferBy.value !== gameStore.myPlayerId) {
+      const offerPlayer = roomPlayers.value.find((p) => p.brief?.playerId === pendingDrawOfferBy.value)
+      incomingDrawOffer.value = { fromPlayerId: pendingDrawOfferBy.value, fromNickname: offerPlayer?.brief?.nickname || '对手' }
+    } else {
+      incomingDrawOffer.value = null
+    }
+    enterRoomStage()
+  }
+
+  function applyMove(push: ProtoView<proto.IGoMovePush>) {
+    const move = push.move
+    if (move && !move.isPass) {
+      const nextBoard = [...board.value]
+      nextBoard[(move.y ?? 0) * boardSize.value + (move.x ?? 0)] = move.color ?? 0
+      for (const capturedIndex of push.captured || []) {
+        nextBoard[capturedIndex] = proto.GoPieceColor.GoEmpty
+      }
+      board.value = nextBoard
+    }
+    lastMove.value = move ?? null
+    totalSteps.value = move?.step ?? totalSteps.value
+    blackCaptured.value = push.blackCaptured || 0
+    whiteCaptured.value = push.whiteCaptured || 0
+    consecutivePasses.value = push.consecutivePasses || 0
+    currentTurn.value = push.nextTurn ?? proto.GoPieceColor.GoEmpty
+    // 任意一手都会让未回应的求和失效
+    pendingDrawOfferBy.value = ''
+    incomingDrawOffer.value = null
+    if (move?.isPass && move.playerId !== gameStore.myPlayerId && !roomFinished.value) {
+      gameStore.showToast('对手选择了虚着（停一手）')
+    }
+  }
+
+  // 只有错误码需要提示的简单回包
+  const codeOnlyRespTypes: Partial<Record<number, { decode(bytes: Uint8Array): { code?: number | null } }>> = {
+    [proto.MsgId.MsgGoMoveResp]: proto.GoMoveResp,
+    [proto.MsgId.MsgGoPassResp]: proto.GoPassResp,
+    [proto.MsgId.MsgGoResignResp]: proto.GoResignResp,
+    [proto.MsgId.MsgGoDrawAgreeResp]: proto.GoDrawAgreeResp,
+    [proto.MsgId.MsgGoDrawDisagreeResp]: proto.GoDrawDisagreeResp,
+  }
+
+  gameStore.registerResetListener(resetAll)
+
+  gameStore.registerMessageListener((msgId, body) => {
+    const codeOnlyRespType = codeOnlyRespTypes[msgId]
+    if (codeOnlyRespType) {
+      const code = codeOnlyRespType.decode(body).code ?? proto.ErrorCode.ErrOk
+      if (code !== proto.ErrorCode.ErrOk) {
+        gameStore.showToast(errorCodeText(code), true)
+      }
+      return
+    }
+    switch (msgId) {
+      case proto.MsgId.MsgGoMatchStartResp: {
+        const resp = decodeView(proto.GoMatchStartResp, body)
+        if (resp.code !== proto.ErrorCode.ErrOk) {
+          gameStore.showToast(errorCodeText(resp.code), true)
+          return
+        }
+        // 即时配对时匹配成功推送可能先到，已在房间则不再标记匹配中
+        if (!roomId.value) {
+          matching.value = true
+          matchQueueSize.value = resp.queueSize || 1
+        }
+        gameStore.showToast(`已加入围棋匹配（预扣 ${globalConfig.matchEntryFee} 豆）`)
+        break
+      }
+      case proto.MsgId.MsgGoMatchCancelResp: {
+        const resp = decodeView(proto.GoMatchCancelResp, body)
+        matching.value = false
+        if (resp.code === proto.ErrorCode.ErrOk) {
+          gameStore.showToast(`已取消围棋匹配并退还 ${globalConfig.matchEntryFee} 豆`)
+        } else {
+          gameStore.showToast(errorCodeText(resp.code), true)
+        }
+        break
+      }
+      case proto.MsgId.MsgGoMatchSuccessPush: {
+        const push = decodeView(proto.GoMatchSuccessPush, body)
+        matching.value = false
+        // Room 建房时的首帧快照可能先于本推送到达，同一房间不能清空已收到的棋盘
+        if (roomId.value !== push.roomId) {
+          clearRoom()
+          roomId.value = push.roomId || ''
+        }
+        enterRoomStage()
+        gameStore.showToast(`匹配成功！对手：${push.opponentName}，您执${push.myColor === proto.GoPieceColor.GoBlack ? '黑先手' : '白后手'}`)
+        break
+      }
+      case proto.MsgId.MsgGoRoomSnapshotPush: {
+        applySnapshot(decodeView(proto.GoRoomSnapshotPush, body))
+        break
+      }
+      case proto.MsgId.MsgGoMovePush: {
+        applyMove(decodeView(proto.GoMovePush, body))
+        break
+      }
+      case proto.MsgId.MsgGoDrawResp: {
+        const resp = decodeView(proto.GoDrawResp, body)
+        if (resp.code === proto.ErrorCode.ErrOk) {
+          pendingDrawOfferBy.value = gameStore.myPlayerId
+          gameStore.showToast('已向对手发起求和，等待对方回应')
+        } else {
+          gameStore.showToast(errorCodeText(resp.code), true)
+        }
+        break
+      }
+      case proto.MsgId.MsgGoDrawOfferPush: {
+        const push = decodeView(proto.GoDrawOfferPush, body)
+        pendingDrawOfferBy.value = push.fromPlayerId || ''
+        incomingDrawOffer.value = { fromPlayerId: push.fromPlayerId || '', fromNickname: push.fromNickname || '对手' }
+        break
+      }
+      case proto.MsgId.MsgGoDrawResultPush: {
+        const push = decodeView(proto.GoDrawResultPush, body)
+        pendingDrawOfferBy.value = ''
+        incomingDrawOffer.value = null
+        if (!push.accepted && push.responderId !== gameStore.myPlayerId) {
+          gameStore.showToast('对手拒绝了求和请求')
+        }
+        break
+      }
+      case proto.MsgId.MsgGoFinishPush: {
+        const push = decodeView(proto.GoFinishPush, body)
+        roomFinished.value = true
+        currentTurn.value = proto.GoPieceColor.GoEmpty
+        pendingDrawOfferBy.value = ''
+        incomingDrawOffer.value = null
+        finishData.value = push
+        break
+      }
+      case proto.MsgId.MsgGoPlayerStatusPush: {
+        const push = decodeView(proto.GoPlayerStatusPush, body)
+        roomPlayers.value = roomPlayers.value.map((p) =>
+          p.brief?.playerId === push.playerId ? { ...p, online: !!push.online } : p,
+        )
+        gameStore.showToast(push.online ? '对手已重新连回房间' : '对手已离线（对局保留，等待重连）')
+        break
+      }
+    }
+  })
+
+  return {
+    matching,
+    matchQueueSize,
+    roomId,
+    boardSize,
+    roomPlayers,
+    board,
+    currentTurn,
+    lastMove,
+    totalSteps,
+    consecutivePasses,
+    blackCaptured,
+    whiteCaptured,
+    roomFinished,
+    pendingDrawOfferBy,
+    incomingDrawOffer,
+    finishData,
+    myRoomPlayer,
+    isMyTurn,
+    startMatch,
+    cancelMatch,
+    makeMove,
+    pass,
+    resign,
+    offerDraw,
+    respondDraw,
+    leaveFinishedRoom,
+  }
+})

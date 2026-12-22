@@ -13,6 +13,7 @@ import game.game.clientMessage.registry.PlayerRequestRegistry
 import game.game.modules.event.model.PlayerMinuteHeartbeatEventData
 import game.game.modules.ddz.DdzService
 import game.game.modules.fish.FishService
+import game.game.modules.go.GoService
 import game.game.modules.gomoku.GomokuService
 import game.game.modules.mj.MjService
 import game.game.modules.moba.MobaService
@@ -43,6 +44,10 @@ import game.rpc.proto.GameFishRewardBatchAnswer
 import game.rpc.proto.GameFishRewardBatchAsk
 import game.rpc.proto.GameFishSeatLeaveSettleAnswer
 import game.rpc.proto.GameFishSeatLeaveSettleAsk
+import game.rpc.proto.GameGoMatchSuccessAnswer
+import game.rpc.proto.GameGoMatchSuccessAsk
+import game.rpc.proto.GameGoSettleAnswer
+import game.rpc.proto.GameGoSettleAsk
 import game.rpc.proto.GameGomokuMatchSuccessAnswer
 import game.rpc.proto.GameGomokuMatchSuccessAsk
 import game.rpc.proto.GameGomokuSettleAnswer
@@ -115,6 +120,9 @@ object PlayerService : IService {
 
     private val gomokuService: GomokuService
         get() = SingletonFactory.getInst(GomokuService::class.java)
+
+    private val goService: GoService
+        get() = SingletonFactory.getInst(GoService::class.java)
 
     private val ddzService: DdzService
         get() = SingletonFactory.getInst(DdzService::class.java)
@@ -196,6 +204,24 @@ object PlayerService : IService {
             return onlineResp
         }
         return gomokuService.applyOfflineGomokuSettlement(request)
+    }
+
+    /*
+     功能：通知玩家围棋匹配成功并绑定围棋房间。
+     */
+    suspend fun callPlayerActorGoMatchSuccess(request: GameGoMatchSuccessAsk): GameGoMatchSuccessAnswer {
+        return playerActorManager.callPlayerActorGoMatchSuccess(request)
+    }
+
+    /*
+     功能：处理玩家围棋对局结算（在线走 PlayerActor 串行处理，离线走 GoService 兜底落库）。
+     */
+    suspend fun callPlayerActorOrOfflineGoGameSettle(request: GameGoSettleAsk): GameGoSettleAnswer {
+        val onlineAnswer = playerActorManager.callPlayerActorGoGameSettle(request)
+        if (onlineAnswer != null) {
+            return onlineAnswer
+        }
+        return goService.applyOfflineGoSettlement(request)
     }
 
     /*

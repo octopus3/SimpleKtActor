@@ -223,4 +223,18 @@ enum ErrorCode {
   SlgKvkAlreadyIn = 2213;           // 当前已身处跨服 KvK 战场
   SlgKvkNotIn = 2214;               // 当前不在跨服 KvK 战场中
   SlgKvkItemNotEnough = 2215;       // 跨服战场传送令不足
+
+  // ==================== 围棋对战系统 (2300~2399) ====================
+  GoAlreadyMatching = 2300;         // 已在围棋匹配队列中
+  GoNotMatching = 2301;             // 当前不在围棋匹配队列中
+  GoAlreadyInRoom = 2302;           // 已在围棋对局房间中
+  GoRoomNotFound = 2303;            // 围棋对局房间不存在或已结束
+  GoNotYourTurn = 2304;             // 当前未轮到你落子
+  GoPosInvalid = 2305;              // 落子坐标越界
+  GoPosOccupied = 2306;             // 目标位置已有棋子
+  GoSuicideForbidden = 2307;        // 禁止自杀（落子后无气且未提子）
+  GoKoForbidden = 2308;             // 禁止打劫立即回提
+  GoGameAlreadyFinished = 2309;     // 围棋对局已结束
+  GoDrawAlreadyPending = 2310;      // 已有待回应的围棋求和
+  GoDrawNoPending = 2311;           // 当前没有可回应的围棋求和
 }

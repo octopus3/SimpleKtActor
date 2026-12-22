@@ -577,6 +577,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tabs != null && Object.hasOwnProperty.call(message, "tabs")) {
@@ -1311,6 +1323,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.tabs) {
@@ -2071,6 +2131,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -2809,6 +2881,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.addedBeans != null)
                 if ($util.Long)
@@ -3519,6 +3639,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -4256,6 +4388,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.addedBeans != null)
@@ -6886,6 +7066,18 @@ export const proto = $root.proto = (() => {
      * @property {number} SlgKvkAlreadyIn=2213 SlgKvkAlreadyIn value
      * @property {number} SlgKvkNotIn=2214 SlgKvkNotIn value
      * @property {number} SlgKvkItemNotEnough=2215 SlgKvkItemNotEnough value
+     * @property {number} GoAlreadyMatching=2300 GoAlreadyMatching value
+     * @property {number} GoNotMatching=2301 GoNotMatching value
+     * @property {number} GoAlreadyInRoom=2302 GoAlreadyInRoom value
+     * @property {number} GoRoomNotFound=2303 GoRoomNotFound value
+     * @property {number} GoNotYourTurn=2304 GoNotYourTurn value
+     * @property {number} GoPosInvalid=2305 GoPosInvalid value
+     * @property {number} GoPosOccupied=2306 GoPosOccupied value
+     * @property {number} GoSuicideForbidden=2307 GoSuicideForbidden value
+     * @property {number} GoKoForbidden=2308 GoKoForbidden value
+     * @property {number} GoGameAlreadyFinished=2309 GoGameAlreadyFinished value
+     * @property {number} GoDrawAlreadyPending=2310 GoDrawAlreadyPending value
+     * @property {number} GoDrawNoPending=2311 GoDrawNoPending value
      */
     proto.ErrorCode = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -7063,6 +7255,18 @@ export const proto = $root.proto = (() => {
         values[valuesById[2213] = "SlgKvkAlreadyIn"] = 2213;
         values[valuesById[2214] = "SlgKvkNotIn"] = 2214;
         values[valuesById[2215] = "SlgKvkItemNotEnough"] = 2215;
+        values[valuesById[2300] = "GoAlreadyMatching"] = 2300;
+        values[valuesById[2301] = "GoNotMatching"] = 2301;
+        values[valuesById[2302] = "GoAlreadyInRoom"] = 2302;
+        values[valuesById[2303] = "GoRoomNotFound"] = 2303;
+        values[valuesById[2304] = "GoNotYourTurn"] = 2304;
+        values[valuesById[2305] = "GoPosInvalid"] = 2305;
+        values[valuesById[2306] = "GoPosOccupied"] = 2306;
+        values[valuesById[2307] = "GoSuicideForbidden"] = 2307;
+        values[valuesById[2308] = "GoKoForbidden"] = 2308;
+        values[valuesById[2309] = "GoGameAlreadyFinished"] = 2309;
+        values[valuesById[2310] = "GoDrawAlreadyPending"] = 2310;
+        values[valuesById[2311] = "GoDrawNoPending"] = 2311;
         return values;
     })();
 
@@ -7727,6 +7931,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -8480,6 +8696,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -9197,6 +9461,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.item != null && Object.hasOwnProperty.call(message, "item")) {
@@ -9931,6 +10207,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.item != null) {
                 if (!$util.isObject(object.item))
@@ -10643,6 +10967,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -11377,6 +11713,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.itemId != null)
@@ -12132,6 +12516,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.record != null && Object.hasOwnProperty.call(message, "record")) {
@@ -12868,6 +13264,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.record != null) {
@@ -14831,6 +15275,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -15577,6 +16033,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.tiers) {
@@ -16338,6 +16842,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -17073,6 +17589,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -17703,6 +18267,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.refundedBeans != null && Object.hasOwnProperty.call(message, "refundedBeans"))
@@ -18431,6 +19007,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.refundedBeans != null)
@@ -19177,6 +19801,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -19903,6 +20539,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -20571,6 +21255,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.newCellCount != null && Object.hasOwnProperty.call(message, "newCellCount"))
@@ -21300,6 +21996,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.newCellCount != null)
                 message.newCellCount = object.newCellCount | 0;
@@ -21974,6 +22718,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.ejectedCount != null && Object.hasOwnProperty.call(message, "ejectedCount"))
@@ -22703,6 +23459,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.ejectedCount != null)
                 message.ejectedCount = object.ejectedCount | 0;
@@ -23362,6 +24166,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -24087,6 +24903,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             return message;
@@ -30465,6 +31329,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -31190,6 +32066,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             return message;
@@ -31961,6 +32885,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
@@ -32711,6 +33647,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             switch (object.channel) {
@@ -34439,6 +35423,29 @@ export const proto = $root.proto = (() => {
                 case 2226:
                 case 2250:
                 case 2252:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2350:
+                case 2352:
+                case 2354:
+                case 2356:
+                case 2358:
+                case 2360:
+                case 2362:
                     break;
                 }
             if (message.body != null && Object.hasOwnProperty.call(message, "body"))
@@ -36004,6 +37011,98 @@ export const proto = $root.proto = (() => {
             case 2252:
                 message.msgId = 2252;
                 break;
+            case "MsgGoMatchStartReq":
+            case 2301:
+                message.msgId = 2301;
+                break;
+            case "MsgGoMatchStartResp":
+            case 2302:
+                message.msgId = 2302;
+                break;
+            case "MsgGoMatchCancelReq":
+            case 2303:
+                message.msgId = 2303;
+                break;
+            case "MsgGoMatchCancelResp":
+            case 2304:
+                message.msgId = 2304;
+                break;
+            case "MsgGoMoveReq":
+            case 2305:
+                message.msgId = 2305;
+                break;
+            case "MsgGoMoveResp":
+            case 2306:
+                message.msgId = 2306;
+                break;
+            case "MsgGoPassReq":
+            case 2307:
+                message.msgId = 2307;
+                break;
+            case "MsgGoPassResp":
+            case 2308:
+                message.msgId = 2308;
+                break;
+            case "MsgGoResignReq":
+            case 2309:
+                message.msgId = 2309;
+                break;
+            case "MsgGoResignResp":
+            case 2310:
+                message.msgId = 2310;
+                break;
+            case "MsgGoDrawReq":
+            case 2311:
+                message.msgId = 2311;
+                break;
+            case "MsgGoDrawResp":
+            case 2312:
+                message.msgId = 2312;
+                break;
+            case "MsgGoDrawAgreeReq":
+            case 2313:
+                message.msgId = 2313;
+                break;
+            case "MsgGoDrawAgreeResp":
+            case 2314:
+                message.msgId = 2314;
+                break;
+            case "MsgGoDrawDisagreeReq":
+            case 2315:
+                message.msgId = 2315;
+                break;
+            case "MsgGoDrawDisagreeResp":
+            case 2316:
+                message.msgId = 2316;
+                break;
+            case "MsgGoMatchSuccessPush":
+            case 2350:
+                message.msgId = 2350;
+                break;
+            case "MsgGoRoomSnapshotPush":
+            case 2352:
+                message.msgId = 2352;
+                break;
+            case "MsgGoMovePush":
+            case 2354:
+                message.msgId = 2354;
+                break;
+            case "MsgGoFinishPush":
+            case 2356:
+                message.msgId = 2356;
+                break;
+            case "MsgGoDrawOfferPush":
+            case 2358:
+                message.msgId = 2358;
+                break;
+            case "MsgGoDrawResultPush":
+            case 2360:
+                message.msgId = 2360;
+                break;
+            case "MsgGoPlayerStatusPush":
+            case 2362:
+                message.msgId = 2362;
+                break;
             }
             if (object.body != null)
                 if (typeof object.body === "string")
@@ -37140,6 +38239,7 @@ export const proto = $root.proto = (() => {
      * @property {number} GameMoba=5 GameMoba value
      * @property {number} GameBall=6 GameBall value
      * @property {number} GameSlg=7 GameSlg value
+     * @property {number} GameGo=8 GameGo value
      */
     proto.GameType = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -37151,6 +38251,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[5] = "GameMoba"] = 5;
         values[valuesById[6] = "GameBall"] = 6;
         values[valuesById[7] = "GameSlg"] = 7;
+        values[valuesById[8] = "GameGo"] = 8;
         return values;
     })();
 
@@ -40327,6 +41428,29 @@ export const proto = $root.proto = (() => {
      * @property {number} MsgSlgKvkExitResp=2226 MsgSlgKvkExitResp value
      * @property {number} MsgSlgMigrateSuccessPush=2250 MsgSlgMigrateSuccessPush value
      * @property {number} MsgSlgKvkStatePush=2252 MsgSlgKvkStatePush value
+     * @property {number} MsgGoMatchStartReq=2301 MsgGoMatchStartReq value
+     * @property {number} MsgGoMatchStartResp=2302 MsgGoMatchStartResp value
+     * @property {number} MsgGoMatchCancelReq=2303 MsgGoMatchCancelReq value
+     * @property {number} MsgGoMatchCancelResp=2304 MsgGoMatchCancelResp value
+     * @property {number} MsgGoMoveReq=2305 MsgGoMoveReq value
+     * @property {number} MsgGoMoveResp=2306 MsgGoMoveResp value
+     * @property {number} MsgGoPassReq=2307 MsgGoPassReq value
+     * @property {number} MsgGoPassResp=2308 MsgGoPassResp value
+     * @property {number} MsgGoResignReq=2309 MsgGoResignReq value
+     * @property {number} MsgGoResignResp=2310 MsgGoResignResp value
+     * @property {number} MsgGoDrawReq=2311 MsgGoDrawReq value
+     * @property {number} MsgGoDrawResp=2312 MsgGoDrawResp value
+     * @property {number} MsgGoDrawAgreeReq=2313 MsgGoDrawAgreeReq value
+     * @property {number} MsgGoDrawAgreeResp=2314 MsgGoDrawAgreeResp value
+     * @property {number} MsgGoDrawDisagreeReq=2315 MsgGoDrawDisagreeReq value
+     * @property {number} MsgGoDrawDisagreeResp=2316 MsgGoDrawDisagreeResp value
+     * @property {number} MsgGoMatchSuccessPush=2350 MsgGoMatchSuccessPush value
+     * @property {number} MsgGoRoomSnapshotPush=2352 MsgGoRoomSnapshotPush value
+     * @property {number} MsgGoMovePush=2354 MsgGoMovePush value
+     * @property {number} MsgGoFinishPush=2356 MsgGoFinishPush value
+     * @property {number} MsgGoDrawOfferPush=2358 MsgGoDrawOfferPush value
+     * @property {number} MsgGoDrawResultPush=2360 MsgGoDrawResultPush value
+     * @property {number} MsgGoPlayerStatusPush=2362 MsgGoPlayerStatusPush value
      */
     proto.MsgId = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -40713,6 +41837,29 @@ export const proto = $root.proto = (() => {
         values[valuesById[2226] = "MsgSlgKvkExitResp"] = 2226;
         values[valuesById[2250] = "MsgSlgMigrateSuccessPush"] = 2250;
         values[valuesById[2252] = "MsgSlgKvkStatePush"] = 2252;
+        values[valuesById[2301] = "MsgGoMatchStartReq"] = 2301;
+        values[valuesById[2302] = "MsgGoMatchStartResp"] = 2302;
+        values[valuesById[2303] = "MsgGoMatchCancelReq"] = 2303;
+        values[valuesById[2304] = "MsgGoMatchCancelResp"] = 2304;
+        values[valuesById[2305] = "MsgGoMoveReq"] = 2305;
+        values[valuesById[2306] = "MsgGoMoveResp"] = 2306;
+        values[valuesById[2307] = "MsgGoPassReq"] = 2307;
+        values[valuesById[2308] = "MsgGoPassResp"] = 2308;
+        values[valuesById[2309] = "MsgGoResignReq"] = 2309;
+        values[valuesById[2310] = "MsgGoResignResp"] = 2310;
+        values[valuesById[2311] = "MsgGoDrawReq"] = 2311;
+        values[valuesById[2312] = "MsgGoDrawResp"] = 2312;
+        values[valuesById[2313] = "MsgGoDrawAgreeReq"] = 2313;
+        values[valuesById[2314] = "MsgGoDrawAgreeResp"] = 2314;
+        values[valuesById[2315] = "MsgGoDrawDisagreeReq"] = 2315;
+        values[valuesById[2316] = "MsgGoDrawDisagreeResp"] = 2316;
+        values[valuesById[2350] = "MsgGoMatchSuccessPush"] = 2350;
+        values[valuesById[2352] = "MsgGoRoomSnapshotPush"] = 2352;
+        values[valuesById[2354] = "MsgGoMovePush"] = 2354;
+        values[valuesById[2356] = "MsgGoFinishPush"] = 2356;
+        values[valuesById[2358] = "MsgGoDrawOfferPush"] = 2358;
+        values[valuesById[2360] = "MsgGoDrawResultPush"] = 2360;
+        values[valuesById[2362] = "MsgGoPlayerStatusPush"] = 2362;
         return values;
     })();
 
@@ -41277,6 +42424,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -42012,6 +43171,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -42711,6 +43918,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -43446,6 +44665,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -44077,6 +45344,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -44803,6 +46082,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -45440,6 +46767,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -46166,6 +47505,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -46833,6 +48220,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -47559,6 +48958,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -48158,6 +49605,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -48884,6 +50343,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -49536,6 +51043,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -50265,6 +51784,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -50889,6 +52456,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -51623,6 +53202,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.games) {
@@ -52410,6 +54037,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -53171,6 +54810,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.replayId != null)
@@ -61804,6 +63491,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -62545,6 +64244,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -63276,6 +65023,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -64014,6 +65773,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -64744,6 +66551,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -65476,6 +67295,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -66132,6 +67999,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -66864,6 +68743,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -67589,6 +69516,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.seat != null && Object.hasOwnProperty.call(message, "seat"))
@@ -68324,6 +70263,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.seat != null)
                 message.seat = object.seat | 0;
@@ -68985,6 +70972,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -69717,6 +71716,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -70412,6 +72459,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.cannonLevel != null && Object.hasOwnProperty.call(message, "cannonLevel"))
@@ -71141,6 +73200,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.cannonLevel != null)
                 message.cannonLevel = object.cannonLevel | 0;
@@ -71838,6 +73945,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.bulletId != null && Object.hasOwnProperty.call(message, "bulletId"))
@@ -72570,6 +74689,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.bulletId != null)
                 if ($util.Long)
@@ -73261,6 +75428,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.packs != null && Object.hasOwnProperty.call(message, "packs")) {
@@ -74001,6 +76180,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.packs) {
@@ -74774,6 +77001,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.packId != null && Object.hasOwnProperty.call(message, "packId"))
@@ -75514,6 +77753,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.packId != null)
@@ -85602,6 +87889,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.friends != null && Object.hasOwnProperty.call(message, "friends")) {
@@ -86352,6 +88651,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.friends) {
                 if (!Array.isArray(object.friends))
@@ -87048,6 +89395,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -87774,6 +90133,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -88392,6 +90799,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.applies != null && Object.hasOwnProperty.call(message, "applies")) {
@@ -89127,6 +91546,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.applies) {
                 if (!Array.isArray(object.applies))
@@ -89821,6 +92288,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -90547,6 +93026,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -91200,6 +93727,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -91926,6 +94465,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -92582,6 +95169,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.results != null && Object.hasOwnProperty.call(message, "results")) {
@@ -93317,6 +95916,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.results) {
                 if (!Array.isArray(object.results))
@@ -93952,6 +96599,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.recommends != null && Object.hasOwnProperty.call(message, "recommends")) {
@@ -94687,6 +97346,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.recommends) {
                 if (!Array.isArray(object.recommends))
@@ -95417,6 +98124,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.targetPlayerId != null && Object.hasOwnProperty.call(message, "targetPlayerId"))
@@ -96154,6 +98873,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.targetPlayerId != null)
@@ -96937,6 +99704,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
@@ -97674,6 +100453,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.fromPlayerId != null)
@@ -98448,6 +101275,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.claimedCount != null && Object.hasOwnProperty.call(message, "claimedCount"))
@@ -99194,6 +102033,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.claimedCount != null)
@@ -100445,6 +103332,15267 @@ export const proto = $root.proto = (() => {
         return FriendApplyItem;
     })();
 
+    proto.GoMatchStartReq = (function() {
+
+        /**
+         * Properties of a GoMatchStartReq.
+         * @memberof proto
+         * @interface IGoMatchStartReq
+         */
+
+        /**
+         * Constructs a new GoMatchStartReq.
+         * @memberof proto
+         * @classdesc Represents a GoMatchStartReq.
+         * @implements IGoMatchStartReq
+         * @constructor
+         * @param {proto.IGoMatchStartReq=} [properties] Properties to set
+         */
+        function GoMatchStartReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoMatchStartReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {proto.IGoMatchStartReq=} [properties] Properties to set
+         * @returns {proto.GoMatchStartReq} GoMatchStartReq instance
+         */
+        GoMatchStartReq.create = function create(properties) {
+            return new GoMatchStartReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoMatchStartReq message. Does not implicitly {@link proto.GoMatchStartReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {proto.IGoMatchStartReq} message GoMatchStartReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchStartReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMatchStartReq message, length delimited. Does not implicitly {@link proto.GoMatchStartReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {proto.IGoMatchStartReq} message GoMatchStartReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchStartReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMatchStartReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMatchStartReq} GoMatchStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchStartReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMatchStartReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMatchStartReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMatchStartReq} GoMatchStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchStartReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMatchStartReq message.
+         * @function verify
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMatchStartReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoMatchStartReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMatchStartReq} GoMatchStartReq
+         */
+        GoMatchStartReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMatchStartReq)
+                return object;
+            return new $root.proto.GoMatchStartReq();
+        };
+
+        /**
+         * Creates a plain object from a GoMatchStartReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {proto.GoMatchStartReq} message GoMatchStartReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMatchStartReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoMatchStartReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoMatchStartReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMatchStartReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMatchStartReq
+         * @function getTypeUrl
+         * @memberof proto.GoMatchStartReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMatchStartReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMatchStartReq";
+        };
+
+        return GoMatchStartReq;
+    })();
+
+    proto.GoMatchStartResp = (function() {
+
+        /**
+         * Properties of a GoMatchStartResp.
+         * @memberof proto
+         * @interface IGoMatchStartResp
+         * @property {proto.ErrorCode|null} [code] GoMatchStartResp code
+         * @property {number|Long|null} [remainBeans] GoMatchStartResp remainBeans
+         * @property {number|null} [queueSize] GoMatchStartResp queueSize
+         */
+
+        /**
+         * Constructs a new GoMatchStartResp.
+         * @memberof proto
+         * @classdesc Represents a GoMatchStartResp.
+         * @implements IGoMatchStartResp
+         * @constructor
+         * @param {proto.IGoMatchStartResp=} [properties] Properties to set
+         */
+        function GoMatchStartResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMatchStartResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoMatchStartResp
+         * @instance
+         */
+        GoMatchStartResp.prototype.code = 0;
+
+        /**
+         * GoMatchStartResp remainBeans.
+         * @member {number|Long} remainBeans
+         * @memberof proto.GoMatchStartResp
+         * @instance
+         */
+        GoMatchStartResp.prototype.remainBeans = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoMatchStartResp queueSize.
+         * @member {number} queueSize
+         * @memberof proto.GoMatchStartResp
+         * @instance
+         */
+        GoMatchStartResp.prototype.queueSize = 0;
+
+        /**
+         * Creates a new GoMatchStartResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {proto.IGoMatchStartResp=} [properties] Properties to set
+         * @returns {proto.GoMatchStartResp} GoMatchStartResp instance
+         */
+        GoMatchStartResp.create = function create(properties) {
+            return new GoMatchStartResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoMatchStartResp message. Does not implicitly {@link proto.GoMatchStartResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {proto.IGoMatchStartResp} message GoMatchStartResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchStartResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.remainBeans);
+            if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.queueSize);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMatchStartResp message, length delimited. Does not implicitly {@link proto.GoMatchStartResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {proto.IGoMatchStartResp} message GoMatchStartResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchStartResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMatchStartResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMatchStartResp} GoMatchStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchStartResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMatchStartResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.remainBeans = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.queueSize = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMatchStartResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMatchStartResp} GoMatchStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchStartResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMatchStartResp message.
+         * @function verify
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMatchStartResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                if (!$util.isInteger(message.remainBeans) && !(message.remainBeans && $util.isInteger(message.remainBeans.low) && $util.isInteger(message.remainBeans.high)))
+                    return "remainBeans: integer|Long expected";
+            if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
+                if (!$util.isInteger(message.queueSize))
+                    return "queueSize: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoMatchStartResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMatchStartResp} GoMatchStartResp
+         */
+        GoMatchStartResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMatchStartResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMatchStartResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMatchStartResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            if (object.remainBeans != null)
+                if ($util.Long)
+                    message.remainBeans = $util.Long.fromValue(object.remainBeans, false);
+                else if (typeof object.remainBeans === "string")
+                    message.remainBeans = parseInt(object.remainBeans, 10);
+                else if (typeof object.remainBeans === "number")
+                    message.remainBeans = object.remainBeans;
+                else if (typeof object.remainBeans === "object")
+                    message.remainBeans = new $util.LongBits(object.remainBeans.low >>> 0, object.remainBeans.high >>> 0).toNumber();
+            if (object.queueSize != null)
+                message.queueSize = object.queueSize | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMatchStartResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {proto.GoMatchStartResp} message GoMatchStartResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMatchStartResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "ErrOk" : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.remainBeans = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.remainBeans = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.queueSize = 0;
+            }
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.remainBeans = typeof message.remainBeans === "number" ? BigInt(message.remainBeans) : $util.Long.fromBits(message.remainBeans.low >>> 0, message.remainBeans.high >>> 0, false).toBigInt();
+                else if (typeof message.remainBeans === "number")
+                    object.remainBeans = options.longs === String ? String(message.remainBeans) : message.remainBeans;
+                else
+                    object.remainBeans = options.longs === String ? $util.Long.prototype.toString.call(message.remainBeans) : options.longs === Number ? new $util.LongBits(message.remainBeans.low >>> 0, message.remainBeans.high >>> 0).toNumber() : message.remainBeans;
+            if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
+                object.queueSize = message.queueSize;
+            return object;
+        };
+
+        /**
+         * Converts this GoMatchStartResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoMatchStartResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMatchStartResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMatchStartResp
+         * @function getTypeUrl
+         * @memberof proto.GoMatchStartResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMatchStartResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMatchStartResp";
+        };
+
+        return GoMatchStartResp;
+    })();
+
+    proto.GoMatchCancelReq = (function() {
+
+        /**
+         * Properties of a GoMatchCancelReq.
+         * @memberof proto
+         * @interface IGoMatchCancelReq
+         */
+
+        /**
+         * Constructs a new GoMatchCancelReq.
+         * @memberof proto
+         * @classdesc Represents a GoMatchCancelReq.
+         * @implements IGoMatchCancelReq
+         * @constructor
+         * @param {proto.IGoMatchCancelReq=} [properties] Properties to set
+         */
+        function GoMatchCancelReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoMatchCancelReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {proto.IGoMatchCancelReq=} [properties] Properties to set
+         * @returns {proto.GoMatchCancelReq} GoMatchCancelReq instance
+         */
+        GoMatchCancelReq.create = function create(properties) {
+            return new GoMatchCancelReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoMatchCancelReq message. Does not implicitly {@link proto.GoMatchCancelReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {proto.IGoMatchCancelReq} message GoMatchCancelReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchCancelReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMatchCancelReq message, length delimited. Does not implicitly {@link proto.GoMatchCancelReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {proto.IGoMatchCancelReq} message GoMatchCancelReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchCancelReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMatchCancelReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMatchCancelReq} GoMatchCancelReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchCancelReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMatchCancelReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMatchCancelReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMatchCancelReq} GoMatchCancelReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchCancelReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMatchCancelReq message.
+         * @function verify
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMatchCancelReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoMatchCancelReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMatchCancelReq} GoMatchCancelReq
+         */
+        GoMatchCancelReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMatchCancelReq)
+                return object;
+            return new $root.proto.GoMatchCancelReq();
+        };
+
+        /**
+         * Creates a plain object from a GoMatchCancelReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {proto.GoMatchCancelReq} message GoMatchCancelReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMatchCancelReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoMatchCancelReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoMatchCancelReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMatchCancelReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMatchCancelReq
+         * @function getTypeUrl
+         * @memberof proto.GoMatchCancelReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMatchCancelReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMatchCancelReq";
+        };
+
+        return GoMatchCancelReq;
+    })();
+
+    proto.GoMatchCancelResp = (function() {
+
+        /**
+         * Properties of a GoMatchCancelResp.
+         * @memberof proto
+         * @interface IGoMatchCancelResp
+         * @property {proto.ErrorCode|null} [code] GoMatchCancelResp code
+         * @property {number|Long|null} [remainBeans] GoMatchCancelResp remainBeans
+         */
+
+        /**
+         * Constructs a new GoMatchCancelResp.
+         * @memberof proto
+         * @classdesc Represents a GoMatchCancelResp.
+         * @implements IGoMatchCancelResp
+         * @constructor
+         * @param {proto.IGoMatchCancelResp=} [properties] Properties to set
+         */
+        function GoMatchCancelResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMatchCancelResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoMatchCancelResp
+         * @instance
+         */
+        GoMatchCancelResp.prototype.code = 0;
+
+        /**
+         * GoMatchCancelResp remainBeans.
+         * @member {number|Long} remainBeans
+         * @memberof proto.GoMatchCancelResp
+         * @instance
+         */
+        GoMatchCancelResp.prototype.remainBeans = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GoMatchCancelResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {proto.IGoMatchCancelResp=} [properties] Properties to set
+         * @returns {proto.GoMatchCancelResp} GoMatchCancelResp instance
+         */
+        GoMatchCancelResp.create = function create(properties) {
+            return new GoMatchCancelResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoMatchCancelResp message. Does not implicitly {@link proto.GoMatchCancelResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {proto.IGoMatchCancelResp} message GoMatchCancelResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchCancelResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.remainBeans);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMatchCancelResp message, length delimited. Does not implicitly {@link proto.GoMatchCancelResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {proto.IGoMatchCancelResp} message GoMatchCancelResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchCancelResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMatchCancelResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMatchCancelResp} GoMatchCancelResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchCancelResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMatchCancelResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.remainBeans = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMatchCancelResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMatchCancelResp} GoMatchCancelResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchCancelResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMatchCancelResp message.
+         * @function verify
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMatchCancelResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                if (!$util.isInteger(message.remainBeans) && !(message.remainBeans && $util.isInteger(message.remainBeans.low) && $util.isInteger(message.remainBeans.high)))
+                    return "remainBeans: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoMatchCancelResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMatchCancelResp} GoMatchCancelResp
+         */
+        GoMatchCancelResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMatchCancelResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMatchCancelResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMatchCancelResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            if (object.remainBeans != null)
+                if ($util.Long)
+                    message.remainBeans = $util.Long.fromValue(object.remainBeans, false);
+                else if (typeof object.remainBeans === "string")
+                    message.remainBeans = parseInt(object.remainBeans, 10);
+                else if (typeof object.remainBeans === "number")
+                    message.remainBeans = object.remainBeans;
+                else if (typeof object.remainBeans === "object")
+                    message.remainBeans = new $util.LongBits(object.remainBeans.low >>> 0, object.remainBeans.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMatchCancelResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {proto.GoMatchCancelResp} message GoMatchCancelResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMatchCancelResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "ErrOk" : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.remainBeans = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.remainBeans = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+            }
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.remainBeans = typeof message.remainBeans === "number" ? BigInt(message.remainBeans) : $util.Long.fromBits(message.remainBeans.low >>> 0, message.remainBeans.high >>> 0, false).toBigInt();
+                else if (typeof message.remainBeans === "number")
+                    object.remainBeans = options.longs === String ? String(message.remainBeans) : message.remainBeans;
+                else
+                    object.remainBeans = options.longs === String ? $util.Long.prototype.toString.call(message.remainBeans) : options.longs === Number ? new $util.LongBits(message.remainBeans.low >>> 0, message.remainBeans.high >>> 0).toNumber() : message.remainBeans;
+            return object;
+        };
+
+        /**
+         * Converts this GoMatchCancelResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoMatchCancelResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMatchCancelResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMatchCancelResp
+         * @function getTypeUrl
+         * @memberof proto.GoMatchCancelResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMatchCancelResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMatchCancelResp";
+        };
+
+        return GoMatchCancelResp;
+    })();
+
+    proto.GoMoveReq = (function() {
+
+        /**
+         * Properties of a GoMoveReq.
+         * @memberof proto
+         * @interface IGoMoveReq
+         * @property {number|null} [x] GoMoveReq x
+         * @property {number|null} [y] GoMoveReq y
+         */
+
+        /**
+         * Constructs a new GoMoveReq.
+         * @memberof proto
+         * @classdesc Represents a GoMoveReq.
+         * @implements IGoMoveReq
+         * @constructor
+         * @param {proto.IGoMoveReq=} [properties] Properties to set
+         */
+        function GoMoveReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMoveReq x.
+         * @member {number} x
+         * @memberof proto.GoMoveReq
+         * @instance
+         */
+        GoMoveReq.prototype.x = 0;
+
+        /**
+         * GoMoveReq y.
+         * @member {number} y
+         * @memberof proto.GoMoveReq
+         * @instance
+         */
+        GoMoveReq.prototype.y = 0;
+
+        /**
+         * Creates a new GoMoveReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {proto.IGoMoveReq=} [properties] Properties to set
+         * @returns {proto.GoMoveReq} GoMoveReq instance
+         */
+        GoMoveReq.create = function create(properties) {
+            return new GoMoveReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoMoveReq message. Does not implicitly {@link proto.GoMoveReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {proto.IGoMoveReq} message GoMoveReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.x);
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.y);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMoveReq message, length delimited. Does not implicitly {@link proto.GoMoveReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {proto.IGoMoveReq} message GoMoveReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMoveReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMoveReq} GoMoveReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMoveReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.x = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.y = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMoveReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMoveReq} GoMoveReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMoveReq message.
+         * @function verify
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMoveReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                if (!$util.isInteger(message.x))
+                    return "x: integer expected";
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                if (!$util.isInteger(message.y))
+                    return "y: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoMoveReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMoveReq} GoMoveReq
+         */
+        GoMoveReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMoveReq)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMoveReq: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMoveReq();
+            if (object.x != null)
+                message.x = object.x | 0;
+            if (object.y != null)
+                message.y = object.y | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMoveReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {proto.GoMoveReq} message GoMoveReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMoveReq.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.x = 0;
+                object.y = 0;
+            }
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                object.x = message.x;
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                object.y = message.y;
+            return object;
+        };
+
+        /**
+         * Converts this GoMoveReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoMoveReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMoveReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMoveReq
+         * @function getTypeUrl
+         * @memberof proto.GoMoveReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMoveReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMoveReq";
+        };
+
+        return GoMoveReq;
+    })();
+
+    proto.GoMoveResp = (function() {
+
+        /**
+         * Properties of a GoMoveResp.
+         * @memberof proto
+         * @interface IGoMoveResp
+         * @property {proto.ErrorCode|null} [code] GoMoveResp code
+         */
+
+        /**
+         * Constructs a new GoMoveResp.
+         * @memberof proto
+         * @classdesc Represents a GoMoveResp.
+         * @implements IGoMoveResp
+         * @constructor
+         * @param {proto.IGoMoveResp=} [properties] Properties to set
+         */
+        function GoMoveResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMoveResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoMoveResp
+         * @instance
+         */
+        GoMoveResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoMoveResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {proto.IGoMoveResp=} [properties] Properties to set
+         * @returns {proto.GoMoveResp} GoMoveResp instance
+         */
+        GoMoveResp.create = function create(properties) {
+            return new GoMoveResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoMoveResp message. Does not implicitly {@link proto.GoMoveResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {proto.IGoMoveResp} message GoMoveResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMoveResp message, length delimited. Does not implicitly {@link proto.GoMoveResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {proto.IGoMoveResp} message GoMoveResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMoveResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMoveResp} GoMoveResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMoveResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMoveResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMoveResp} GoMoveResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMoveResp message.
+         * @function verify
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMoveResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoMoveResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMoveResp} GoMoveResp
+         */
+        GoMoveResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMoveResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMoveResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMoveResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMoveResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {proto.GoMoveResp} message GoMoveResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMoveResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoMoveResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoMoveResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMoveResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMoveResp
+         * @function getTypeUrl
+         * @memberof proto.GoMoveResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMoveResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMoveResp";
+        };
+
+        return GoMoveResp;
+    })();
+
+    proto.GoPassReq = (function() {
+
+        /**
+         * Properties of a GoPassReq.
+         * @memberof proto
+         * @interface IGoPassReq
+         */
+
+        /**
+         * Constructs a new GoPassReq.
+         * @memberof proto
+         * @classdesc Represents a GoPassReq.
+         * @implements IGoPassReq
+         * @constructor
+         * @param {proto.IGoPassReq=} [properties] Properties to set
+         */
+        function GoPassReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoPassReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {proto.IGoPassReq=} [properties] Properties to set
+         * @returns {proto.GoPassReq} GoPassReq instance
+         */
+        GoPassReq.create = function create(properties) {
+            return new GoPassReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoPassReq message. Does not implicitly {@link proto.GoPassReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {proto.IGoPassReq} message GoPassReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPassReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoPassReq message, length delimited. Does not implicitly {@link proto.GoPassReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {proto.IGoPassReq} message GoPassReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPassReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoPassReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoPassReq} GoPassReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPassReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoPassReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoPassReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoPassReq} GoPassReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPassReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoPassReq message.
+         * @function verify
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoPassReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoPassReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoPassReq} GoPassReq
+         */
+        GoPassReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoPassReq)
+                return object;
+            return new $root.proto.GoPassReq();
+        };
+
+        /**
+         * Creates a plain object from a GoPassReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {proto.GoPassReq} message GoPassReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoPassReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoPassReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoPassReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoPassReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoPassReq
+         * @function getTypeUrl
+         * @memberof proto.GoPassReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoPassReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoPassReq";
+        };
+
+        return GoPassReq;
+    })();
+
+    proto.GoPassResp = (function() {
+
+        /**
+         * Properties of a GoPassResp.
+         * @memberof proto
+         * @interface IGoPassResp
+         * @property {proto.ErrorCode|null} [code] GoPassResp code
+         */
+
+        /**
+         * Constructs a new GoPassResp.
+         * @memberof proto
+         * @classdesc Represents a GoPassResp.
+         * @implements IGoPassResp
+         * @constructor
+         * @param {proto.IGoPassResp=} [properties] Properties to set
+         */
+        function GoPassResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoPassResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoPassResp
+         * @instance
+         */
+        GoPassResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoPassResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {proto.IGoPassResp=} [properties] Properties to set
+         * @returns {proto.GoPassResp} GoPassResp instance
+         */
+        GoPassResp.create = function create(properties) {
+            return new GoPassResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoPassResp message. Does not implicitly {@link proto.GoPassResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {proto.IGoPassResp} message GoPassResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPassResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoPassResp message, length delimited. Does not implicitly {@link proto.GoPassResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {proto.IGoPassResp} message GoPassResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPassResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoPassResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoPassResp} GoPassResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPassResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoPassResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoPassResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoPassResp} GoPassResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPassResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoPassResp message.
+         * @function verify
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoPassResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoPassResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoPassResp} GoPassResp
+         */
+        GoPassResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoPassResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoPassResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoPassResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoPassResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {proto.GoPassResp} message GoPassResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoPassResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoPassResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoPassResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoPassResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoPassResp
+         * @function getTypeUrl
+         * @memberof proto.GoPassResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoPassResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoPassResp";
+        };
+
+        return GoPassResp;
+    })();
+
+    proto.GoResignReq = (function() {
+
+        /**
+         * Properties of a GoResignReq.
+         * @memberof proto
+         * @interface IGoResignReq
+         */
+
+        /**
+         * Constructs a new GoResignReq.
+         * @memberof proto
+         * @classdesc Represents a GoResignReq.
+         * @implements IGoResignReq
+         * @constructor
+         * @param {proto.IGoResignReq=} [properties] Properties to set
+         */
+        function GoResignReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoResignReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {proto.IGoResignReq=} [properties] Properties to set
+         * @returns {proto.GoResignReq} GoResignReq instance
+         */
+        GoResignReq.create = function create(properties) {
+            return new GoResignReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoResignReq message. Does not implicitly {@link proto.GoResignReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {proto.IGoResignReq} message GoResignReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoResignReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoResignReq message, length delimited. Does not implicitly {@link proto.GoResignReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {proto.IGoResignReq} message GoResignReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoResignReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoResignReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoResignReq} GoResignReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoResignReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoResignReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoResignReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoResignReq} GoResignReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoResignReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoResignReq message.
+         * @function verify
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoResignReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoResignReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoResignReq} GoResignReq
+         */
+        GoResignReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoResignReq)
+                return object;
+            return new $root.proto.GoResignReq();
+        };
+
+        /**
+         * Creates a plain object from a GoResignReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {proto.GoResignReq} message GoResignReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoResignReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoResignReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoResignReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoResignReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoResignReq
+         * @function getTypeUrl
+         * @memberof proto.GoResignReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoResignReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoResignReq";
+        };
+
+        return GoResignReq;
+    })();
+
+    proto.GoResignResp = (function() {
+
+        /**
+         * Properties of a GoResignResp.
+         * @memberof proto
+         * @interface IGoResignResp
+         * @property {proto.ErrorCode|null} [code] GoResignResp code
+         */
+
+        /**
+         * Constructs a new GoResignResp.
+         * @memberof proto
+         * @classdesc Represents a GoResignResp.
+         * @implements IGoResignResp
+         * @constructor
+         * @param {proto.IGoResignResp=} [properties] Properties to set
+         */
+        function GoResignResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoResignResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoResignResp
+         * @instance
+         */
+        GoResignResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoResignResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {proto.IGoResignResp=} [properties] Properties to set
+         * @returns {proto.GoResignResp} GoResignResp instance
+         */
+        GoResignResp.create = function create(properties) {
+            return new GoResignResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoResignResp message. Does not implicitly {@link proto.GoResignResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {proto.IGoResignResp} message GoResignResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoResignResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoResignResp message, length delimited. Does not implicitly {@link proto.GoResignResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {proto.IGoResignResp} message GoResignResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoResignResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoResignResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoResignResp} GoResignResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoResignResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoResignResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoResignResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoResignResp} GoResignResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoResignResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoResignResp message.
+         * @function verify
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoResignResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoResignResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoResignResp} GoResignResp
+         */
+        GoResignResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoResignResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoResignResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoResignResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoResignResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {proto.GoResignResp} message GoResignResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoResignResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoResignResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoResignResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoResignResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoResignResp
+         * @function getTypeUrl
+         * @memberof proto.GoResignResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoResignResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoResignResp";
+        };
+
+        return GoResignResp;
+    })();
+
+    proto.GoDrawReq = (function() {
+
+        /**
+         * Properties of a GoDrawReq.
+         * @memberof proto
+         * @interface IGoDrawReq
+         */
+
+        /**
+         * Constructs a new GoDrawReq.
+         * @memberof proto
+         * @classdesc Represents a GoDrawReq.
+         * @implements IGoDrawReq
+         * @constructor
+         * @param {proto.IGoDrawReq=} [properties] Properties to set
+         */
+        function GoDrawReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoDrawReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {proto.IGoDrawReq=} [properties] Properties to set
+         * @returns {proto.GoDrawReq} GoDrawReq instance
+         */
+        GoDrawReq.create = function create(properties) {
+            return new GoDrawReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawReq message. Does not implicitly {@link proto.GoDrawReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {proto.IGoDrawReq} message GoDrawReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawReq message, length delimited. Does not implicitly {@link proto.GoDrawReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {proto.IGoDrawReq} message GoDrawReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawReq} GoDrawReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawReq} GoDrawReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawReq message.
+         * @function verify
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawReq} GoDrawReq
+         */
+        GoDrawReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawReq)
+                return object;
+            return new $root.proto.GoDrawReq();
+        };
+
+        /**
+         * Creates a plain object from a GoDrawReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {proto.GoDrawReq} message GoDrawReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoDrawReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawReq
+         * @function getTypeUrl
+         * @memberof proto.GoDrawReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawReq";
+        };
+
+        return GoDrawReq;
+    })();
+
+    proto.GoDrawResp = (function() {
+
+        /**
+         * Properties of a GoDrawResp.
+         * @memberof proto
+         * @interface IGoDrawResp
+         * @property {proto.ErrorCode|null} [code] GoDrawResp code
+         */
+
+        /**
+         * Constructs a new GoDrawResp.
+         * @memberof proto
+         * @classdesc Represents a GoDrawResp.
+         * @implements IGoDrawResp
+         * @constructor
+         * @param {proto.IGoDrawResp=} [properties] Properties to set
+         */
+        function GoDrawResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoDrawResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoDrawResp
+         * @instance
+         */
+        GoDrawResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoDrawResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {proto.IGoDrawResp=} [properties] Properties to set
+         * @returns {proto.GoDrawResp} GoDrawResp instance
+         */
+        GoDrawResp.create = function create(properties) {
+            return new GoDrawResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawResp message. Does not implicitly {@link proto.GoDrawResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {proto.IGoDrawResp} message GoDrawResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawResp message, length delimited. Does not implicitly {@link proto.GoDrawResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {proto.IGoDrawResp} message GoDrawResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawResp} GoDrawResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawResp} GoDrawResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawResp message.
+         * @function verify
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawResp} GoDrawResp
+         */
+        GoDrawResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoDrawResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoDrawResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoDrawResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {proto.GoDrawResp} message GoDrawResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoDrawResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawResp
+         * @function getTypeUrl
+         * @memberof proto.GoDrawResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawResp";
+        };
+
+        return GoDrawResp;
+    })();
+
+    proto.GoDrawAgreeReq = (function() {
+
+        /**
+         * Properties of a GoDrawAgreeReq.
+         * @memberof proto
+         * @interface IGoDrawAgreeReq
+         */
+
+        /**
+         * Constructs a new GoDrawAgreeReq.
+         * @memberof proto
+         * @classdesc Represents a GoDrawAgreeReq.
+         * @implements IGoDrawAgreeReq
+         * @constructor
+         * @param {proto.IGoDrawAgreeReq=} [properties] Properties to set
+         */
+        function GoDrawAgreeReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoDrawAgreeReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {proto.IGoDrawAgreeReq=} [properties] Properties to set
+         * @returns {proto.GoDrawAgreeReq} GoDrawAgreeReq instance
+         */
+        GoDrawAgreeReq.create = function create(properties) {
+            return new GoDrawAgreeReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawAgreeReq message. Does not implicitly {@link proto.GoDrawAgreeReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {proto.IGoDrawAgreeReq} message GoDrawAgreeReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawAgreeReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawAgreeReq message, length delimited. Does not implicitly {@link proto.GoDrawAgreeReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {proto.IGoDrawAgreeReq} message GoDrawAgreeReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawAgreeReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawAgreeReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawAgreeReq} GoDrawAgreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawAgreeReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawAgreeReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawAgreeReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawAgreeReq} GoDrawAgreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawAgreeReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawAgreeReq message.
+         * @function verify
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawAgreeReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawAgreeReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawAgreeReq} GoDrawAgreeReq
+         */
+        GoDrawAgreeReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawAgreeReq)
+                return object;
+            return new $root.proto.GoDrawAgreeReq();
+        };
+
+        /**
+         * Creates a plain object from a GoDrawAgreeReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {proto.GoDrawAgreeReq} message GoDrawAgreeReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawAgreeReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoDrawAgreeReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawAgreeReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawAgreeReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawAgreeReq
+         * @function getTypeUrl
+         * @memberof proto.GoDrawAgreeReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawAgreeReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawAgreeReq";
+        };
+
+        return GoDrawAgreeReq;
+    })();
+
+    proto.GoDrawAgreeResp = (function() {
+
+        /**
+         * Properties of a GoDrawAgreeResp.
+         * @memberof proto
+         * @interface IGoDrawAgreeResp
+         * @property {proto.ErrorCode|null} [code] GoDrawAgreeResp code
+         */
+
+        /**
+         * Constructs a new GoDrawAgreeResp.
+         * @memberof proto
+         * @classdesc Represents a GoDrawAgreeResp.
+         * @implements IGoDrawAgreeResp
+         * @constructor
+         * @param {proto.IGoDrawAgreeResp=} [properties] Properties to set
+         */
+        function GoDrawAgreeResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoDrawAgreeResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoDrawAgreeResp
+         * @instance
+         */
+        GoDrawAgreeResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoDrawAgreeResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {proto.IGoDrawAgreeResp=} [properties] Properties to set
+         * @returns {proto.GoDrawAgreeResp} GoDrawAgreeResp instance
+         */
+        GoDrawAgreeResp.create = function create(properties) {
+            return new GoDrawAgreeResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawAgreeResp message. Does not implicitly {@link proto.GoDrawAgreeResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {proto.IGoDrawAgreeResp} message GoDrawAgreeResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawAgreeResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawAgreeResp message, length delimited. Does not implicitly {@link proto.GoDrawAgreeResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {proto.IGoDrawAgreeResp} message GoDrawAgreeResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawAgreeResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawAgreeResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawAgreeResp} GoDrawAgreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawAgreeResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawAgreeResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawAgreeResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawAgreeResp} GoDrawAgreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawAgreeResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawAgreeResp message.
+         * @function verify
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawAgreeResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawAgreeResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawAgreeResp} GoDrawAgreeResp
+         */
+        GoDrawAgreeResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawAgreeResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoDrawAgreeResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoDrawAgreeResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoDrawAgreeResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {proto.GoDrawAgreeResp} message GoDrawAgreeResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawAgreeResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoDrawAgreeResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawAgreeResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawAgreeResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawAgreeResp
+         * @function getTypeUrl
+         * @memberof proto.GoDrawAgreeResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawAgreeResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawAgreeResp";
+        };
+
+        return GoDrawAgreeResp;
+    })();
+
+    proto.GoDrawDisagreeReq = (function() {
+
+        /**
+         * Properties of a GoDrawDisagreeReq.
+         * @memberof proto
+         * @interface IGoDrawDisagreeReq
+         */
+
+        /**
+         * Constructs a new GoDrawDisagreeReq.
+         * @memberof proto
+         * @classdesc Represents a GoDrawDisagreeReq.
+         * @implements IGoDrawDisagreeReq
+         * @constructor
+         * @param {proto.IGoDrawDisagreeReq=} [properties] Properties to set
+         */
+        function GoDrawDisagreeReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoDrawDisagreeReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {proto.IGoDrawDisagreeReq=} [properties] Properties to set
+         * @returns {proto.GoDrawDisagreeReq} GoDrawDisagreeReq instance
+         */
+        GoDrawDisagreeReq.create = function create(properties) {
+            return new GoDrawDisagreeReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawDisagreeReq message. Does not implicitly {@link proto.GoDrawDisagreeReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {proto.IGoDrawDisagreeReq} message GoDrawDisagreeReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawDisagreeReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawDisagreeReq message, length delimited. Does not implicitly {@link proto.GoDrawDisagreeReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {proto.IGoDrawDisagreeReq} message GoDrawDisagreeReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawDisagreeReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawDisagreeReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawDisagreeReq} GoDrawDisagreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawDisagreeReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawDisagreeReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawDisagreeReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawDisagreeReq} GoDrawDisagreeReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawDisagreeReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawDisagreeReq message.
+         * @function verify
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawDisagreeReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawDisagreeReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawDisagreeReq} GoDrawDisagreeReq
+         */
+        GoDrawDisagreeReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawDisagreeReq)
+                return object;
+            return new $root.proto.GoDrawDisagreeReq();
+        };
+
+        /**
+         * Creates a plain object from a GoDrawDisagreeReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {proto.GoDrawDisagreeReq} message GoDrawDisagreeReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawDisagreeReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoDrawDisagreeReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawDisagreeReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawDisagreeReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawDisagreeReq
+         * @function getTypeUrl
+         * @memberof proto.GoDrawDisagreeReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawDisagreeReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawDisagreeReq";
+        };
+
+        return GoDrawDisagreeReq;
+    })();
+
+    proto.GoDrawDisagreeResp = (function() {
+
+        /**
+         * Properties of a GoDrawDisagreeResp.
+         * @memberof proto
+         * @interface IGoDrawDisagreeResp
+         * @property {proto.ErrorCode|null} [code] GoDrawDisagreeResp code
+         */
+
+        /**
+         * Constructs a new GoDrawDisagreeResp.
+         * @memberof proto
+         * @classdesc Represents a GoDrawDisagreeResp.
+         * @implements IGoDrawDisagreeResp
+         * @constructor
+         * @param {proto.IGoDrawDisagreeResp=} [properties] Properties to set
+         */
+        function GoDrawDisagreeResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoDrawDisagreeResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoDrawDisagreeResp
+         * @instance
+         */
+        GoDrawDisagreeResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoDrawDisagreeResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {proto.IGoDrawDisagreeResp=} [properties] Properties to set
+         * @returns {proto.GoDrawDisagreeResp} GoDrawDisagreeResp instance
+         */
+        GoDrawDisagreeResp.create = function create(properties) {
+            return new GoDrawDisagreeResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawDisagreeResp message. Does not implicitly {@link proto.GoDrawDisagreeResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {proto.IGoDrawDisagreeResp} message GoDrawDisagreeResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawDisagreeResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawDisagreeResp message, length delimited. Does not implicitly {@link proto.GoDrawDisagreeResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {proto.IGoDrawDisagreeResp} message GoDrawDisagreeResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawDisagreeResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawDisagreeResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawDisagreeResp} GoDrawDisagreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawDisagreeResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawDisagreeResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawDisagreeResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawDisagreeResp} GoDrawDisagreeResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawDisagreeResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawDisagreeResp message.
+         * @function verify
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawDisagreeResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawDisagreeResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawDisagreeResp} GoDrawDisagreeResp
+         */
+        GoDrawDisagreeResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawDisagreeResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoDrawDisagreeResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoDrawDisagreeResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoDrawDisagreeResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {proto.GoDrawDisagreeResp} message GoDrawDisagreeResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawDisagreeResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoDrawDisagreeResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawDisagreeResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawDisagreeResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawDisagreeResp
+         * @function getTypeUrl
+         * @memberof proto.GoDrawDisagreeResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawDisagreeResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawDisagreeResp";
+        };
+
+        return GoDrawDisagreeResp;
+    })();
+
+    proto.GoMatchSuccessPush = (function() {
+
+        /**
+         * Properties of a GoMatchSuccessPush.
+         * @memberof proto
+         * @interface IGoMatchSuccessPush
+         * @property {number|Long|null} [roomId] GoMatchSuccessPush roomId
+         * @property {number|Long|null} [opponentId] GoMatchSuccessPush opponentId
+         * @property {string|null} [opponentName] GoMatchSuccessPush opponentName
+         * @property {number|null} [myColor] GoMatchSuccessPush myColor
+         */
+
+        /**
+         * Constructs a new GoMatchSuccessPush.
+         * @memberof proto
+         * @classdesc Represents a GoMatchSuccessPush.
+         * @implements IGoMatchSuccessPush
+         * @constructor
+         * @param {proto.IGoMatchSuccessPush=} [properties] Properties to set
+         */
+        function GoMatchSuccessPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMatchSuccessPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoMatchSuccessPush
+         * @instance
+         */
+        GoMatchSuccessPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoMatchSuccessPush opponentId.
+         * @member {number|Long} opponentId
+         * @memberof proto.GoMatchSuccessPush
+         * @instance
+         */
+        GoMatchSuccessPush.prototype.opponentId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoMatchSuccessPush opponentName.
+         * @member {string} opponentName
+         * @memberof proto.GoMatchSuccessPush
+         * @instance
+         */
+        GoMatchSuccessPush.prototype.opponentName = "";
+
+        /**
+         * GoMatchSuccessPush myColor.
+         * @member {number} myColor
+         * @memberof proto.GoMatchSuccessPush
+         * @instance
+         */
+        GoMatchSuccessPush.prototype.myColor = 0;
+
+        /**
+         * Creates a new GoMatchSuccessPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {proto.IGoMatchSuccessPush=} [properties] Properties to set
+         * @returns {proto.GoMatchSuccessPush} GoMatchSuccessPush instance
+         */
+        GoMatchSuccessPush.create = function create(properties) {
+            return new GoMatchSuccessPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoMatchSuccessPush message. Does not implicitly {@link proto.GoMatchSuccessPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {proto.IGoMatchSuccessPush} message GoMatchSuccessPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchSuccessPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.opponentId != null && Object.hasOwnProperty.call(message, "opponentId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.opponentId);
+            if (message.opponentName != null && Object.hasOwnProperty.call(message, "opponentName"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.opponentName);
+            if (message.myColor != null && Object.hasOwnProperty.call(message, "myColor"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.myColor);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMatchSuccessPush message, length delimited. Does not implicitly {@link proto.GoMatchSuccessPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {proto.IGoMatchSuccessPush} message GoMatchSuccessPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMatchSuccessPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMatchSuccessPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMatchSuccessPush} GoMatchSuccessPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchSuccessPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMatchSuccessPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.opponentId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.opponentName = reader.string();
+                        break;
+                    }
+                case 4: {
+                        message.myColor = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMatchSuccessPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMatchSuccessPush} GoMatchSuccessPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMatchSuccessPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMatchSuccessPush message.
+         * @function verify
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMatchSuccessPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.opponentId != null && Object.hasOwnProperty.call(message, "opponentId"))
+                if (!$util.isInteger(message.opponentId) && !(message.opponentId && $util.isInteger(message.opponentId.low) && $util.isInteger(message.opponentId.high)))
+                    return "opponentId: integer|Long expected";
+            if (message.opponentName != null && Object.hasOwnProperty.call(message, "opponentName"))
+                if (!$util.isString(message.opponentName))
+                    return "opponentName: string expected";
+            if (message.myColor != null && Object.hasOwnProperty.call(message, "myColor"))
+                if (!$util.isInteger(message.myColor))
+                    return "myColor: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoMatchSuccessPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMatchSuccessPush} GoMatchSuccessPush
+         */
+        GoMatchSuccessPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMatchSuccessPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMatchSuccessPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMatchSuccessPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.opponentId != null)
+                if ($util.Long)
+                    message.opponentId = $util.Long.fromValue(object.opponentId, false);
+                else if (typeof object.opponentId === "string")
+                    message.opponentId = parseInt(object.opponentId, 10);
+                else if (typeof object.opponentId === "number")
+                    message.opponentId = object.opponentId;
+                else if (typeof object.opponentId === "object")
+                    message.opponentId = new $util.LongBits(object.opponentId.low >>> 0, object.opponentId.high >>> 0).toNumber();
+            if (object.opponentName != null)
+                message.opponentName = String(object.opponentName);
+            if (object.myColor != null)
+                message.myColor = object.myColor | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMatchSuccessPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {proto.GoMatchSuccessPush} message GoMatchSuccessPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMatchSuccessPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.opponentId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.opponentId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.opponentName = "";
+                object.myColor = 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.opponentId != null && Object.hasOwnProperty.call(message, "opponentId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.opponentId = typeof message.opponentId === "number" ? BigInt(message.opponentId) : $util.Long.fromBits(message.opponentId.low >>> 0, message.opponentId.high >>> 0, false).toBigInt();
+                else if (typeof message.opponentId === "number")
+                    object.opponentId = options.longs === String ? String(message.opponentId) : message.opponentId;
+                else
+                    object.opponentId = options.longs === String ? $util.Long.prototype.toString.call(message.opponentId) : options.longs === Number ? new $util.LongBits(message.opponentId.low >>> 0, message.opponentId.high >>> 0).toNumber() : message.opponentId;
+            if (message.opponentName != null && Object.hasOwnProperty.call(message, "opponentName"))
+                object.opponentName = message.opponentName;
+            if (message.myColor != null && Object.hasOwnProperty.call(message, "myColor"))
+                object.myColor = message.myColor;
+            return object;
+        };
+
+        /**
+         * Converts this GoMatchSuccessPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoMatchSuccessPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMatchSuccessPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMatchSuccessPush
+         * @function getTypeUrl
+         * @memberof proto.GoMatchSuccessPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMatchSuccessPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMatchSuccessPush";
+        };
+
+        return GoMatchSuccessPush;
+    })();
+
+    proto.GoRoomSnapshotPush = (function() {
+
+        /**
+         * Properties of a GoRoomSnapshotPush.
+         * @memberof proto
+         * @interface IGoRoomSnapshotPush
+         * @property {number|Long|null} [roomId] GoRoomSnapshotPush roomId
+         * @property {number|null} [boardSize] GoRoomSnapshotPush boardSize
+         * @property {Array.<proto.IGoRoomPlayerInfo>|null} [players] GoRoomSnapshotPush players
+         * @property {Array.<number>|null} [board] GoRoomSnapshotPush board
+         * @property {proto.GoPieceColor|null} [currentTurn] GoRoomSnapshotPush currentTurn
+         * @property {proto.IGoMoveRecord|null} [lastMove] GoRoomSnapshotPush lastMove
+         * @property {number|null} [totalSteps] GoRoomSnapshotPush totalSteps
+         * @property {number|null} [consecutivePasses] GoRoomSnapshotPush consecutivePasses
+         * @property {number|null} [blackCaptured] GoRoomSnapshotPush blackCaptured
+         * @property {number|null} [whiteCaptured] GoRoomSnapshotPush whiteCaptured
+         * @property {boolean|null} [finished] GoRoomSnapshotPush finished
+         * @property {number|Long|null} [pendingDrawOfferBy] GoRoomSnapshotPush pendingDrawOfferBy
+         * @property {Array.<proto.IChatMessage>|null} [recentChats] GoRoomSnapshotPush recentChats
+         */
+
+        /**
+         * Constructs a new GoRoomSnapshotPush.
+         * @memberof proto
+         * @classdesc Represents a GoRoomSnapshotPush.
+         * @implements IGoRoomSnapshotPush
+         * @constructor
+         * @param {proto.IGoRoomSnapshotPush=} [properties] Properties to set
+         */
+        function GoRoomSnapshotPush(properties) {
+            this.players = [];
+            this.board = [];
+            this.recentChats = [];
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoRoomSnapshotPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoRoomSnapshotPush boardSize.
+         * @member {number} boardSize
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.boardSize = 0;
+
+        /**
+         * GoRoomSnapshotPush players.
+         * @member {Array.<proto.IGoRoomPlayerInfo>} players
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.players = $util.emptyArray;
+
+        /**
+         * GoRoomSnapshotPush board.
+         * @member {Array.<number>} board
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.board = $util.emptyArray;
+
+        /**
+         * GoRoomSnapshotPush currentTurn.
+         * @member {proto.GoPieceColor} currentTurn
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.currentTurn = 0;
+
+        /**
+         * GoRoomSnapshotPush lastMove.
+         * @member {proto.IGoMoveRecord|null|undefined} lastMove
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.lastMove = null;
+
+        /**
+         * GoRoomSnapshotPush totalSteps.
+         * @member {number} totalSteps
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.totalSteps = 0;
+
+        /**
+         * GoRoomSnapshotPush consecutivePasses.
+         * @member {number} consecutivePasses
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.consecutivePasses = 0;
+
+        /**
+         * GoRoomSnapshotPush blackCaptured.
+         * @member {number} blackCaptured
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.blackCaptured = 0;
+
+        /**
+         * GoRoomSnapshotPush whiteCaptured.
+         * @member {number} whiteCaptured
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.whiteCaptured = 0;
+
+        /**
+         * GoRoomSnapshotPush finished.
+         * @member {boolean} finished
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.finished = false;
+
+        /**
+         * GoRoomSnapshotPush pendingDrawOfferBy.
+         * @member {number|Long} pendingDrawOfferBy
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.pendingDrawOfferBy = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoRoomSnapshotPush recentChats.
+         * @member {Array.<proto.IChatMessage>} recentChats
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.recentChats = $util.emptyArray;
+
+        /**
+         * Creates a new GoRoomSnapshotPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {proto.IGoRoomSnapshotPush=} [properties] Properties to set
+         * @returns {proto.GoRoomSnapshotPush} GoRoomSnapshotPush instance
+         */
+        GoRoomSnapshotPush.create = function create(properties) {
+            return new GoRoomSnapshotPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoRoomSnapshotPush message. Does not implicitly {@link proto.GoRoomSnapshotPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {proto.IGoRoomSnapshotPush} message GoRoomSnapshotPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoRoomSnapshotPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.boardSize != null && Object.hasOwnProperty.call(message, "boardSize"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.boardSize);
+            if (message.players != null && message.players.length)
+                for (let i = 0; i < message.players.length; ++i)
+                    $root.proto.GoRoomPlayerInfo.encode(message.players[i], writer.uint32(/* id 3, wireType 2 =*/26).fork(), q + 1).ldelim();
+            if (message.board != null && message.board.length) {
+                writer.uint32(/* id 4, wireType 2 =*/34).fork();
+                for (let i = 0; i < message.board.length; ++i)
+                    writer.int32(message.board[i]);
+                writer.ldelim();
+            }
+            if (message.currentTurn != null && Object.hasOwnProperty.call(message, "currentTurn"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.currentTurn);
+            if (message.lastMove != null && Object.hasOwnProperty.call(message, "lastMove"))
+                $root.proto.GoMoveRecord.encode(message.lastMove, writer.uint32(/* id 6, wireType 2 =*/50).fork(), q + 1).ldelim();
+            if (message.totalSteps != null && Object.hasOwnProperty.call(message, "totalSteps"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.totalSteps);
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int32(message.consecutivePasses);
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                writer.uint32(/* id 9, wireType 0 =*/72).int32(message.blackCaptured);
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                writer.uint32(/* id 10, wireType 0 =*/80).int32(message.whiteCaptured);
+            if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
+                writer.uint32(/* id 11, wireType 0 =*/88).bool(message.finished);
+            if (message.pendingDrawOfferBy != null && Object.hasOwnProperty.call(message, "pendingDrawOfferBy"))
+                writer.uint32(/* id 12, wireType 0 =*/96).int64(message.pendingDrawOfferBy);
+            if (message.recentChats != null && message.recentChats.length)
+                for (let i = 0; i < message.recentChats.length; ++i)
+                    $root.proto.ChatMessage.encode(message.recentChats[i], writer.uint32(/* id 13, wireType 2 =*/106).fork(), q + 1).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoRoomSnapshotPush message, length delimited. Does not implicitly {@link proto.GoRoomSnapshotPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {proto.IGoRoomSnapshotPush} message GoRoomSnapshotPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoRoomSnapshotPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoRoomSnapshotPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoRoomSnapshotPush} GoRoomSnapshotPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoRoomSnapshotPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoRoomSnapshotPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.boardSize = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.players && message.players.length))
+                            message.players = [];
+                        message.players.push($root.proto.GoRoomPlayerInfo.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                case 4: {
+                        if (!(message.board && message.board.length))
+                            message.board = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.board.push(reader.int32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.board.push(reader.int32());
+                        break;
+                    }
+                case 5: {
+                        message.currentTurn = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.lastMove = $root.proto.GoMoveRecord.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 7: {
+                        message.totalSteps = reader.int32();
+                        break;
+                    }
+                case 8: {
+                        message.consecutivePasses = reader.int32();
+                        break;
+                    }
+                case 9: {
+                        message.blackCaptured = reader.int32();
+                        break;
+                    }
+                case 10: {
+                        message.whiteCaptured = reader.int32();
+                        break;
+                    }
+                case 11: {
+                        message.finished = reader.bool();
+                        break;
+                    }
+                case 12: {
+                        message.pendingDrawOfferBy = reader.int64();
+                        break;
+                    }
+                case 13: {
+                        if (!(message.recentChats && message.recentChats.length))
+                            message.recentChats = [];
+                        message.recentChats.push($root.proto.ChatMessage.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoRoomSnapshotPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoRoomSnapshotPush} GoRoomSnapshotPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoRoomSnapshotPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoRoomSnapshotPush message.
+         * @function verify
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoRoomSnapshotPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.boardSize != null && Object.hasOwnProperty.call(message, "boardSize"))
+                if (!$util.isInteger(message.boardSize))
+                    return "boardSize: integer expected";
+            if (message.players != null && Object.hasOwnProperty.call(message, "players")) {
+                if (!Array.isArray(message.players))
+                    return "players: array expected";
+                for (let i = 0; i < message.players.length; ++i) {
+                    let error = $root.proto.GoRoomPlayerInfo.verify(message.players[i], long + 1);
+                    if (error)
+                        return "players." + error;
+                }
+            }
+            if (message.board != null && Object.hasOwnProperty.call(message, "board")) {
+                if (!Array.isArray(message.board))
+                    return "board: array expected";
+                for (let i = 0; i < message.board.length; ++i)
+                    if (!$util.isInteger(message.board[i]))
+                        return "board: integer[] expected";
+            }
+            if (message.currentTurn != null && Object.hasOwnProperty.call(message, "currentTurn"))
+                switch (message.currentTurn) {
+                default:
+                    return "currentTurn: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            if (message.lastMove != null && Object.hasOwnProperty.call(message, "lastMove")) {
+                let error = $root.proto.GoMoveRecord.verify(message.lastMove, long + 1);
+                if (error)
+                    return "lastMove." + error;
+            }
+            if (message.totalSteps != null && Object.hasOwnProperty.call(message, "totalSteps"))
+                if (!$util.isInteger(message.totalSteps))
+                    return "totalSteps: integer expected";
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                if (!$util.isInteger(message.consecutivePasses))
+                    return "consecutivePasses: integer expected";
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                if (!$util.isInteger(message.blackCaptured))
+                    return "blackCaptured: integer expected";
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                if (!$util.isInteger(message.whiteCaptured))
+                    return "whiteCaptured: integer expected";
+            if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
+                if (typeof message.finished !== "boolean")
+                    return "finished: boolean expected";
+            if (message.pendingDrawOfferBy != null && Object.hasOwnProperty.call(message, "pendingDrawOfferBy"))
+                if (!$util.isInteger(message.pendingDrawOfferBy) && !(message.pendingDrawOfferBy && $util.isInteger(message.pendingDrawOfferBy.low) && $util.isInteger(message.pendingDrawOfferBy.high)))
+                    return "pendingDrawOfferBy: integer|Long expected";
+            if (message.recentChats != null && Object.hasOwnProperty.call(message, "recentChats")) {
+                if (!Array.isArray(message.recentChats))
+                    return "recentChats: array expected";
+                for (let i = 0; i < message.recentChats.length; ++i) {
+                    let error = $root.proto.ChatMessage.verify(message.recentChats[i], long + 1);
+                    if (error)
+                        return "recentChats." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GoRoomSnapshotPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoRoomSnapshotPush} GoRoomSnapshotPush
+         */
+        GoRoomSnapshotPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoRoomSnapshotPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoRoomSnapshotPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoRoomSnapshotPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.boardSize != null)
+                message.boardSize = object.boardSize | 0;
+            if (object.players) {
+                if (!Array.isArray(object.players))
+                    throw TypeError(".proto.GoRoomSnapshotPush.players: array expected");
+                message.players = [];
+                for (let i = 0; i < object.players.length; ++i) {
+                    if (!$util.isObject(object.players[i]))
+                        throw TypeError(".proto.GoRoomSnapshotPush.players: object expected");
+                    message.players[i] = $root.proto.GoRoomPlayerInfo.fromObject(object.players[i], long + 1);
+                }
+            }
+            if (object.board) {
+                if (!Array.isArray(object.board))
+                    throw TypeError(".proto.GoRoomSnapshotPush.board: array expected");
+                message.board = [];
+                for (let i = 0; i < object.board.length; ++i)
+                    message.board[i] = object.board[i] | 0;
+            }
+            switch (object.currentTurn) {
+            default:
+                if (typeof object.currentTurn === "number") {
+                    message.currentTurn = object.currentTurn;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.currentTurn = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.currentTurn = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.currentTurn = 2;
+                break;
+            }
+            if (object.lastMove != null) {
+                if (!$util.isObject(object.lastMove))
+                    throw TypeError(".proto.GoRoomSnapshotPush.lastMove: object expected");
+                message.lastMove = $root.proto.GoMoveRecord.fromObject(object.lastMove, long + 1);
+            }
+            if (object.totalSteps != null)
+                message.totalSteps = object.totalSteps | 0;
+            if (object.consecutivePasses != null)
+                message.consecutivePasses = object.consecutivePasses | 0;
+            if (object.blackCaptured != null)
+                message.blackCaptured = object.blackCaptured | 0;
+            if (object.whiteCaptured != null)
+                message.whiteCaptured = object.whiteCaptured | 0;
+            if (object.finished != null)
+                message.finished = Boolean(object.finished);
+            if (object.pendingDrawOfferBy != null)
+                if ($util.Long)
+                    message.pendingDrawOfferBy = $util.Long.fromValue(object.pendingDrawOfferBy, false);
+                else if (typeof object.pendingDrawOfferBy === "string")
+                    message.pendingDrawOfferBy = parseInt(object.pendingDrawOfferBy, 10);
+                else if (typeof object.pendingDrawOfferBy === "number")
+                    message.pendingDrawOfferBy = object.pendingDrawOfferBy;
+                else if (typeof object.pendingDrawOfferBy === "object")
+                    message.pendingDrawOfferBy = new $util.LongBits(object.pendingDrawOfferBy.low >>> 0, object.pendingDrawOfferBy.high >>> 0).toNumber();
+            if (object.recentChats) {
+                if (!Array.isArray(object.recentChats))
+                    throw TypeError(".proto.GoRoomSnapshotPush.recentChats: array expected");
+                message.recentChats = [];
+                for (let i = 0; i < object.recentChats.length; ++i) {
+                    if (!$util.isObject(object.recentChats[i]))
+                        throw TypeError(".proto.GoRoomSnapshotPush.recentChats: object expected");
+                    message.recentChats[i] = $root.proto.ChatMessage.fromObject(object.recentChats[i], long + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoRoomSnapshotPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {proto.GoRoomSnapshotPush} message GoRoomSnapshotPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoRoomSnapshotPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults) {
+                object.players = [];
+                object.board = [];
+                object.recentChats = [];
+            }
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.boardSize = 0;
+                object.currentTurn = options.enums === String ? "GoEmpty" : 0;
+                object.lastMove = null;
+                object.totalSteps = 0;
+                object.consecutivePasses = 0;
+                object.blackCaptured = 0;
+                object.whiteCaptured = 0;
+                object.finished = false;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.pendingDrawOfferBy = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.pendingDrawOfferBy = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.boardSize != null && Object.hasOwnProperty.call(message, "boardSize"))
+                object.boardSize = message.boardSize;
+            if (message.players && message.players.length) {
+                object.players = [];
+                for (let j = 0; j < message.players.length; ++j)
+                    object.players[j] = $root.proto.GoRoomPlayerInfo.toObject(message.players[j], options, q + 1);
+            }
+            if (message.board && message.board.length) {
+                object.board = [];
+                for (let j = 0; j < message.board.length; ++j)
+                    object.board[j] = message.board[j];
+            }
+            if (message.currentTurn != null && Object.hasOwnProperty.call(message, "currentTurn"))
+                object.currentTurn = options.enums === String ? $root.proto.GoPieceColor[message.currentTurn] === undefined ? message.currentTurn : $root.proto.GoPieceColor[message.currentTurn] : message.currentTurn;
+            if (message.lastMove != null && Object.hasOwnProperty.call(message, "lastMove"))
+                object.lastMove = $root.proto.GoMoveRecord.toObject(message.lastMove, options, q + 1);
+            if (message.totalSteps != null && Object.hasOwnProperty.call(message, "totalSteps"))
+                object.totalSteps = message.totalSteps;
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                object.consecutivePasses = message.consecutivePasses;
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                object.blackCaptured = message.blackCaptured;
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                object.whiteCaptured = message.whiteCaptured;
+            if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
+                object.finished = message.finished;
+            if (message.pendingDrawOfferBy != null && Object.hasOwnProperty.call(message, "pendingDrawOfferBy"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.pendingDrawOfferBy = typeof message.pendingDrawOfferBy === "number" ? BigInt(message.pendingDrawOfferBy) : $util.Long.fromBits(message.pendingDrawOfferBy.low >>> 0, message.pendingDrawOfferBy.high >>> 0, false).toBigInt();
+                else if (typeof message.pendingDrawOfferBy === "number")
+                    object.pendingDrawOfferBy = options.longs === String ? String(message.pendingDrawOfferBy) : message.pendingDrawOfferBy;
+                else
+                    object.pendingDrawOfferBy = options.longs === String ? $util.Long.prototype.toString.call(message.pendingDrawOfferBy) : options.longs === Number ? new $util.LongBits(message.pendingDrawOfferBy.low >>> 0, message.pendingDrawOfferBy.high >>> 0).toNumber() : message.pendingDrawOfferBy;
+            if (message.recentChats && message.recentChats.length) {
+                object.recentChats = [];
+                for (let j = 0; j < message.recentChats.length; ++j)
+                    object.recentChats[j] = $root.proto.ChatMessage.toObject(message.recentChats[j], options, q + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this GoRoomSnapshotPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoRoomSnapshotPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoRoomSnapshotPush
+         * @function getTypeUrl
+         * @memberof proto.GoRoomSnapshotPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoRoomSnapshotPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoRoomSnapshotPush";
+        };
+
+        return GoRoomSnapshotPush;
+    })();
+
+    proto.GoMovePush = (function() {
+
+        /**
+         * Properties of a GoMovePush.
+         * @memberof proto
+         * @interface IGoMovePush
+         * @property {number|Long|null} [roomId] GoMovePush roomId
+         * @property {proto.IGoMoveRecord|null} [move] GoMovePush move
+         * @property {Array.<number>|null} [captured] GoMovePush captured
+         * @property {number|null} [blackCaptured] GoMovePush blackCaptured
+         * @property {number|null} [whiteCaptured] GoMovePush whiteCaptured
+         * @property {number|null} [consecutivePasses] GoMovePush consecutivePasses
+         * @property {proto.GoPieceColor|null} [nextTurn] GoMovePush nextTurn
+         */
+
+        /**
+         * Constructs a new GoMovePush.
+         * @memberof proto
+         * @classdesc Represents a GoMovePush.
+         * @implements IGoMovePush
+         * @constructor
+         * @param {proto.IGoMovePush=} [properties] Properties to set
+         */
+        function GoMovePush(properties) {
+            this.captured = [];
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMovePush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoMovePush move.
+         * @member {proto.IGoMoveRecord|null|undefined} move
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.move = null;
+
+        /**
+         * GoMovePush captured.
+         * @member {Array.<number>} captured
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.captured = $util.emptyArray;
+
+        /**
+         * GoMovePush blackCaptured.
+         * @member {number} blackCaptured
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.blackCaptured = 0;
+
+        /**
+         * GoMovePush whiteCaptured.
+         * @member {number} whiteCaptured
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.whiteCaptured = 0;
+
+        /**
+         * GoMovePush consecutivePasses.
+         * @member {number} consecutivePasses
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.consecutivePasses = 0;
+
+        /**
+         * GoMovePush nextTurn.
+         * @member {proto.GoPieceColor} nextTurn
+         * @memberof proto.GoMovePush
+         * @instance
+         */
+        GoMovePush.prototype.nextTurn = 0;
+
+        /**
+         * Creates a new GoMovePush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {proto.IGoMovePush=} [properties] Properties to set
+         * @returns {proto.GoMovePush} GoMovePush instance
+         */
+        GoMovePush.create = function create(properties) {
+            return new GoMovePush(properties);
+        };
+
+        /**
+         * Encodes the specified GoMovePush message. Does not implicitly {@link proto.GoMovePush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {proto.IGoMovePush} message GoMovePush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMovePush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.move != null && Object.hasOwnProperty.call(message, "move"))
+                $root.proto.GoMoveRecord.encode(message.move, writer.uint32(/* id 2, wireType 2 =*/18).fork(), q + 1).ldelim();
+            if (message.captured != null && message.captured.length) {
+                writer.uint32(/* id 3, wireType 2 =*/26).fork();
+                for (let i = 0; i < message.captured.length; ++i)
+                    writer.int32(message.captured[i]);
+                writer.ldelim();
+            }
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.blackCaptured);
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.whiteCaptured);
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.consecutivePasses);
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.nextTurn);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMovePush message, length delimited. Does not implicitly {@link proto.GoMovePush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {proto.IGoMovePush} message GoMovePush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMovePush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMovePush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMovePush} GoMovePush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMovePush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMovePush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.move = $root.proto.GoMoveRecord.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 3: {
+                        if (!(message.captured && message.captured.length))
+                            message.captured = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.captured.push(reader.int32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.captured.push(reader.int32());
+                        break;
+                    }
+                case 4: {
+                        message.blackCaptured = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.whiteCaptured = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.consecutivePasses = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        message.nextTurn = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMovePush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMovePush} GoMovePush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMovePush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMovePush message.
+         * @function verify
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMovePush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.move != null && Object.hasOwnProperty.call(message, "move")) {
+                let error = $root.proto.GoMoveRecord.verify(message.move, long + 1);
+                if (error)
+                    return "move." + error;
+            }
+            if (message.captured != null && Object.hasOwnProperty.call(message, "captured")) {
+                if (!Array.isArray(message.captured))
+                    return "captured: array expected";
+                for (let i = 0; i < message.captured.length; ++i)
+                    if (!$util.isInteger(message.captured[i]))
+                        return "captured: integer[] expected";
+            }
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                if (!$util.isInteger(message.blackCaptured))
+                    return "blackCaptured: integer expected";
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                if (!$util.isInteger(message.whiteCaptured))
+                    return "whiteCaptured: integer expected";
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                if (!$util.isInteger(message.consecutivePasses))
+                    return "consecutivePasses: integer expected";
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                switch (message.nextTurn) {
+                default:
+                    return "nextTurn: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoMovePush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMovePush} GoMovePush
+         */
+        GoMovePush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMovePush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMovePush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMovePush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.move != null) {
+                if (!$util.isObject(object.move))
+                    throw TypeError(".proto.GoMovePush.move: object expected");
+                message.move = $root.proto.GoMoveRecord.fromObject(object.move, long + 1);
+            }
+            if (object.captured) {
+                if (!Array.isArray(object.captured))
+                    throw TypeError(".proto.GoMovePush.captured: array expected");
+                message.captured = [];
+                for (let i = 0; i < object.captured.length; ++i)
+                    message.captured[i] = object.captured[i] | 0;
+            }
+            if (object.blackCaptured != null)
+                message.blackCaptured = object.blackCaptured | 0;
+            if (object.whiteCaptured != null)
+                message.whiteCaptured = object.whiteCaptured | 0;
+            if (object.consecutivePasses != null)
+                message.consecutivePasses = object.consecutivePasses | 0;
+            switch (object.nextTurn) {
+            default:
+                if (typeof object.nextTurn === "number") {
+                    message.nextTurn = object.nextTurn;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.nextTurn = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.nextTurn = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.nextTurn = 2;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMovePush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {proto.GoMovePush} message GoMovePush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMovePush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.captured = [];
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.move = null;
+                object.blackCaptured = 0;
+                object.whiteCaptured = 0;
+                object.consecutivePasses = 0;
+                object.nextTurn = options.enums === String ? "GoEmpty" : 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.move != null && Object.hasOwnProperty.call(message, "move"))
+                object.move = $root.proto.GoMoveRecord.toObject(message.move, options, q + 1);
+            if (message.captured && message.captured.length) {
+                object.captured = [];
+                for (let j = 0; j < message.captured.length; ++j)
+                    object.captured[j] = message.captured[j];
+            }
+            if (message.blackCaptured != null && Object.hasOwnProperty.call(message, "blackCaptured"))
+                object.blackCaptured = message.blackCaptured;
+            if (message.whiteCaptured != null && Object.hasOwnProperty.call(message, "whiteCaptured"))
+                object.whiteCaptured = message.whiteCaptured;
+            if (message.consecutivePasses != null && Object.hasOwnProperty.call(message, "consecutivePasses"))
+                object.consecutivePasses = message.consecutivePasses;
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                object.nextTurn = options.enums === String ? $root.proto.GoPieceColor[message.nextTurn] === undefined ? message.nextTurn : $root.proto.GoPieceColor[message.nextTurn] : message.nextTurn;
+            return object;
+        };
+
+        /**
+         * Converts this GoMovePush to JSON.
+         * @function toJSON
+         * @memberof proto.GoMovePush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMovePush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMovePush
+         * @function getTypeUrl
+         * @memberof proto.GoMovePush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMovePush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMovePush";
+        };
+
+        return GoMovePush;
+    })();
+
+    proto.GoDrawOfferPush = (function() {
+
+        /**
+         * Properties of a GoDrawOfferPush.
+         * @memberof proto
+         * @interface IGoDrawOfferPush
+         * @property {number|Long|null} [roomId] GoDrawOfferPush roomId
+         * @property {number|Long|null} [fromPlayerId] GoDrawOfferPush fromPlayerId
+         * @property {string|null} [fromNickname] GoDrawOfferPush fromNickname
+         */
+
+        /**
+         * Constructs a new GoDrawOfferPush.
+         * @memberof proto
+         * @classdesc Represents a GoDrawOfferPush.
+         * @implements IGoDrawOfferPush
+         * @constructor
+         * @param {proto.IGoDrawOfferPush=} [properties] Properties to set
+         */
+        function GoDrawOfferPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoDrawOfferPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoDrawOfferPush
+         * @instance
+         */
+        GoDrawOfferPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoDrawOfferPush fromPlayerId.
+         * @member {number|Long} fromPlayerId
+         * @memberof proto.GoDrawOfferPush
+         * @instance
+         */
+        GoDrawOfferPush.prototype.fromPlayerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoDrawOfferPush fromNickname.
+         * @member {string} fromNickname
+         * @memberof proto.GoDrawOfferPush
+         * @instance
+         */
+        GoDrawOfferPush.prototype.fromNickname = "";
+
+        /**
+         * Creates a new GoDrawOfferPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {proto.IGoDrawOfferPush=} [properties] Properties to set
+         * @returns {proto.GoDrawOfferPush} GoDrawOfferPush instance
+         */
+        GoDrawOfferPush.create = function create(properties) {
+            return new GoDrawOfferPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawOfferPush message. Does not implicitly {@link proto.GoDrawOfferPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {proto.IGoDrawOfferPush} message GoDrawOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawOfferPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.fromPlayerId);
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.fromNickname);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawOfferPush message, length delimited. Does not implicitly {@link proto.GoDrawOfferPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {proto.IGoDrawOfferPush} message GoDrawOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawOfferPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawOfferPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawOfferPush} GoDrawOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawOfferPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawOfferPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.fromPlayerId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.fromNickname = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawOfferPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawOfferPush} GoDrawOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawOfferPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawOfferPush message.
+         * @function verify
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawOfferPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                if (!$util.isInteger(message.fromPlayerId) && !(message.fromPlayerId && $util.isInteger(message.fromPlayerId.low) && $util.isInteger(message.fromPlayerId.high)))
+                    return "fromPlayerId: integer|Long expected";
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                if (!$util.isString(message.fromNickname))
+                    return "fromNickname: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawOfferPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawOfferPush} GoDrawOfferPush
+         */
+        GoDrawOfferPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawOfferPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoDrawOfferPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoDrawOfferPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.fromPlayerId != null)
+                if ($util.Long)
+                    message.fromPlayerId = $util.Long.fromValue(object.fromPlayerId, false);
+                else if (typeof object.fromPlayerId === "string")
+                    message.fromPlayerId = parseInt(object.fromPlayerId, 10);
+                else if (typeof object.fromPlayerId === "number")
+                    message.fromPlayerId = object.fromPlayerId;
+                else if (typeof object.fromPlayerId === "object")
+                    message.fromPlayerId = new $util.LongBits(object.fromPlayerId.low >>> 0, object.fromPlayerId.high >>> 0).toNumber();
+            if (object.fromNickname != null)
+                message.fromNickname = String(object.fromNickname);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoDrawOfferPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {proto.GoDrawOfferPush} message GoDrawOfferPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawOfferPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.fromPlayerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.fromPlayerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.fromNickname = "";
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.fromPlayerId = typeof message.fromPlayerId === "number" ? BigInt(message.fromPlayerId) : $util.Long.fromBits(message.fromPlayerId.low >>> 0, message.fromPlayerId.high >>> 0, false).toBigInt();
+                else if (typeof message.fromPlayerId === "number")
+                    object.fromPlayerId = options.longs === String ? String(message.fromPlayerId) : message.fromPlayerId;
+                else
+                    object.fromPlayerId = options.longs === String ? $util.Long.prototype.toString.call(message.fromPlayerId) : options.longs === Number ? new $util.LongBits(message.fromPlayerId.low >>> 0, message.fromPlayerId.high >>> 0).toNumber() : message.fromPlayerId;
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                object.fromNickname = message.fromNickname;
+            return object;
+        };
+
+        /**
+         * Converts this GoDrawOfferPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawOfferPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawOfferPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawOfferPush
+         * @function getTypeUrl
+         * @memberof proto.GoDrawOfferPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawOfferPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawOfferPush";
+        };
+
+        return GoDrawOfferPush;
+    })();
+
+    proto.GoDrawResultPush = (function() {
+
+        /**
+         * Properties of a GoDrawResultPush.
+         * @memberof proto
+         * @interface IGoDrawResultPush
+         * @property {number|Long|null} [roomId] GoDrawResultPush roomId
+         * @property {boolean|null} [accepted] GoDrawResultPush accepted
+         * @property {number|Long|null} [responderId] GoDrawResultPush responderId
+         */
+
+        /**
+         * Constructs a new GoDrawResultPush.
+         * @memberof proto
+         * @classdesc Represents a GoDrawResultPush.
+         * @implements IGoDrawResultPush
+         * @constructor
+         * @param {proto.IGoDrawResultPush=} [properties] Properties to set
+         */
+        function GoDrawResultPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoDrawResultPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoDrawResultPush
+         * @instance
+         */
+        GoDrawResultPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoDrawResultPush accepted.
+         * @member {boolean} accepted
+         * @memberof proto.GoDrawResultPush
+         * @instance
+         */
+        GoDrawResultPush.prototype.accepted = false;
+
+        /**
+         * GoDrawResultPush responderId.
+         * @member {number|Long} responderId
+         * @memberof proto.GoDrawResultPush
+         * @instance
+         */
+        GoDrawResultPush.prototype.responderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GoDrawResultPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {proto.IGoDrawResultPush=} [properties] Properties to set
+         * @returns {proto.GoDrawResultPush} GoDrawResultPush instance
+         */
+        GoDrawResultPush.create = function create(properties) {
+            return new GoDrawResultPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoDrawResultPush message. Does not implicitly {@link proto.GoDrawResultPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {proto.IGoDrawResultPush} message GoDrawResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawResultPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.accepted);
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.responderId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoDrawResultPush message, length delimited. Does not implicitly {@link proto.GoDrawResultPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {proto.IGoDrawResultPush} message GoDrawResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoDrawResultPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoDrawResultPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoDrawResultPush} GoDrawResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawResultPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoDrawResultPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.accepted = reader.bool();
+                        break;
+                    }
+                case 3: {
+                        message.responderId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoDrawResultPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoDrawResultPush} GoDrawResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoDrawResultPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoDrawResultPush message.
+         * @function verify
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoDrawResultPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                if (typeof message.accepted !== "boolean")
+                    return "accepted: boolean expected";
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (!$util.isInteger(message.responderId) && !(message.responderId && $util.isInteger(message.responderId.low) && $util.isInteger(message.responderId.high)))
+                    return "responderId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoDrawResultPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoDrawResultPush} GoDrawResultPush
+         */
+        GoDrawResultPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoDrawResultPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoDrawResultPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoDrawResultPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.accepted != null)
+                message.accepted = Boolean(object.accepted);
+            if (object.responderId != null)
+                if ($util.Long)
+                    message.responderId = $util.Long.fromValue(object.responderId, false);
+                else if (typeof object.responderId === "string")
+                    message.responderId = parseInt(object.responderId, 10);
+                else if (typeof object.responderId === "number")
+                    message.responderId = object.responderId;
+                else if (typeof object.responderId === "object")
+                    message.responderId = new $util.LongBits(object.responderId.low >>> 0, object.responderId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoDrawResultPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {proto.GoDrawResultPush} message GoDrawResultPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoDrawResultPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.accepted = false;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.responderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.responderId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                object.accepted = message.accepted;
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.responderId = typeof message.responderId === "number" ? BigInt(message.responderId) : $util.Long.fromBits(message.responderId.low >>> 0, message.responderId.high >>> 0, false).toBigInt();
+                else if (typeof message.responderId === "number")
+                    object.responderId = options.longs === String ? String(message.responderId) : message.responderId;
+                else
+                    object.responderId = options.longs === String ? $util.Long.prototype.toString.call(message.responderId) : options.longs === Number ? new $util.LongBits(message.responderId.low >>> 0, message.responderId.high >>> 0).toNumber() : message.responderId;
+            return object;
+        };
+
+        /**
+         * Converts this GoDrawResultPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoDrawResultPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoDrawResultPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoDrawResultPush
+         * @function getTypeUrl
+         * @memberof proto.GoDrawResultPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoDrawResultPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoDrawResultPush";
+        };
+
+        return GoDrawResultPush;
+    })();
+
+    proto.GoPlayerStatusPush = (function() {
+
+        /**
+         * Properties of a GoPlayerStatusPush.
+         * @memberof proto
+         * @interface IGoPlayerStatusPush
+         * @property {number|Long|null} [roomId] GoPlayerStatusPush roomId
+         * @property {number|Long|null} [playerId] GoPlayerStatusPush playerId
+         * @property {boolean|null} [online] GoPlayerStatusPush online
+         */
+
+        /**
+         * Constructs a new GoPlayerStatusPush.
+         * @memberof proto
+         * @classdesc Represents a GoPlayerStatusPush.
+         * @implements IGoPlayerStatusPush
+         * @constructor
+         * @param {proto.IGoPlayerStatusPush=} [properties] Properties to set
+         */
+        function GoPlayerStatusPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoPlayerStatusPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoPlayerStatusPush
+         * @instance
+         */
+        GoPlayerStatusPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoPlayerStatusPush playerId.
+         * @member {number|Long} playerId
+         * @memberof proto.GoPlayerStatusPush
+         * @instance
+         */
+        GoPlayerStatusPush.prototype.playerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoPlayerStatusPush online.
+         * @member {boolean} online
+         * @memberof proto.GoPlayerStatusPush
+         * @instance
+         */
+        GoPlayerStatusPush.prototype.online = false;
+
+        /**
+         * Creates a new GoPlayerStatusPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {proto.IGoPlayerStatusPush=} [properties] Properties to set
+         * @returns {proto.GoPlayerStatusPush} GoPlayerStatusPush instance
+         */
+        GoPlayerStatusPush.create = function create(properties) {
+            return new GoPlayerStatusPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoPlayerStatusPush message. Does not implicitly {@link proto.GoPlayerStatusPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {proto.IGoPlayerStatusPush} message GoPlayerStatusPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPlayerStatusPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.playerId);
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.online);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoPlayerStatusPush message, length delimited. Does not implicitly {@link proto.GoPlayerStatusPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {proto.IGoPlayerStatusPush} message GoPlayerStatusPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPlayerStatusPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoPlayerStatusPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoPlayerStatusPush} GoPlayerStatusPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPlayerStatusPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoPlayerStatusPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.playerId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.online = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoPlayerStatusPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoPlayerStatusPush} GoPlayerStatusPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPlayerStatusPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoPlayerStatusPush message.
+         * @function verify
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoPlayerStatusPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (!$util.isInteger(message.playerId) && !(message.playerId && $util.isInteger(message.playerId.low) && $util.isInteger(message.playerId.high)))
+                    return "playerId: integer|Long expected";
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                if (typeof message.online !== "boolean")
+                    return "online: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoPlayerStatusPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoPlayerStatusPush} GoPlayerStatusPush
+         */
+        GoPlayerStatusPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoPlayerStatusPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoPlayerStatusPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoPlayerStatusPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.playerId != null)
+                if ($util.Long)
+                    message.playerId = $util.Long.fromValue(object.playerId, false);
+                else if (typeof object.playerId === "string")
+                    message.playerId = parseInt(object.playerId, 10);
+                else if (typeof object.playerId === "number")
+                    message.playerId = object.playerId;
+                else if (typeof object.playerId === "object")
+                    message.playerId = new $util.LongBits(object.playerId.low >>> 0, object.playerId.high >>> 0).toNumber();
+            if (object.online != null)
+                message.online = Boolean(object.online);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoPlayerStatusPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {proto.GoPlayerStatusPush} message GoPlayerStatusPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoPlayerStatusPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.playerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.playerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.online = false;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.playerId = typeof message.playerId === "number" ? BigInt(message.playerId) : $util.Long.fromBits(message.playerId.low >>> 0, message.playerId.high >>> 0, false).toBigInt();
+                else if (typeof message.playerId === "number")
+                    object.playerId = options.longs === String ? String(message.playerId) : message.playerId;
+                else
+                    object.playerId = options.longs === String ? $util.Long.prototype.toString.call(message.playerId) : options.longs === Number ? new $util.LongBits(message.playerId.low >>> 0, message.playerId.high >>> 0).toNumber() : message.playerId;
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                object.online = message.online;
+            return object;
+        };
+
+        /**
+         * Converts this GoPlayerStatusPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoPlayerStatusPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoPlayerStatusPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoPlayerStatusPush
+         * @function getTypeUrl
+         * @memberof proto.GoPlayerStatusPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoPlayerStatusPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoPlayerStatusPush";
+        };
+
+        return GoPlayerStatusPush;
+    })();
+
+    proto.GoFinishPush = (function() {
+
+        /**
+         * Properties of a GoFinishPush.
+         * @memberof proto
+         * @interface IGoFinishPush
+         * @property {number|Long|null} [roomId] GoFinishPush roomId
+         * @property {proto.GoFinishReason|null} [reason] GoFinishPush reason
+         * @property {number|Long|null} [winnerPlayerId] GoFinishPush winnerPlayerId
+         * @property {proto.GoPieceColor|null} [winnerColor] GoFinishPush winnerColor
+         * @property {number|null} [blackScore] GoFinishPush blackScore
+         * @property {number|null} [whiteScore] GoFinishPush whiteScore
+         * @property {Array.<proto.IGoPlayerSettle>|null} [settles] GoFinishPush settles
+         */
+
+        /**
+         * Constructs a new GoFinishPush.
+         * @memberof proto
+         * @classdesc Represents a GoFinishPush.
+         * @implements IGoFinishPush
+         * @constructor
+         * @param {proto.IGoFinishPush=} [properties] Properties to set
+         */
+        function GoFinishPush(properties) {
+            this.settles = [];
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoFinishPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoFinishPush reason.
+         * @member {proto.GoFinishReason} reason
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.reason = 0;
+
+        /**
+         * GoFinishPush winnerPlayerId.
+         * @member {number|Long} winnerPlayerId
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.winnerPlayerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoFinishPush winnerColor.
+         * @member {proto.GoPieceColor} winnerColor
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.winnerColor = 0;
+
+        /**
+         * GoFinishPush blackScore.
+         * @member {number} blackScore
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.blackScore = 0;
+
+        /**
+         * GoFinishPush whiteScore.
+         * @member {number} whiteScore
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.whiteScore = 0;
+
+        /**
+         * GoFinishPush settles.
+         * @member {Array.<proto.IGoPlayerSettle>} settles
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.settles = $util.emptyArray;
+
+        /**
+         * Creates a new GoFinishPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {proto.IGoFinishPush=} [properties] Properties to set
+         * @returns {proto.GoFinishPush} GoFinishPush instance
+         */
+        GoFinishPush.create = function create(properties) {
+            return new GoFinishPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoFinishPush message. Does not implicitly {@link proto.GoFinishPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {proto.IGoFinishPush} message GoFinishPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoFinishPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.reason != null && Object.hasOwnProperty.call(message, "reason"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.reason);
+            if (message.winnerPlayerId != null && Object.hasOwnProperty.call(message, "winnerPlayerId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.winnerPlayerId);
+            if (message.winnerColor != null && Object.hasOwnProperty.call(message, "winnerColor"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.winnerColor);
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.blackScore);
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.whiteScore);
+            if (message.settles != null && message.settles.length)
+                for (let i = 0; i < message.settles.length; ++i)
+                    $root.proto.GoPlayerSettle.encode(message.settles[i], writer.uint32(/* id 7, wireType 2 =*/58).fork(), q + 1).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoFinishPush message, length delimited. Does not implicitly {@link proto.GoFinishPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {proto.IGoFinishPush} message GoFinishPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoFinishPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoFinishPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoFinishPush} GoFinishPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoFinishPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoFinishPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.reason = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.winnerPlayerId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.winnerColor = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.blackScore = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.whiteScore = reader.int32();
+                        break;
+                    }
+                case 7: {
+                        if (!(message.settles && message.settles.length))
+                            message.settles = [];
+                        message.settles.push($root.proto.GoPlayerSettle.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoFinishPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoFinishPush} GoFinishPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoFinishPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoFinishPush message.
+         * @function verify
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoFinishPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.reason != null && Object.hasOwnProperty.call(message, "reason"))
+                switch (message.reason) {
+                default:
+                    return "reason: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                    break;
+                }
+            if (message.winnerPlayerId != null && Object.hasOwnProperty.call(message, "winnerPlayerId"))
+                if (!$util.isInteger(message.winnerPlayerId) && !(message.winnerPlayerId && $util.isInteger(message.winnerPlayerId.low) && $util.isInteger(message.winnerPlayerId.high)))
+                    return "winnerPlayerId: integer|Long expected";
+            if (message.winnerColor != null && Object.hasOwnProperty.call(message, "winnerColor"))
+                switch (message.winnerColor) {
+                default:
+                    return "winnerColor: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                if (!$util.isInteger(message.blackScore))
+                    return "blackScore: integer expected";
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                if (!$util.isInteger(message.whiteScore))
+                    return "whiteScore: integer expected";
+            if (message.settles != null && Object.hasOwnProperty.call(message, "settles")) {
+                if (!Array.isArray(message.settles))
+                    return "settles: array expected";
+                for (let i = 0; i < message.settles.length; ++i) {
+                    let error = $root.proto.GoPlayerSettle.verify(message.settles[i], long + 1);
+                    if (error)
+                        return "settles." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GoFinishPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoFinishPush} GoFinishPush
+         */
+        GoFinishPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoFinishPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoFinishPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoFinishPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            switch (object.reason) {
+            default:
+                if (typeof object.reason === "number") {
+                    message.reason = object.reason;
+                    break;
+                }
+                break;
+            case "GoFinishUnknown":
+            case 0:
+                message.reason = 0;
+                break;
+            case "GoFinishCount":
+            case 1:
+                message.reason = 1;
+                break;
+            case "GoFinishResign":
+            case 2:
+                message.reason = 2;
+                break;
+            case "GoFinishDraw":
+            case 3:
+                message.reason = 3;
+                break;
+            }
+            if (object.winnerPlayerId != null)
+                if ($util.Long)
+                    message.winnerPlayerId = $util.Long.fromValue(object.winnerPlayerId, false);
+                else if (typeof object.winnerPlayerId === "string")
+                    message.winnerPlayerId = parseInt(object.winnerPlayerId, 10);
+                else if (typeof object.winnerPlayerId === "number")
+                    message.winnerPlayerId = object.winnerPlayerId;
+                else if (typeof object.winnerPlayerId === "object")
+                    message.winnerPlayerId = new $util.LongBits(object.winnerPlayerId.low >>> 0, object.winnerPlayerId.high >>> 0).toNumber();
+            switch (object.winnerColor) {
+            default:
+                if (typeof object.winnerColor === "number") {
+                    message.winnerColor = object.winnerColor;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.winnerColor = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.winnerColor = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.winnerColor = 2;
+                break;
+            }
+            if (object.blackScore != null)
+                message.blackScore = object.blackScore | 0;
+            if (object.whiteScore != null)
+                message.whiteScore = object.whiteScore | 0;
+            if (object.settles) {
+                if (!Array.isArray(object.settles))
+                    throw TypeError(".proto.GoFinishPush.settles: array expected");
+                message.settles = [];
+                for (let i = 0; i < object.settles.length; ++i) {
+                    if (!$util.isObject(object.settles[i]))
+                        throw TypeError(".proto.GoFinishPush.settles: object expected");
+                    message.settles[i] = $root.proto.GoPlayerSettle.fromObject(object.settles[i], long + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoFinishPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {proto.GoFinishPush} message GoFinishPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoFinishPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.settles = [];
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.reason = options.enums === String ? "GoFinishUnknown" : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.winnerPlayerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.winnerPlayerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.winnerColor = options.enums === String ? "GoEmpty" : 0;
+                object.blackScore = 0;
+                object.whiteScore = 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.reason != null && Object.hasOwnProperty.call(message, "reason"))
+                object.reason = options.enums === String ? $root.proto.GoFinishReason[message.reason] === undefined ? message.reason : $root.proto.GoFinishReason[message.reason] : message.reason;
+            if (message.winnerPlayerId != null && Object.hasOwnProperty.call(message, "winnerPlayerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.winnerPlayerId = typeof message.winnerPlayerId === "number" ? BigInt(message.winnerPlayerId) : $util.Long.fromBits(message.winnerPlayerId.low >>> 0, message.winnerPlayerId.high >>> 0, false).toBigInt();
+                else if (typeof message.winnerPlayerId === "number")
+                    object.winnerPlayerId = options.longs === String ? String(message.winnerPlayerId) : message.winnerPlayerId;
+                else
+                    object.winnerPlayerId = options.longs === String ? $util.Long.prototype.toString.call(message.winnerPlayerId) : options.longs === Number ? new $util.LongBits(message.winnerPlayerId.low >>> 0, message.winnerPlayerId.high >>> 0).toNumber() : message.winnerPlayerId;
+            if (message.winnerColor != null && Object.hasOwnProperty.call(message, "winnerColor"))
+                object.winnerColor = options.enums === String ? $root.proto.GoPieceColor[message.winnerColor] === undefined ? message.winnerColor : $root.proto.GoPieceColor[message.winnerColor] : message.winnerColor;
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                object.blackScore = message.blackScore;
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                object.whiteScore = message.whiteScore;
+            if (message.settles && message.settles.length) {
+                object.settles = [];
+                for (let j = 0; j < message.settles.length; ++j)
+                    object.settles[j] = $root.proto.GoPlayerSettle.toObject(message.settles[j], options, q + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this GoFinishPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoFinishPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoFinishPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoFinishPush
+         * @function getTypeUrl
+         * @memberof proto.GoFinishPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoFinishPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoFinishPush";
+        };
+
+        return GoFinishPush;
+    })();
+
+    /**
+     * GoPieceColor enum.
+     * @name proto.GoPieceColor
+     * @enum {number}
+     * @property {number} GoEmpty=0 GoEmpty value
+     * @property {number} GoBlack=1 GoBlack value
+     * @property {number} GoWhite=2 GoWhite value
+     */
+    proto.GoPieceColor = (function() {
+        const valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "GoEmpty"] = 0;
+        values[valuesById[1] = "GoBlack"] = 1;
+        values[valuesById[2] = "GoWhite"] = 2;
+        return values;
+    })();
+
+    /**
+     * GoFinishReason enum.
+     * @name proto.GoFinishReason
+     * @enum {number}
+     * @property {number} GoFinishUnknown=0 GoFinishUnknown value
+     * @property {number} GoFinishCount=1 GoFinishCount value
+     * @property {number} GoFinishResign=2 GoFinishResign value
+     * @property {number} GoFinishDraw=3 GoFinishDraw value
+     */
+    proto.GoFinishReason = (function() {
+        const valuesById = {}, values = Object.create(valuesById);
+        values[valuesById[0] = "GoFinishUnknown"] = 0;
+        values[valuesById[1] = "GoFinishCount"] = 1;
+        values[valuesById[2] = "GoFinishResign"] = 2;
+        values[valuesById[3] = "GoFinishDraw"] = 3;
+        return values;
+    })();
+
+    proto.GoRoomPlayerInfo = (function() {
+
+        /**
+         * Properties of a GoRoomPlayerInfo.
+         * @memberof proto
+         * @interface IGoRoomPlayerInfo
+         * @property {proto.IPlayerBrief|null} [brief] GoRoomPlayerInfo brief
+         * @property {proto.GoPieceColor|null} [color] GoRoomPlayerInfo color
+         * @property {boolean|null} [online] GoRoomPlayerInfo online
+         */
+
+        /**
+         * Constructs a new GoRoomPlayerInfo.
+         * @memberof proto
+         * @classdesc Represents a GoRoomPlayerInfo.
+         * @implements IGoRoomPlayerInfo
+         * @constructor
+         * @param {proto.IGoRoomPlayerInfo=} [properties] Properties to set
+         */
+        function GoRoomPlayerInfo(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoRoomPlayerInfo brief.
+         * @member {proto.IPlayerBrief|null|undefined} brief
+         * @memberof proto.GoRoomPlayerInfo
+         * @instance
+         */
+        GoRoomPlayerInfo.prototype.brief = null;
+
+        /**
+         * GoRoomPlayerInfo color.
+         * @member {proto.GoPieceColor} color
+         * @memberof proto.GoRoomPlayerInfo
+         * @instance
+         */
+        GoRoomPlayerInfo.prototype.color = 0;
+
+        /**
+         * GoRoomPlayerInfo online.
+         * @member {boolean} online
+         * @memberof proto.GoRoomPlayerInfo
+         * @instance
+         */
+        GoRoomPlayerInfo.prototype.online = false;
+
+        /**
+         * Creates a new GoRoomPlayerInfo instance using the specified properties.
+         * @function create
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {proto.IGoRoomPlayerInfo=} [properties] Properties to set
+         * @returns {proto.GoRoomPlayerInfo} GoRoomPlayerInfo instance
+         */
+        GoRoomPlayerInfo.create = function create(properties) {
+            return new GoRoomPlayerInfo(properties);
+        };
+
+        /**
+         * Encodes the specified GoRoomPlayerInfo message. Does not implicitly {@link proto.GoRoomPlayerInfo.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {proto.IGoRoomPlayerInfo} message GoRoomPlayerInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoRoomPlayerInfo.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.brief != null && Object.hasOwnProperty.call(message, "brief"))
+                $root.proto.PlayerBrief.encode(message.brief, writer.uint32(/* id 1, wireType 2 =*/10).fork(), q + 1).ldelim();
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.color);
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.online);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoRoomPlayerInfo message, length delimited. Does not implicitly {@link proto.GoRoomPlayerInfo.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {proto.IGoRoomPlayerInfo} message GoRoomPlayerInfo message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoRoomPlayerInfo.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoRoomPlayerInfo message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoRoomPlayerInfo} GoRoomPlayerInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoRoomPlayerInfo.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoRoomPlayerInfo();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.brief = $root.proto.PlayerBrief.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 2: {
+                        message.color = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.online = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoRoomPlayerInfo message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoRoomPlayerInfo} GoRoomPlayerInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoRoomPlayerInfo.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoRoomPlayerInfo message.
+         * @function verify
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoRoomPlayerInfo.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.brief != null && Object.hasOwnProperty.call(message, "brief")) {
+                let error = $root.proto.PlayerBrief.verify(message.brief, long + 1);
+                if (error)
+                    return "brief." + error;
+            }
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                switch (message.color) {
+                default:
+                    return "color: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                if (typeof message.online !== "boolean")
+                    return "online: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoRoomPlayerInfo message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoRoomPlayerInfo} GoRoomPlayerInfo
+         */
+        GoRoomPlayerInfo.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoRoomPlayerInfo)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoRoomPlayerInfo: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoRoomPlayerInfo();
+            if (object.brief != null) {
+                if (!$util.isObject(object.brief))
+                    throw TypeError(".proto.GoRoomPlayerInfo.brief: object expected");
+                message.brief = $root.proto.PlayerBrief.fromObject(object.brief, long + 1);
+            }
+            switch (object.color) {
+            default:
+                if (typeof object.color === "number") {
+                    message.color = object.color;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.color = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.color = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.color = 2;
+                break;
+            }
+            if (object.online != null)
+                message.online = Boolean(object.online);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoRoomPlayerInfo message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {proto.GoRoomPlayerInfo} message GoRoomPlayerInfo
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoRoomPlayerInfo.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.brief = null;
+                object.color = options.enums === String ? "GoEmpty" : 0;
+                object.online = false;
+            }
+            if (message.brief != null && Object.hasOwnProperty.call(message, "brief"))
+                object.brief = $root.proto.PlayerBrief.toObject(message.brief, options, q + 1);
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                object.color = options.enums === String ? $root.proto.GoPieceColor[message.color] === undefined ? message.color : $root.proto.GoPieceColor[message.color] : message.color;
+            if (message.online != null && Object.hasOwnProperty.call(message, "online"))
+                object.online = message.online;
+            return object;
+        };
+
+        /**
+         * Converts this GoRoomPlayerInfo to JSON.
+         * @function toJSON
+         * @memberof proto.GoRoomPlayerInfo
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoRoomPlayerInfo.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoRoomPlayerInfo
+         * @function getTypeUrl
+         * @memberof proto.GoRoomPlayerInfo
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoRoomPlayerInfo.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoRoomPlayerInfo";
+        };
+
+        return GoRoomPlayerInfo;
+    })();
+
+    proto.GoMoveRecord = (function() {
+
+        /**
+         * Properties of a GoMoveRecord.
+         * @memberof proto
+         * @interface IGoMoveRecord
+         * @property {number|null} [step] GoMoveRecord step
+         * @property {number|null} [x] GoMoveRecord x
+         * @property {number|null} [y] GoMoveRecord y
+         * @property {proto.GoPieceColor|null} [color] GoMoveRecord color
+         * @property {number|Long|null} [playerId] GoMoveRecord playerId
+         * @property {boolean|null} [isPass] GoMoveRecord isPass
+         */
+
+        /**
+         * Constructs a new GoMoveRecord.
+         * @memberof proto
+         * @classdesc Represents a GoMoveRecord.
+         * @implements IGoMoveRecord
+         * @constructor
+         * @param {proto.IGoMoveRecord=} [properties] Properties to set
+         */
+        function GoMoveRecord(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoMoveRecord step.
+         * @member {number} step
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.step = 0;
+
+        /**
+         * GoMoveRecord x.
+         * @member {number} x
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.x = 0;
+
+        /**
+         * GoMoveRecord y.
+         * @member {number} y
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.y = 0;
+
+        /**
+         * GoMoveRecord color.
+         * @member {proto.GoPieceColor} color
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.color = 0;
+
+        /**
+         * GoMoveRecord playerId.
+         * @member {number|Long} playerId
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.playerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoMoveRecord isPass.
+         * @member {boolean} isPass
+         * @memberof proto.GoMoveRecord
+         * @instance
+         */
+        GoMoveRecord.prototype.isPass = false;
+
+        /**
+         * Creates a new GoMoveRecord instance using the specified properties.
+         * @function create
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {proto.IGoMoveRecord=} [properties] Properties to set
+         * @returns {proto.GoMoveRecord} GoMoveRecord instance
+         */
+        GoMoveRecord.create = function create(properties) {
+            return new GoMoveRecord(properties);
+        };
+
+        /**
+         * Encodes the specified GoMoveRecord message. Does not implicitly {@link proto.GoMoveRecord.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {proto.IGoMoveRecord} message GoMoveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveRecord.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.step);
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.x);
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.y);
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.color);
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int64(message.playerId);
+            if (message.isPass != null && Object.hasOwnProperty.call(message, "isPass"))
+                writer.uint32(/* id 6, wireType 0 =*/48).bool(message.isPass);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoMoveRecord message, length delimited. Does not implicitly {@link proto.GoMoveRecord.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {proto.IGoMoveRecord} message GoMoveRecord message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoMoveRecord.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoMoveRecord message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoMoveRecord} GoMoveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveRecord.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoMoveRecord();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.step = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.x = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.y = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.color = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.playerId = reader.int64();
+                        break;
+                    }
+                case 6: {
+                        message.isPass = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoMoveRecord message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoMoveRecord} GoMoveRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoMoveRecord.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoMoveRecord message.
+         * @function verify
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoMoveRecord.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                if (!$util.isInteger(message.step))
+                    return "step: integer expected";
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                if (!$util.isInteger(message.x))
+                    return "x: integer expected";
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                if (!$util.isInteger(message.y))
+                    return "y: integer expected";
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                switch (message.color) {
+                default:
+                    return "color: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (!$util.isInteger(message.playerId) && !(message.playerId && $util.isInteger(message.playerId.low) && $util.isInteger(message.playerId.high)))
+                    return "playerId: integer|Long expected";
+            if (message.isPass != null && Object.hasOwnProperty.call(message, "isPass"))
+                if (typeof message.isPass !== "boolean")
+                    return "isPass: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoMoveRecord message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoMoveRecord} GoMoveRecord
+         */
+        GoMoveRecord.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoMoveRecord)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoMoveRecord: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoMoveRecord();
+            if (object.step != null)
+                message.step = object.step | 0;
+            if (object.x != null)
+                message.x = object.x | 0;
+            if (object.y != null)
+                message.y = object.y | 0;
+            switch (object.color) {
+            default:
+                if (typeof object.color === "number") {
+                    message.color = object.color;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.color = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.color = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.color = 2;
+                break;
+            }
+            if (object.playerId != null)
+                if ($util.Long)
+                    message.playerId = $util.Long.fromValue(object.playerId, false);
+                else if (typeof object.playerId === "string")
+                    message.playerId = parseInt(object.playerId, 10);
+                else if (typeof object.playerId === "number")
+                    message.playerId = object.playerId;
+                else if (typeof object.playerId === "object")
+                    message.playerId = new $util.LongBits(object.playerId.low >>> 0, object.playerId.high >>> 0).toNumber();
+            if (object.isPass != null)
+                message.isPass = Boolean(object.isPass);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoMoveRecord message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {proto.GoMoveRecord} message GoMoveRecord
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoMoveRecord.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.step = 0;
+                object.x = 0;
+                object.y = 0;
+                object.color = options.enums === String ? "GoEmpty" : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.playerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.playerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.isPass = false;
+            }
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                object.step = message.step;
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                object.x = message.x;
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                object.y = message.y;
+            if (message.color != null && Object.hasOwnProperty.call(message, "color"))
+                object.color = options.enums === String ? $root.proto.GoPieceColor[message.color] === undefined ? message.color : $root.proto.GoPieceColor[message.color] : message.color;
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.playerId = typeof message.playerId === "number" ? BigInt(message.playerId) : $util.Long.fromBits(message.playerId.low >>> 0, message.playerId.high >>> 0, false).toBigInt();
+                else if (typeof message.playerId === "number")
+                    object.playerId = options.longs === String ? String(message.playerId) : message.playerId;
+                else
+                    object.playerId = options.longs === String ? $util.Long.prototype.toString.call(message.playerId) : options.longs === Number ? new $util.LongBits(message.playerId.low >>> 0, message.playerId.high >>> 0).toNumber() : message.playerId;
+            if (message.isPass != null && Object.hasOwnProperty.call(message, "isPass"))
+                object.isPass = message.isPass;
+            return object;
+        };
+
+        /**
+         * Converts this GoMoveRecord to JSON.
+         * @function toJSON
+         * @memberof proto.GoMoveRecord
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoMoveRecord.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoMoveRecord
+         * @function getTypeUrl
+         * @memberof proto.GoMoveRecord
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoMoveRecord.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoMoveRecord";
+        };
+
+        return GoMoveRecord;
+    })();
+
+    proto.GoPlayerSettle = (function() {
+
+        /**
+         * Properties of a GoPlayerSettle.
+         * @memberof proto
+         * @interface IGoPlayerSettle
+         * @property {number|Long|null} [playerId] GoPlayerSettle playerId
+         * @property {number|null} [scoreDelta] GoPlayerSettle scoreDelta
+         * @property {number|Long|null} [newScore] GoPlayerSettle newScore
+         * @property {number|Long|null} [newBeans] GoPlayerSettle newBeans
+         */
+
+        /**
+         * Constructs a new GoPlayerSettle.
+         * @memberof proto
+         * @classdesc Represents a GoPlayerSettle.
+         * @implements IGoPlayerSettle
+         * @constructor
+         * @param {proto.IGoPlayerSettle=} [properties] Properties to set
+         */
+        function GoPlayerSettle(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoPlayerSettle playerId.
+         * @member {number|Long} playerId
+         * @memberof proto.GoPlayerSettle
+         * @instance
+         */
+        GoPlayerSettle.prototype.playerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoPlayerSettle scoreDelta.
+         * @member {number} scoreDelta
+         * @memberof proto.GoPlayerSettle
+         * @instance
+         */
+        GoPlayerSettle.prototype.scoreDelta = 0;
+
+        /**
+         * GoPlayerSettle newScore.
+         * @member {number|Long} newScore
+         * @memberof proto.GoPlayerSettle
+         * @instance
+         */
+        GoPlayerSettle.prototype.newScore = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoPlayerSettle newBeans.
+         * @member {number|Long} newBeans
+         * @memberof proto.GoPlayerSettle
+         * @instance
+         */
+        GoPlayerSettle.prototype.newBeans = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GoPlayerSettle instance using the specified properties.
+         * @function create
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {proto.IGoPlayerSettle=} [properties] Properties to set
+         * @returns {proto.GoPlayerSettle} GoPlayerSettle instance
+         */
+        GoPlayerSettle.create = function create(properties) {
+            return new GoPlayerSettle(properties);
+        };
+
+        /**
+         * Encodes the specified GoPlayerSettle message. Does not implicitly {@link proto.GoPlayerSettle.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {proto.IGoPlayerSettle} message GoPlayerSettle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPlayerSettle.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.playerId);
+            if (message.scoreDelta != null && Object.hasOwnProperty.call(message, "scoreDelta"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.scoreDelta);
+            if (message.newScore != null && Object.hasOwnProperty.call(message, "newScore"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.newScore);
+            if (message.newBeans != null && Object.hasOwnProperty.call(message, "newBeans"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.newBeans);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoPlayerSettle message, length delimited. Does not implicitly {@link proto.GoPlayerSettle.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {proto.IGoPlayerSettle} message GoPlayerSettle message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoPlayerSettle.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoPlayerSettle message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoPlayerSettle} GoPlayerSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPlayerSettle.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoPlayerSettle();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.playerId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.scoreDelta = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.newScore = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.newBeans = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoPlayerSettle message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoPlayerSettle} GoPlayerSettle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoPlayerSettle.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoPlayerSettle message.
+         * @function verify
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoPlayerSettle.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (!$util.isInteger(message.playerId) && !(message.playerId && $util.isInteger(message.playerId.low) && $util.isInteger(message.playerId.high)))
+                    return "playerId: integer|Long expected";
+            if (message.scoreDelta != null && Object.hasOwnProperty.call(message, "scoreDelta"))
+                if (!$util.isInteger(message.scoreDelta))
+                    return "scoreDelta: integer expected";
+            if (message.newScore != null && Object.hasOwnProperty.call(message, "newScore"))
+                if (!$util.isInteger(message.newScore) && !(message.newScore && $util.isInteger(message.newScore.low) && $util.isInteger(message.newScore.high)))
+                    return "newScore: integer|Long expected";
+            if (message.newBeans != null && Object.hasOwnProperty.call(message, "newBeans"))
+                if (!$util.isInteger(message.newBeans) && !(message.newBeans && $util.isInteger(message.newBeans.low) && $util.isInteger(message.newBeans.high)))
+                    return "newBeans: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoPlayerSettle message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoPlayerSettle} GoPlayerSettle
+         */
+        GoPlayerSettle.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoPlayerSettle)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoPlayerSettle: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoPlayerSettle();
+            if (object.playerId != null)
+                if ($util.Long)
+                    message.playerId = $util.Long.fromValue(object.playerId, false);
+                else if (typeof object.playerId === "string")
+                    message.playerId = parseInt(object.playerId, 10);
+                else if (typeof object.playerId === "number")
+                    message.playerId = object.playerId;
+                else if (typeof object.playerId === "object")
+                    message.playerId = new $util.LongBits(object.playerId.low >>> 0, object.playerId.high >>> 0).toNumber();
+            if (object.scoreDelta != null)
+                message.scoreDelta = object.scoreDelta | 0;
+            if (object.newScore != null)
+                if ($util.Long)
+                    message.newScore = $util.Long.fromValue(object.newScore, false);
+                else if (typeof object.newScore === "string")
+                    message.newScore = parseInt(object.newScore, 10);
+                else if (typeof object.newScore === "number")
+                    message.newScore = object.newScore;
+                else if (typeof object.newScore === "object")
+                    message.newScore = new $util.LongBits(object.newScore.low >>> 0, object.newScore.high >>> 0).toNumber();
+            if (object.newBeans != null)
+                if ($util.Long)
+                    message.newBeans = $util.Long.fromValue(object.newBeans, false);
+                else if (typeof object.newBeans === "string")
+                    message.newBeans = parseInt(object.newBeans, 10);
+                else if (typeof object.newBeans === "number")
+                    message.newBeans = object.newBeans;
+                else if (typeof object.newBeans === "object")
+                    message.newBeans = new $util.LongBits(object.newBeans.low >>> 0, object.newBeans.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoPlayerSettle message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {proto.GoPlayerSettle} message GoPlayerSettle
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoPlayerSettle.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.playerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.playerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.scoreDelta = 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.newScore = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.newScore = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.newBeans = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.newBeans = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+            }
+            if (message.playerId != null && Object.hasOwnProperty.call(message, "playerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.playerId = typeof message.playerId === "number" ? BigInt(message.playerId) : $util.Long.fromBits(message.playerId.low >>> 0, message.playerId.high >>> 0, false).toBigInt();
+                else if (typeof message.playerId === "number")
+                    object.playerId = options.longs === String ? String(message.playerId) : message.playerId;
+                else
+                    object.playerId = options.longs === String ? $util.Long.prototype.toString.call(message.playerId) : options.longs === Number ? new $util.LongBits(message.playerId.low >>> 0, message.playerId.high >>> 0).toNumber() : message.playerId;
+            if (message.scoreDelta != null && Object.hasOwnProperty.call(message, "scoreDelta"))
+                object.scoreDelta = message.scoreDelta;
+            if (message.newScore != null && Object.hasOwnProperty.call(message, "newScore"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.newScore = typeof message.newScore === "number" ? BigInt(message.newScore) : $util.Long.fromBits(message.newScore.low >>> 0, message.newScore.high >>> 0, false).toBigInt();
+                else if (typeof message.newScore === "number")
+                    object.newScore = options.longs === String ? String(message.newScore) : message.newScore;
+                else
+                    object.newScore = options.longs === String ? $util.Long.prototype.toString.call(message.newScore) : options.longs === Number ? new $util.LongBits(message.newScore.low >>> 0, message.newScore.high >>> 0).toNumber() : message.newScore;
+            if (message.newBeans != null && Object.hasOwnProperty.call(message, "newBeans"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.newBeans = typeof message.newBeans === "number" ? BigInt(message.newBeans) : $util.Long.fromBits(message.newBeans.low >>> 0, message.newBeans.high >>> 0, false).toBigInt();
+                else if (typeof message.newBeans === "number")
+                    object.newBeans = options.longs === String ? String(message.newBeans) : message.newBeans;
+                else
+                    object.newBeans = options.longs === String ? $util.Long.prototype.toString.call(message.newBeans) : options.longs === Number ? new $util.LongBits(message.newBeans.low >>> 0, message.newBeans.high >>> 0).toNumber() : message.newBeans;
+            return object;
+        };
+
+        /**
+         * Converts this GoPlayerSettle to JSON.
+         * @function toJSON
+         * @memberof proto.GoPlayerSettle
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoPlayerSettle.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoPlayerSettle
+         * @function getTypeUrl
+         * @memberof proto.GoPlayerSettle
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoPlayerSettle.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoPlayerSettle";
+        };
+
+        return GoPlayerSettle;
+    })();
+
     proto.GomokuMatchStartReq = (function() {
 
         /**
@@ -101017,6 +119165,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -101749,6 +119909,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -102390,6 +120598,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -103119,6 +121339,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -103802,6 +122070,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -104528,6 +122808,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -105127,6 +123455,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -105853,6 +124193,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -106452,6 +124840,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -107178,6 +125578,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -107815,6 +126263,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -108541,6 +127001,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -109159,6 +127667,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -109894,6 +128414,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -110598,6 +129166,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -111335,6 +129915,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.replayId != null)
@@ -117118,6 +135746,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -117849,6 +136489,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -118514,6 +137202,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.guilds != null && Object.hasOwnProperty.call(message, "guilds")) {
@@ -119249,6 +137949,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.guilds) {
                 if (!Array.isArray(object.guilds))
@@ -119965,6 +138713,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -120696,6 +139456,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -121388,6 +140196,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.joinedImmediately != null && Object.hasOwnProperty.call(message, "joinedImmediately"))
@@ -122122,6 +140942,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.joinedImmediately != null)
                 message.joinedImmediately = Boolean(object.joinedImmediately);
@@ -122813,6 +141681,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -123539,6 +142419,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -124192,6 +143120,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -124918,6 +143858,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -125517,6 +144505,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -126243,6 +145243,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -126880,6 +145928,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -127606,6 +146666,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -128243,6 +147351,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -128969,6 +148089,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -129675,6 +148843,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -130401,6 +149581,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -131054,6 +150282,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -131780,6 +151020,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -132379,6 +151667,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -133104,6 +152404,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             return message;
@@ -135970,6 +155318,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -136707,6 +156067,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.items) {
@@ -137502,6 +156910,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -138251,6 +157671,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.itemId != null)
@@ -141443,6 +160911,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.player != null && Object.hasOwnProperty.call(message, "player")) {
@@ -142180,6 +161660,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.player != null) {
                 if (!$util.isObject(object.player))
@@ -142883,6 +162411,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.message != null && Object.hasOwnProperty.call(message, "message"))
@@ -143612,6 +163152,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.message != null)
                 message.message = String(object.message);
@@ -144196,6 +163784,7 @@ export const proto = $root.proto = (() => {
                 case 5:
                 case 6:
                 case 7:
+                case 8:
                     break;
                 }
             return null;
@@ -144277,6 +163866,10 @@ export const proto = $root.proto = (() => {
             case "GameSlg":
             case 7:
                 message.gameType = 7;
+                break;
+            case "GameGo":
+            case 8:
+                message.gameType = 8;
                 break;
             }
             return message;
@@ -145521,6 +165114,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mails != null && Object.hasOwnProperty.call(message, "mails")) {
@@ -146265,6 +165870,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.mails) {
                 if (!Array.isArray(object.mails))
@@ -146966,6 +166619,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -147697,6 +167362,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -148398,6 +168111,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -149129,6 +168854,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -149830,6 +169603,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -150560,6 +170345,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.mail != null) {
@@ -151320,6 +171153,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.claimedMailIds != null && Object.hasOwnProperty.call(message, "claimedMailIds")) {
@@ -152070,6 +171915,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.claimedMailIds) {
@@ -152842,6 +172735,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.deletedMailIds != null && Object.hasOwnProperty.call(message, "deletedMailIds")) {
@@ -153574,6 +173479,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.deletedMailIds) {
@@ -155997,6 +175950,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -156732,6 +176697,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -157431,6 +177444,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -158166,6 +178191,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -158797,6 +178870,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -159523,6 +179608,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -160160,6 +180293,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -160886,6 +181031,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -161547,6 +181740,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -162273,6 +182478,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -162872,6 +183125,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -163598,6 +183863,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -164235,6 +184548,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -164961,6 +185286,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -165560,6 +185933,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -166286,6 +186671,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -166885,6 +187318,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -167611,6 +188056,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -168263,6 +188756,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -168992,6 +189497,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -169616,6 +190169,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -170350,6 +190915,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.games) {
@@ -171104,6 +191717,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -171858,6 +192483,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.replayId != null)
@@ -182149,6 +202822,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.modes != null && Object.hasOwnProperty.call(message, "modes")) {
@@ -182890,6 +203575,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.modes) {
                 if (!Array.isArray(object.modes))
@@ -183599,6 +204332,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -184328,6 +205073,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -184964,6 +205757,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
@@ -185693,6 +206498,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.queueSize != null)
                 message.queueSize = object.queueSize | 0;
@@ -186298,6 +207151,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -187024,6 +207889,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -187705,6 +208618,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -188436,6 +209361,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -189098,6 +210071,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -189824,6 +210809,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -190492,6 +211525,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -191223,6 +212268,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -191831,6 +212924,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -192557,6 +213662,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -193194,6 +214347,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -193919,6 +215084,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             return message;
@@ -194678,6 +215891,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -195404,6 +216629,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -196018,6 +217291,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -196746,6 +218031,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.roomId != null)
@@ -197476,6 +218809,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -198202,6 +219547,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -198863,6 +220256,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -199589,6 +220994,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -200247,6 +221700,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -200973,6 +222438,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -201634,6 +223147,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -202360,6 +223885,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -203085,6 +224658,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.currentServerFrame != null && Object.hasOwnProperty.call(message, "currentServerFrame"))
@@ -203829,6 +225414,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.currentServerFrame != null)
                 message.currentServerFrame = object.currentServerFrame | 0;
@@ -204499,6 +226132,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -205224,6 +226869,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             return message;
@@ -206011,6 +227704,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             return null;
@@ -206737,6 +228442,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             return message;
         };
@@ -207355,6 +229108,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.replays != null && Object.hasOwnProperty.call(message, "replays")) {
@@ -208089,6 +229854,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.replays) {
@@ -208918,6 +230731,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.matchInit != null && Object.hasOwnProperty.call(message, "matchInit")) {
@@ -209695,6 +231520,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.matchInit != null) {
@@ -221491,6 +243364,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.rankType != null && Object.hasOwnProperty.call(message, "rankType"))
@@ -222244,6 +244129,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             switch (object.rankType) {
@@ -223310,6 +245243,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -224040,6 +245985,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.shelf != null) {
@@ -224856,6 +246849,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -225595,6 +247600,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.shelf != null) {
@@ -227259,6 +249312,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.city != null && Object.hasOwnProperty.call(message, "city")) {
@@ -227990,6 +250055,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.city != null) {
                 if (!$util.isObject(object.city))
@@ -228711,6 +250824,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.gainedFood != null && Object.hasOwnProperty.call(message, "gainedFood"))
@@ -229453,6 +251578,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.gainedFood != null)
@@ -230214,6 +252387,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -230950,6 +253135,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -231681,6 +253914,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
@@ -232415,6 +254660,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.finished != null)
                 message.finished = Boolean(object.finished);
@@ -233096,6 +255389,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -233832,6 +256137,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -234540,6 +256893,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -235276,6 +257641,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -236010,6 +258423,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -236746,6 +259171,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -237454,6 +259927,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -238190,6 +260675,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -238874,6 +261407,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -239610,6 +262155,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -240318,6 +262911,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -241054,6 +263659,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -241732,6 +264385,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.presets != null && Object.hasOwnProperty.call(message, "presets")) {
@@ -242466,6 +265131,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.presets) {
@@ -247521,6 +270234,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -248256,6 +270981,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -248949,6 +271722,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.helpedCount != null && Object.hasOwnProperty.call(message, "helpedCount"))
@@ -249677,6 +272462,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.helpedCount != null)
@@ -250429,6 +273262,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.guildTechLevels != null && Object.hasOwnProperty.call(message, "guildTechLevels")) {
@@ -251176,6 +274021,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.guildTechLevels) {
@@ -252008,6 +274901,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.objId != null && Object.hasOwnProperty.call(message, "objId"))
@@ -252737,6 +275642,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.objId != null)
                 if ($util.Long)
@@ -253377,6 +276330,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.rallies != null && Object.hasOwnProperty.call(message, "rallies")) {
@@ -254111,6 +277076,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.rallies) {
@@ -255034,6 +278047,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -255764,6 +278789,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.rally != null) {
@@ -256570,6 +279643,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -257300,6 +280385,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.rally != null) {
@@ -258056,6 +281189,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -258808,6 +281953,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.mapId != null)
@@ -259628,6 +282821,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.currentSectorId != null && Object.hasOwnProperty.call(message, "currentSectorId"))
@@ -260383,6 +283588,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.currentSectorId != null)
@@ -261166,6 +284419,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.newSectorId != null && Object.hasOwnProperty.call(message, "newSectorId"))
@@ -261903,6 +285168,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.newSectorId != null)
@@ -262663,6 +285976,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.seasonId != null && Object.hasOwnProperty.call(message, "seasonId"))
@@ -263422,6 +286747,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.seasonId != null)
                 message.seasonId = object.seasonId | 0;
@@ -264172,6 +287545,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.kvkMapId != null && Object.hasOwnProperty.call(message, "kvkMapId"))
@@ -264907,6 +288292,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.kvkMapId != null)
                 message.kvkMapId = object.kvkMapId | 0;
@@ -265567,6 +289000,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.homeMapId != null && Object.hasOwnProperty.call(message, "homeMapId"))
@@ -266301,6 +289746,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.homeMapId != null)
@@ -270357,6 +293850,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -271086,6 +294591,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.mapId != null)
                 message.mapId = object.mapId | 0;
@@ -271784,6 +295337,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.detail != null && Object.hasOwnProperty.call(message, "detail")) {
@@ -272514,6 +296079,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.detail != null) {
@@ -273294,6 +296907,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.found != null && Object.hasOwnProperty.call(message, "found"))
@@ -274027,6 +297652,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.found != null)
@@ -275160,6 +298833,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -275890,6 +299575,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.troop != null) {
@@ -276716,6 +300449,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -277447,6 +301192,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -278148,6 +301941,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -278879,6 +302684,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -279556,6 +303409,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -280287,6 +304152,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -281011,6 +304924,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -281742,6 +305667,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -282465,6 +306438,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.newX != null && Object.hasOwnProperty.call(message, "newX"))
@@ -283197,6 +307182,54 @@ export const proto = $root.proto = (() => {
             case 2215:
                 message.code = 2215;
                 break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
             }
             if (object.newX != null)
                 message.newX = object.newX | 0;
@@ -283860,6 +307893,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.shieldEndTimeMs != null && Object.hasOwnProperty.call(message, "shieldEndTimeMs"))
@@ -284588,6 +308633,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.shieldEndTimeMs != null)
@@ -285406,6 +309499,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.bookmarks != null && Object.hasOwnProperty.call(message, "bookmarks")) {
@@ -286140,6 +310245,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.bookmarks) {
@@ -295299,6 +319452,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.pages != null && Object.hasOwnProperty.call(message, "pages")) {
@@ -296033,6 +320198,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.pages) {
@@ -296845,6 +321058,18 @@ export const proto = $root.proto = (() => {
                 case 2213:
                 case 2214:
                 case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -297582,6 +321807,54 @@ export const proto = $root.proto = (() => {
             case "SlgKvkItemNotEnough":
             case 2215:
                 message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
                 break;
             }
             if (object.addedBeans != null)

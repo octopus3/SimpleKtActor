@@ -10,6 +10,7 @@ import game.game.modules.auction.AuctionService
 import game.game.modules.ball.BallService
 import game.game.modules.ddz.DdzService
 import game.game.modules.fish.FishService
+import game.game.modules.go.GoService
 import game.game.modules.gomoku.GomokuService
 import game.game.modules.guild.GuildService
 import game.game.modules.mj.MjService
@@ -32,6 +33,10 @@ import game.rpc.proto.GameFishRewardBatchAnswer
 import game.rpc.proto.GameFishRewardBatchAsk
 import game.rpc.proto.GameFishSeatLeaveSettleAnswer
 import game.rpc.proto.GameFishSeatLeaveSettleAsk
+import game.rpc.proto.GameGoMatchSuccessAnswer
+import game.rpc.proto.GameGoMatchSuccessAsk
+import game.rpc.proto.GameGoSettleAnswer
+import game.rpc.proto.GameGoSettleAsk
 import game.rpc.proto.GameGomokuMatchSuccessAnswer
 import game.rpc.proto.GameGomokuMatchSuccessAsk
 import game.rpc.proto.GameGomokuSettleAnswer
@@ -86,6 +91,9 @@ class PlayerActorHandler : IActorHandler {
 
     private val gomokuService: GomokuService
         get() = SingletonFactory.getInst(GomokuService::class.java)
+
+    private val goService: GoService
+        get() = SingletonFactory.getInst(GoService::class.java)
 
     private val guildService: GuildService
         get() = SingletonFactory.getInst(GuildService::class.java)
@@ -178,6 +186,17 @@ class PlayerActorHandler : IActorHandler {
             //功能：（Room.GomokuRoomActor -> Game.PlayerActor）更新在线玩家的豆子、积分和五子棋战绩，并同步结算结果。
             protoRequest<GameGomokuSettleAsk, GameGomokuSettleAnswer> { actor ->
                 gomokuService.applyOnlineGomokuSettlement(actor, this)
+            }
+
+            //功能：（Center.GoMatchActor -> Game.PlayerActor）为在线玩家绑定匹配成功的围棋房间并通知客户端。
+            protoRequest<GameGoMatchSuccessAsk, GameGoMatchSuccessAnswer> { actor ->
+                goService.applyGoMatchAssignment(actor, this)
+                GameGoMatchSuccessAnswer.newBuilder().setOk(true).build()
+            }
+
+            //功能：（Room.GoRoomActor -> Game.PlayerActor）更新在线玩家的豆子与积分，清除围棋房间绑定并同步结算结果。
+            protoRequest<GameGoSettleAsk, GameGoSettleAnswer> { actor ->
+                goService.applyOnlineGoSettlement(actor, this)
             }
 
             //功能：（Center.GuildManagerActor -> Game.PlayerActor）更新玩家档案中的公会归属并同步给客户端。

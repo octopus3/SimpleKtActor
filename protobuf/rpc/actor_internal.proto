@@ -152,6 +152,59 @@ message GomokuRoomMgrQueryPlayerAnswer {
   int32 roomNodeId = 3; // 所在 Room 节点 ID（无房间为 0）
 }
 
+// ==================== 围棋内部协议 ====================
+
+// 围棋匹配等待超时后补 KataGo 人机棋手
+message GoMatchAiFillAsk {
+  int64 playerId = 1; // 等待超时的玩家 ID
+  int64 joinAt = 2;   // 该玩家本次入队时间（用于识别已取消后重新入队的过期触发）
+}
+message GoMatchAiFillAnswer {
+  bool ok = 1; // 是否处理成功
+}
+
+// KataGo 计算完成后回投房间执行 AI 的一手
+message GoRoomAiActAsk {
+  int64 roomId = 1;       // 围棋房间 ID
+  int64 aiPlayerId = 2;   // AI 棋手 ID
+  int32 expectedStep = 3; // 发起计算时的棋盘手数（不一致说明局面已变化，丢弃结果）
+  bool engineOk = 4;      // 引擎是否成功给出结果（失败时房间内用随机合法着兜底）
+  bool isPass = 5;        // 是否虚着
+  int32 x = 6;            // 落子列坐标
+  int32 y = 7;            // 落子行坐标
+}
+message GoRoomAiActAnswer {
+  bool ok = 1; // 是否处理成功
+}
+
+// Room 节点停服时广播关闭全部 GoRoomActor
+message GoRoomShutdownAsk {
+  string reason = 1; // 关闭原因说明
+}
+message GoRoomShutdownAnswer {
+  bool ok = 1; // 是否处理成功
+}
+
+// 登记新建围棋对局房间路由索引
+message GoRoomMgrRegisterAsk {
+  int64 roomId = 1;             // 房间唯一 ID
+  int32 roomNodeId = 2;         // 承载该房间的 Room 节点 ID
+  repeated int64 playerIds = 3; // 对局双方玩家 ID 列表
+}
+message GoRoomMgrRegisterAnswer {
+  bool ok = 1; // 是否登记成功
+}
+
+// 查询玩家当前活跃围棋房间路由
+message GoRoomMgrQueryPlayerAsk {
+  int64 playerId = 1; // 待查询玩家 ID
+}
+message GoRoomMgrQueryPlayerAnswer {
+  bool inRoom = 1;      // 玩家是否在未结束围棋房间中
+  int64 roomId = 2;     // 所在围棋房间 ID（无房间为 0）
+  int32 roomNodeId = 3; // 所在 Room 节点 ID（无房间为 0）
+}
+
 // ==================== FriendActor 内部协议 ====================
 
 // FriendActor 之间跨玩家状态同步（确保每份 DbFriend 仅由对应 FriendActor 串行修改）

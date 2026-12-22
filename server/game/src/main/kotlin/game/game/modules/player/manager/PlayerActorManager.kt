@@ -53,6 +53,10 @@ import game.rpc.proto.GameFishRewardBatchAnswer
 import game.rpc.proto.GameFishRewardBatchAsk
 import game.rpc.proto.GameFishSeatLeaveSettleAnswer
 import game.rpc.proto.GameFishSeatLeaveSettleAsk
+import game.rpc.proto.GameGoMatchSuccessAnswer
+import game.rpc.proto.GameGoMatchSuccessAsk
+import game.rpc.proto.GameGoSettleAnswer
+import game.rpc.proto.GameGoSettleAsk
 import game.rpc.proto.GameGomokuMatchSuccessAnswer
 import game.rpc.proto.GameGomokuMatchSuccessAsk
 import game.rpc.proto.GameGomokuSettleAnswer
@@ -84,6 +88,8 @@ import game.rpc.proto.GameSlgKvkForceReturnAnswer
 import game.rpc.proto.GameSlgKvkForceReturnAsk
 import game.rpc.proto.GameSlgTroopReturnAnswer
 import game.rpc.proto.GameSlgTroopReturnAsk
+import game.rpc.proto.GoRoomPlayerOfflineAsk
+import game.rpc.proto.GoRoomPlayerReconnectAsk
 import game.rpc.proto.GomokuRoomPlayerOfflineAsk
 import game.rpc.proto.GomokuRoomPlayerReconnectAsk
 import game.rpc.proto.MjRoomPlayerOfflineAsk
@@ -212,6 +218,21 @@ object PlayerActorManager : IService {
      功能：尝试向在线 PlayerActor 投递五子棋对局结算 Protobuf（不在线时返回 null 交由离线兜底）。
      */
     suspend fun callPlayerActorGomokuGameSettle(request: GameGomokuSettleAsk): GameGomokuSettleAnswer? {
+        return actorManagerService.callProto(PlayerActorId(request.playerId), request)
+    }
+
+    /*
+     功能：直接透传 GameGoMatchSuccessAsk Protobuf 绑定围棋对局房间。
+     */
+    suspend fun callPlayerActorGoMatchSuccess(request: GameGoMatchSuccessAsk): GameGoMatchSuccessAnswer {
+        return actorManagerService.callProto(PlayerActorId(request.playerId), request)
+            ?: GameGoMatchSuccessAnswer.newBuilder().setOk(false).build()
+    }
+
+    /*
+     功能：尝试向在线 PlayerActor 投递围棋对局结算 Protobuf（不在线时返回 null 交由离线兜底）。
+     */
+    suspend fun callPlayerActorGoGameSettle(request: GameGoSettleAsk): GameGoSettleAnswer? {
         return actorManagerService.callProto(PlayerActorId(request.playerId), request)
     }
 
@@ -533,6 +554,19 @@ object PlayerActorManager : IService {
                     }
                     reconnectResp != null && reconnectResp.ok
                 }
+                GameType.GameGo -> {
+                    val reconnectResp = Cluster.callGoRoom(roomNodeId) { stub ->
+                        stub.playerReconnect(
+                            GoRoomPlayerReconnectAsk.newBuilder()
+                                .setRoomId(roomId)
+                                .setPlayerId(state.dbPlayer._id)
+                                .setNewGameNodeId(selfGameId)
+                                .setLatestBrief(brief)
+                                .build(),
+                        )
+                    }
+                    reconnectResp != null && reconnectResp.ok
+                }
                 else -> {
                     val reconnectResp = Cluster.callGomokuRoom(roomNodeId) { stub ->
                         stub.playerReconnect(
@@ -583,6 +617,11 @@ object PlayerActorManager : IService {
             state.dbPlayer = state.dbPlayer.withBeans(state.dbPlayer.beans + GomokuConfigModule.matchEntryFee)
             rankService.syncPlayerRank(state.dbPlayer)
             logger.info { "玩家下线时自动退出五子棋匹配队列并退还 ${GomokuConfigModule.matchEntryFee} 豆: playerId=$playerId" }
+        }
+        if (offlineResp != null && offlineResp.removedFromGoMatch) {
+            state.dbPlayer = state.dbPlayer.withBeans(state.dbPlayer.beans + GomokuConfigModule.matchEntryFee)
+            rankService.syncPlayerRank(state.dbPlayer)
+            logger.info { "玩家下线时自动退出围棋匹配队列并退还 ${GomokuConfigModule.matchEntryFee} 豆: playerId=$playerId" }
         }
         if (offlineResp != null && offlineResp.removedFromMobaMatch && offlineResp.mobaMatchRefundBeans > 0L) {
             state.dbPlayer = state.dbPlayer.withBeans(state.dbPlayer.beans + offlineResp.mobaMatchRefundBeans)
@@ -653,6 +692,16 @@ object PlayerActorManager : IService {
                     Cluster.postBallRoom(activeRoomNode) { stub ->
                         stub.playerDisconnect(
                             BallRoomDisconnectAsk.newBuilder()
+                                .setRoomId(activeRoomId)
+                                .setPlayerId(playerId)
+                                .build(),
+                        )
+                    }
+                }
+                GameType.GameGo -> {
+                    Cluster.postGoRoom(activeRoomNode) { stub ->
+                        stub.playerOffline(
+                            GoRoomPlayerOfflineAsk.newBuilder()
                                 .setRoomId(activeRoomId)
                                 .setPlayerId(playerId)
                                 .build(),

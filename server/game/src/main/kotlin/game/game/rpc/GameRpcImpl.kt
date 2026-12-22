@@ -23,6 +23,10 @@ import game.rpc.proto.GameFishRewardBatchAnswer
 import game.rpc.proto.GameFishRewardBatchAsk
 import game.rpc.proto.GameFishSeatLeaveSettleAnswer
 import game.rpc.proto.GameFishSeatLeaveSettleAsk
+import game.rpc.proto.GameGoMatchSuccessAnswer
+import game.rpc.proto.GameGoMatchSuccessAsk
+import game.rpc.proto.GameGoSettleAnswer
+import game.rpc.proto.GameGoSettleAsk
 import game.rpc.proto.GameGomokuMatchSuccessAnswer
 import game.rpc.proto.GameGomokuMatchSuccessAsk
 import game.rpc.proto.GameGomokuSettleAnswer
@@ -109,6 +113,20 @@ class GameRpcImpl : GameRpcServiceGrpcKt.GameRpcServiceCoroutineImplBase(), ISer
      */
     override suspend fun notifyGomokuGameSettle(request: GameGomokuSettleAsk): GameGomokuSettleAnswer {
         return playerService.callPlayerActorOrOfflineGomokuGameSettle(request)
+    }
+
+    /*
+     功能：受理 Center 围棋匹配成功通知，为在线玩家绑定围棋对局房间并推送客户端。
+     */
+    override suspend fun notifyGoMatchSuccess(request: GameGoMatchSuccessAsk): GameGoMatchSuccessAnswer {
+        return playerService.callPlayerActorGoMatchSuccess(request)
+    }
+
+    /*
+     功能：受理 Room 围棋对局终局结算通知（在线走 PlayerActor，离线走 GoService 兜底落库）。
+     */
+    override suspend fun notifyGoGameSettle(request: GameGoSettleAsk): GameGoSettleAnswer {
+        return playerService.callPlayerActorOrOfflineGoGameSettle(request)
     }
 
     /*

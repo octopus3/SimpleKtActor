@@ -60,6 +60,7 @@ enum GameType {
   GameMoba = 5;    // 5v5 英雄峡谷（高仿 LOL 帧同步）
   GameBall = 6;    // 球球大作战（多人实时 AOI 大乱斗）
   GameSlg = 7;     // SLG 策略王国（大地图行军实时战斗与跨服迁服）
+  GameGo = 8;      // 围棋对战（双人）
 }
 
 // 经典五子棋个人战绩摘要
