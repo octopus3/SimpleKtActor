@@ -78,6 +78,12 @@ export function errorCodeText(code: number | null | undefined): string {
       return '当前没有待确认的数子结果'
     case E.GoCountingTooEarly:
       return '对局手数太少，暂不能申请数子'
+    case E.GoUndoUnavailable:
+      return '当前没有可悔的棋'
+    case E.GoUndoAlreadyPending:
+      return '已有待处理的悔棋申请'
+    case E.GoUndoNoPending:
+      return '当前没有待处理的悔棋申请'
     case E.ChatEmptyContent:
       return '聊天内容不能为空'
     case E.ChatTooLong:

@@ -240,4 +240,7 @@ enum ErrorCode {
   GoCountingPending = 2312;         // 正在数子判定或等待确认，暂不能进行该操作
   GoCountingNoPending = 2313;       // 当前没有需要你确认的数子结果
   GoCountingTooEarly = 2314;        // 对局手数过少，暂不能申请数子
+  GoUndoUnavailable = 2315;         // 当前没有可悔的棋
+  GoUndoAlreadyPending = 2316;      // 已有待处理的围棋悔棋申请
+  GoUndoNoPending = 2317;           // 当前没有可回应的围棋悔棋申请
 }

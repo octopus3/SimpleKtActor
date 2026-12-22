@@ -85,6 +85,21 @@ message GoCountingRespondResp {
   ErrorCode code = 1; // 错误码（ErrOk 表示回应成功）
 }
 
+// 围棋申请悔棋（退回至己方上一手落子前；对手为 AI 时自动同意，对人类需对方确认）
+message GoUndoReq {
+}
+message GoUndoResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示悔棋申请已发出）
+}
+
+// 围棋回应悔棋申请
+message GoUndoRespondReq {
+  bool accept = 1; // 是否同意悔棋
+}
+message GoUndoRespondResp {
+  ErrorCode code = 1; // 错误码（ErrOk 表示回应成功）
+}
+
 // 围棋匹配成功推送
 message GoMatchSuccessPush {
   int64 roomId = 1;        // 分配的对局房间 ID
@@ -110,6 +125,7 @@ message GoRoomSnapshotPush {
   repeated ChatMessage recentChats = 13;    // 房间内近期聊天记录（最多 50 条）
   bool countingComputing = 14;              // 是否正在判定死子（判定期间双方暂停落子）
   GoCountingOfferPush pendingCounting = 15; // 待确认的数子结果（无待确认数子时为空）
+  int64 pendingUndoOfferBy = 16;            // 当前发起悔棋且待对方回应的玩家 ID（0 表示无）
 }
 
 // 围棋落子/虚着广播推送
@@ -160,6 +176,20 @@ message GoCountingResultPush {
   bool accepted = 2;         // 是否全部同意（同意后紧接着下发 GoFinishPush）
   int64 responderId = 3;     // 最后回应的玩家 ID
   GoPieceColor nextTurn = 4; // 拒绝后继续对局轮到落子的颜色（同意时为 GoEmpty）
+}
+
+// 收到对手围棋悔棋请求推送
+message GoUndoOfferPush {
+  int64 roomId = 1;        // 对局房间 ID
+  int64 fromPlayerId = 2;  // 发起悔棋的对手玩家 ID
+  string fromNickname = 3; // 发起悔棋的对手昵称
+}
+
+// 围棋悔棋回应结果推送（同意后服务端紧接着推送最新 GoRoomSnapshotPush）
+message GoUndoResultPush {
+  int64 roomId = 1;      // 对局房间 ID
+  bool accepted = 2;     // 对手是否同意悔棋
+  int64 responderId = 3; // 回应悔棋的玩家 ID
 }
 
 // 围棋对局结束结算推送

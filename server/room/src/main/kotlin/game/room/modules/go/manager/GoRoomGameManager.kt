@@ -33,6 +33,10 @@ import game.proto.GoPlayerSettle
 import game.proto.GoPlayerStatusPush
 import game.proto.GoResignResp
 import game.proto.GoRoomSnapshotPush
+import game.proto.GoUndoOfferPush
+import game.proto.GoUndoResp
+import game.proto.GoUndoRespondResp
+import game.proto.GoUndoResultPush
 import game.room.modules.go.actor.GoRoomActor
 import game.room.modules.go.actor.GoRoomActorState
 import game.room.modules.go.model.GoAreaScore
@@ -171,6 +175,7 @@ object GoRoomGameManager : IService {
 
         val capturedIndexList = state.board.place(request.x, request.y, roomPlayer.color, playerId)
         state.pendingDrawOfferBy = null
+        state.pendingUndoOfferBy = null
         state.currentTurn = opponentColor(roomPlayer.color)
         broadcastMove(state, capturedIndexList)
         goAiManager.scheduleAiTurnIfNeeded(state, KOMI_TENTHS / 10.0)
@@ -196,6 +201,7 @@ object GoRoomGameManager : IService {
 
         state.board.pass(roomPlayer.color, playerId)
         state.pendingDrawOfferBy = null
+        state.pendingUndoOfferBy = null
         val countingTriggered = state.board.consecutivePasses >= 2
         state.currentTurn = if (countingTriggered) {
             GoPieceColor.GoEmpty
@@ -280,6 +286,99 @@ object GoRoomGameManager : IService {
     fun handleGoDrawDisagree(state: GoRoomActorState, playerId: Long): GoDrawDisagreeResp {
         val code = respondDrawOffer(state, playerId, accepted = false)
         return GoDrawDisagreeResp.newBuilder().setCode(code).build()
+    }
+
+    /*
+     功能：处理玩家申请悔棋：校验可悔步数后，对手为 AI 则自动同意，对手为人类则推送弹窗待确认。
+     */
+    fun handleGoUndoOffer(state: GoRoomActorState, playerId: Long): GoUndoResp {
+        if (state.finished) {
+            return GoUndoResp.newBuilder().setCode(ErrorCode.GoGameAlreadyFinished).build()
+        }
+        val roomPlayer = state.playerId2RoomPlayerStateMap[playerId]
+            ?: return GoUndoResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        if (state.isCountingInProgress()) {
+            return GoUndoResp.newBuilder().setCode(ErrorCode.GoCountingPending).build()
+        }
+        if (state.pendingUndoOfferBy != null) {
+            return GoUndoResp.newBuilder().setCode(ErrorCode.GoUndoAlreadyPending).build()
+        }
+        val undoStepCount = calculateUndoStepCount(state, roomPlayer.color)
+        if (undoStepCount <= 0) {
+            return GoUndoResp.newBuilder().setCode(ErrorCode.GoUndoUnavailable).build()
+        }
+
+        state.pendingUndoOfferBy = playerId
+        val opponent = state.opponentOf(playerId)
+        if (opponent != null && opponent.isAi) {
+            goAiManager.scheduleAiAcceptUndo(state.roomId, opponent.playerId)
+            return GoUndoResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+        }
+        if (opponent != null && opponent.online) {
+            postGamePushToPlayer(
+                opponent,
+                GoUndoOfferPush.newBuilder()
+                    .setRoomId(state.roomId)
+                    .setFromPlayerId(playerId)
+                    .setFromNickname(roomPlayer.nickname)
+                    .build(),
+            )
+        }
+        return GoUndoResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+    }
+
+    /*
+     功能：处理对手回应悔棋申请：同意则回退至申请方上一手之前并广播最新棋盘快照，拒绝则广播拒绝结果。
+     */
+    fun handleGoUndoRespond(state: GoRoomActorState, playerId: Long, accept: Boolean): GoUndoRespondResp {
+        if (state.finished) {
+            return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoGameAlreadyFinished).build()
+        }
+        if (!state.playerId2RoomPlayerStateMap.containsKey(playerId)) {
+            return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        }
+        val requesterId = state.pendingUndoOfferBy
+        if (requesterId == null || requesterId == playerId) {
+            return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoUndoNoPending).build()
+        }
+        val requester = state.playerId2RoomPlayerStateMap[requesterId]
+            ?: return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+
+        state.pendingUndoOfferBy = null
+        if (!accept) {
+            broadcastToOnlinePlayers(
+                state,
+                GoUndoResultPush.newBuilder()
+                    .setRoomId(state.roomId)
+                    .setAccepted(false)
+                    .setResponderId(playerId)
+                    .build(),
+            )
+            return GoUndoRespondResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+        }
+
+        val undoStepCount = calculateUndoStepCount(state, requester.color)
+        if (undoStepCount <= 0 || !state.board.undoSteps(undoStepCount)) {
+            return GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoUndoUnavailable).build()
+        }
+        state.pendingDrawOfferBy = null
+        state.currentTurn = requester.color
+        broadcastToOnlinePlayers(
+            state,
+            GoUndoResultPush.newBuilder()
+                .setRoomId(state.roomId)
+                .setAccepted(true)
+                .setResponderId(playerId)
+                .build(),
+        )
+        broadcastToOnlinePlayers(state, buildSnapshot(state))
+        return GoUndoRespondResp.newBuilder().setCode(ErrorCode.ErrOk).build()
+    }
+
+    private fun calculateUndoStepCount(state: GoRoomActorState, requesterColor: GoPieceColor): Int {
+        // 轮到申请方说明对手刚下完，需退 2 手回到自己上一手；轮到对手说明自己刚下完，退 1 手即可
+        val requiredSteps = if (state.currentTurn == requesterColor) 2 else 1
+        return if (state.board.totalSteps >= requiredSteps) requiredSteps else 0
     }
 
     /*
@@ -370,6 +469,7 @@ object GoRoomGameManager : IService {
         }
         state.finished = true
         state.pendingDrawOfferBy = null
+        state.pendingUndoOfferBy = null
         state.countingComputing = false
         state.pendingCounting = null
         state.currentTurn = GoPieceColor.GoEmpty
@@ -518,6 +618,7 @@ object GoRoomGameManager : IService {
             .setWhiteCaptured(board.whiteCaptured)
             .setFinished(state.finished)
             .setPendingDrawOfferBy(state.pendingDrawOfferBy ?: 0L)
+            .setPendingUndoOfferBy(state.pendingUndoOfferBy ?: 0L)
             .addAllRecentChats(state.recentChats)
             .setCountingComputing(state.countingComputing)
         val lastMoveRecord = board.lastMove

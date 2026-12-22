@@ -37,6 +37,10 @@ service GoRoomRpcService {
   rpc GoCounting(GoRoomCountingAsk) returns (GoRoomCountingAnswer);
   // Game 请求回应数子结果
   rpc GoCountingRespond(GoRoomCountingRespondAsk) returns (GoRoomCountingRespondAnswer);
+  // Game 请求申请悔棋
+  rpc GoUndo(GoRoomUndoAsk) returns (GoRoomUndoAnswer);
+  // Game 请求回应悔棋申请
+  rpc GoUndoRespond(GoRoomUndoRespondAsk) returns (GoRoomUndoRespondAnswer);
 
   // ==================== 房间聊天 ====================
   // Game 请求读取围棋房间聊天历史
@@ -154,6 +158,25 @@ message GoRoomCountingRespondAsk {
 }
 message GoRoomCountingRespondAnswer {
   proto.GoCountingRespondResp response = 1; // Game 返回给客户端的业务响应
+}
+
+// 申请悔棋
+message GoRoomUndoAsk {
+  int64 playerId = 1; // 由 Game 会话确认的玩家 ID
+  int64 roomId = 2;   // 本次操作所属的房间 ID
+}
+message GoRoomUndoAnswer {
+  proto.GoUndoResp response = 1; // Game 返回给客户端的业务响应
+}
+
+// 回应悔棋申请
+message GoRoomUndoRespondAsk {
+  int64 playerId = 1;                 // 由 Game 会话确认的玩家 ID
+  int64 roomId = 2;                   // 本次操作所属的房间 ID
+  proto.GoUndoRespondReq request = 3; // 已在 Game 解码的业务参数
+}
+message GoRoomUndoRespondAnswer {
+  proto.GoUndoRespondResp response = 1; // Game 返回给客户端的业务响应
 }
 
 // ==================== 房间聊天 ====================

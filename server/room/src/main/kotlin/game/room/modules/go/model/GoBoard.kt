@@ -41,6 +41,32 @@ class GoBoard(val boardSize: Int) {
         get() = moveRecordList
 
     /*
+     功能：悔棋回退指定手数：截断历史着手并从空盘重放，完整还原棋盘、提子数、劫争点与连续虚着状态。
+     */
+    fun undoSteps(stepCount: Int): Boolean {
+        if (stepCount <= 0 || stepCount > moveRecordList.size) {
+            return false
+        }
+        val remainingRecords = moveRecordList.subList(0, moveRecordList.size - stepCount).toList()
+        cells.fill(GoPieceColor.GoEmpty.number)
+        totalSteps = 0
+        lastMove = null
+        consecutivePasses = 0
+        blackCaptured = 0
+        whiteCaptured = 0
+        koIndex = -1
+        moveRecordList.clear()
+        for (record in remainingRecords) {
+            if (record.isPass) {
+                pass(record.color, record.playerId)
+            } else {
+                place(record.x, record.y, record.color, record.playerId)
+            }
+        }
+        return true
+    }
+
+    /*
      功能：校验坐标是否在棋盘边界内。
      */
     fun isInBounds(x: Int, y: Int): Boolean {

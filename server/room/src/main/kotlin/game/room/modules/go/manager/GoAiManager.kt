@@ -8,6 +8,7 @@ import game.common.service.IService
 import game.common.service.SingletonFactory
 import game.proto.ErrorCode
 import game.proto.GoMoveReq
+import game.proto.GoUndoRespondReq
 import game.room.modules.go.actor.GoRoomActor
 import game.room.modules.go.actor.GoRoomActorId
 import game.room.modules.go.actor.GoRoomActorState
@@ -16,6 +17,7 @@ import game.rpc.proto.GoRoomAiActAnswer
 import game.rpc.proto.GoRoomAiActAsk
 import game.rpc.proto.GoRoomDrawAgreeAsk
 import game.rpc.proto.GoRoomDrawDisagreeAsk
+import game.rpc.proto.GoRoomUndoRespondAsk
 import io.github.oshai.kotlinlogging.KotlinLogging
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -111,6 +113,25 @@ object GoAiManager : IService {
                     .build()
             }
             actorManagerService.postProto(GoRoomActorId(roomId), drawRespondAsk)
+        }
+    }
+
+    /*
+     功能：AI 自动同意悔棋；稍作延迟后以 AI 身份回投同意请求，保证玩家先收到申请回包再收到同意结果与最新棋盘。
+     */
+    fun scheduleAiAcceptUndo(roomId: Long, aiPlayerId: Long) {
+        CoroutineScope(Dispatcher.Scheduler).launch(
+            CallOriginContext(CallOrigin.formatComponent("GoAiManager.acceptUndo")),
+        ) {
+            delay(RESPOND_DRAW_DELAY_MILLIS)
+            actorManagerService.postProto(
+                GoRoomActorId(roomId),
+                GoRoomUndoRespondAsk.newBuilder()
+                    .setRoomId(roomId)
+                    .setPlayerId(aiPlayerId)
+                    .setRequest(GoUndoRespondReq.newBuilder().setAccept(true))
+                    .build(),
+            )
         }
     }
 

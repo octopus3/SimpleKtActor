@@ -11,6 +11,10 @@ import game.rpc.proto.GoRoomCountingAnswer
 import game.rpc.proto.GoRoomCountingAsk
 import game.rpc.proto.GoRoomCountingRespondAnswer
 import game.rpc.proto.GoRoomCountingRespondAsk
+import game.rpc.proto.GoRoomUndoAnswer
+import game.rpc.proto.GoRoomUndoAsk
+import game.rpc.proto.GoRoomUndoRespondAnswer
+import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -113,6 +117,20 @@ class GoRoomRpcImpl : GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineImplBase()
      */
     override suspend fun goCountingRespond(request: GoRoomCountingRespondAsk): GoRoomCountingRespondAnswer {
         return goRoomService.callGoRoomActorCountingRespond(request)
+    }
+
+    /*
+     功能：受理围棋玩家申请悔棋请求。
+     */
+    override suspend fun goUndo(request: GoRoomUndoAsk): GoRoomUndoAnswer {
+        return goRoomService.callGoRoomActorUndo(request)
+    }
+
+    /*
+     功能：受理围棋玩家回应悔棋申请请求。
+     */
+    override suspend fun goUndoRespond(request: GoRoomUndoRespondAsk): GoRoomUndoRespondAnswer {
+        return goRoomService.callGoRoomActorUndoRespond(request)
     }
 
     /*

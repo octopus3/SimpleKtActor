@@ -21,6 +21,9 @@ import game.proto.GoMoveReq
 import game.proto.GoMoveResp
 import game.proto.GoPassResp
 import game.proto.GoResignResp
+import game.proto.GoUndoResp
+import game.proto.GoUndoRespondReq
+import game.proto.GoUndoRespondResp
 import game.rpc.proto.GoRoomChatHistoryAsk
 import game.rpc.proto.GoRoomChatSendAsk
 import game.rpc.proto.GoRoomCountingAsk
@@ -30,6 +33,8 @@ import game.rpc.proto.GoRoomDrawDisagreeAsk
 import game.rpc.proto.GoRoomDrawOfferAsk
 import game.rpc.proto.GoRoomMoveAsk
 import game.rpc.proto.GoRoomPassAsk
+import game.rpc.proto.GoRoomUndoAsk
+import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomResignAsk
 import game.rpc.proto.GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub
 
@@ -159,6 +164,37 @@ object GoRoomProxyManager : IService {
                     .build(),
             )
         }?.response ?: GoCountingRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        playerService.postToClient(player, response)
+    }
+
+    /*
+     功能：转发申请悔棋请求至当前围棋房间。
+     */
+    suspend fun handleGoUndo(player: Player) {
+        val response = callCurrentGoRoom(player) { roomId ->
+            goUndo(
+                GoRoomUndoAsk.newBuilder()
+                    .setPlayerId(player.playerId)
+                    .setRoomId(roomId)
+                    .build(),
+            )
+        }?.response ?: GoUndoResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        playerService.postToClient(player, response)
+    }
+
+    /*
+     功能：转发同意或拒绝悔棋请求至当前围棋房间。
+     */
+    suspend fun handleGoUndoRespond(player: Player, request: GoUndoRespondReq) {
+        val response = callCurrentGoRoom(player) { roomId ->
+            goUndoRespond(
+                GoRoomUndoRespondAsk.newBuilder()
+                    .setPlayerId(player.playerId)
+                    .setRoomId(roomId)
+                    .setRequest(request)
+                    .build(),
+            )
+        }?.response ?: GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
         playerService.postToClient(player, response)
     }
 

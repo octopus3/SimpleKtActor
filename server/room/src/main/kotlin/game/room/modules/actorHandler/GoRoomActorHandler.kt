@@ -18,6 +18,10 @@ import game.rpc.proto.GoRoomCountingReadyAnswer
 import game.rpc.proto.GoRoomCountingReadyAsk
 import game.rpc.proto.GoRoomCountingRespondAnswer
 import game.rpc.proto.GoRoomCountingRespondAsk
+import game.rpc.proto.GoRoomUndoAnswer
+import game.rpc.proto.GoRoomUndoAsk
+import game.rpc.proto.GoRoomUndoRespondAnswer
+import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -112,6 +116,18 @@ class GoRoomActorHandler : IActorHandler {
             protoRequest<GoRoomCountingRespondAsk, GoRoomCountingRespondAnswer> { actor ->
                 val response = goRoomService.handleGoCountingRespond(actor, playerId, request)
                 GoRoomCountingRespondAnswer.newBuilder().setResponse(response).build()
+            }
+
+            //功能：（Game.PlayerActor -> Room.GoRoomActor）申请悔棋，校验可悔步数并通知对手（AI 自动同意）。
+            protoRequest<GoRoomUndoAsk, GoRoomUndoAnswer> { actor ->
+                val response = goRoomService.handleGoUndoOffer(actor.state, playerId)
+                GoRoomUndoAnswer.newBuilder().setResponse(response).build()
+            }
+
+            //功能：（Game.PlayerActor / Room.GoAiManager -> Room.GoRoomActor）同意或拒绝悔棋申请，同意则回退棋盘并广播快照。
+            protoRequest<GoRoomUndoRespondAsk, GoRoomUndoRespondAnswer> { actor ->
+                val response = goRoomService.handleGoUndoRespond(actor.state, playerId, request)
+                GoRoomUndoRespondAnswer.newBuilder().setResponse(response).build()
             }
 
             /*******************非玩家请求*******************/

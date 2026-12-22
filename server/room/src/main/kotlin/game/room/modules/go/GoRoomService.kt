@@ -15,6 +15,9 @@ import game.proto.GoMoveReq
 import game.proto.GoMoveResp
 import game.proto.GoPassResp
 import game.proto.GoResignResp
+import game.proto.GoUndoResp
+import game.proto.GoUndoRespondReq
+import game.proto.GoUndoRespondResp
 import game.room.modules.go.actor.GoRoomActor
 import game.room.modules.go.actor.GoRoomActorState
 import game.room.modules.go.manager.GoAiManager
@@ -33,6 +36,10 @@ import game.rpc.proto.GoRoomCountingReadyAnswer
 import game.rpc.proto.GoRoomCountingReadyAsk
 import game.rpc.proto.GoRoomCountingRespondAnswer
 import game.rpc.proto.GoRoomCountingRespondAsk
+import game.rpc.proto.GoRoomUndoAnswer
+import game.rpc.proto.GoRoomUndoAsk
+import game.rpc.proto.GoRoomUndoRespondAnswer
+import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -143,6 +150,20 @@ object GoRoomService : IService {
      */
     suspend fun callGoRoomActorCountingRespond(request: GoRoomCountingRespondAsk): GoRoomCountingRespondAnswer {
         return goRoomActorManager.callGoRoomActorCountingRespond(request)
+    }
+
+    /*
+     功能：将申请悔棋交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorUndo(request: GoRoomUndoAsk): GoRoomUndoAnswer {
+        return goRoomActorManager.callGoRoomActorUndo(request)
+    }
+
+    /*
+     功能：将回应悔棋申请交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorUndoRespond(request: GoRoomUndoRespondAsk): GoRoomUndoRespondAnswer {
+        return goRoomActorManager.callGoRoomActorUndoRespond(request)
     }
 
     /*
@@ -276,5 +297,19 @@ object GoRoomService : IService {
      */
     fun handleGoRoomCountingReady(actor: GoRoomActor, request: GoRoomCountingReadyAsk): GoRoomCountingReadyAnswer {
         return goCountingManager.handleGoRoomCountingReady(actor, request)
+    }
+
+    /*
+     功能：处理玩家申请悔棋，校验可悔步数并通知对手（AI 自动同意）。
+     */
+    fun handleGoUndoOffer(state: GoRoomActorState, playerId: Long): GoUndoResp {
+        return goRoomGameManager.handleGoUndoOffer(state, playerId)
+    }
+
+    /*
+     功能：处理对手回应悔棋申请，同意则回退棋盘并广播最新快照。
+     */
+    fun handleGoUndoRespond(state: GoRoomActorState, playerId: Long, request: GoUndoRespondReq): GoUndoRespondResp {
+        return goRoomGameManager.handleGoUndoRespond(state, playerId, request.accept)
     }
 }

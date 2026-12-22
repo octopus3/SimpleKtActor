@@ -14,6 +14,8 @@ import game.proto.GoDrawDisagreeResp
 import game.proto.GoDrawResp
 import game.proto.GoMoveResp
 import game.proto.GoPassResp
+import game.proto.GoUndoResp
+import game.proto.GoUndoRespondResp
 import game.proto.GoResignResp
 import game.room.modules.go.actor.GoRoomActorId
 import game.rpc.proto.GoRoomChatHistoryAnswer
@@ -24,6 +26,10 @@ import game.rpc.proto.GoRoomCountingAnswer
 import game.rpc.proto.GoRoomCountingAsk
 import game.rpc.proto.GoRoomCountingRespondAnswer
 import game.rpc.proto.GoRoomCountingRespondAsk
+import game.rpc.proto.GoRoomUndoAnswer
+import game.rpc.proto.GoRoomUndoAsk
+import game.rpc.proto.GoRoomUndoRespondAnswer
+import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomCreateAnswer
 import game.rpc.proto.GoRoomCreateAsk
 import game.rpc.proto.GoRoomDrawAgreeAnswer
@@ -152,6 +158,26 @@ object GoRoomActorManager : IService {
         return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
             ?: GoRoomCountingRespondAnswer.newBuilder()
                 .setResponse(GoCountingRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
+                .build()
+    }
+
+    /*
+     功能：将申请悔棋交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorUndo(request: GoRoomUndoAsk): GoRoomUndoAnswer {
+        return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
+            ?: GoRoomUndoAnswer.newBuilder()
+                .setResponse(GoUndoResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
+                .build()
+    }
+
+    /*
+     功能：将回应悔棋申请交给 GoRoomActor 串行处理。
+     */
+    suspend fun callGoRoomActorUndoRespond(request: GoRoomUndoRespondAsk): GoRoomUndoRespondAnswer {
+        return actorManagerService.callProto(GoRoomActorId(request.roomId), request)
+            ?: GoRoomUndoRespondAnswer.newBuilder()
+                .setResponse(GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound))
                 .build()
     }
 

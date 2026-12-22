@@ -17,6 +17,7 @@ data class GoRoomActorState(
     var currentTurn: GoPieceColor = GoPieceColor.GoBlack,
     var finished: Boolean = false,
     var pendingDrawOfferBy: Long? = null,
+    var pendingUndoOfferBy: Long? = null,
     val recentChats: ArrayDeque<ChatMessage> = ArrayDeque(),
     // 正在异步判定死子（判定期间暂停落子）
     var countingComputing: Boolean = false,

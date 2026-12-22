@@ -11,6 +11,9 @@
             聊天室<NoticeDot v-if="store.hasChatUnread" label="有未读聊天" />
           </button>
           <button class="btn" :disabled="!go.isMyTurn" @click="onPass">虚着</button>
+          <button class="btn" :disabled="go.roomFinished || go.countingInProgress || !!go.pendingUndoOfferBy || !canRequestUndo" @click="go.requestUndo()">
+            {{ go.pendingUndoOfferBy === store.myPlayerId ? '已申请悔棋...' : '悔棋' }}
+          </button>
           <button class="btn" :class="{ 'is-active': showSituation }" :disabled="go.roomFinished" @click="showSituation = !showSituation">
             {{ showSituation ? '关闭形势' : '形势判断' }}
           </button>
@@ -96,7 +99,7 @@
         </aside>
       </div>
 
-      <GameDialog v-if="showChat && !go.incomingDrawOffer && !go.finishData" title="聊天室" @close="showChat = false">
+      <GameDialog v-if="showChat && !go.incomingDrawOffer && !go.incomingUndoOffer && !go.finishData" title="聊天室" @close="showChat = false">
         <ChatPanel />
       </GameDialog>
 
@@ -108,6 +111,18 @@
           <div class="draw-actions">
             <button class="btn success" @click="go.respondDraw(true)">同意和棋</button>
             <button class="btn danger" @click="go.respondDraw(false)">拒绝继续下</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 对手悔棋确认弹窗 -->
+      <div v-if="go.incomingUndoOffer" class="modal-mask">
+        <div class="modal-card">
+          <h3>对手申请悔棋</h3>
+          <p>{{ go.incomingUndoOffer.fromNickname }} 申请悔棋，是否同意？</p>
+          <div class="draw-actions">
+            <button class="btn success" @click="go.respondUndo(true)">同意悔棋</button>
+            <button class="btn danger" @click="go.respondUndo(false)">拒绝悔棋</button>
           </div>
         </div>
       </div>
@@ -158,6 +173,12 @@ const store = useGameStore()
 const go = useGoStore()
 const showChat = ref(false)
 const showSituation = ref(false)
+
+// 轮到自己时需要至少下过 2 手（退回对手一手+自己一手），轮到对手时至少 1 手（退回自己刚下的一手）
+const canRequestUndo = computed(() => {
+  const requiredSteps = go.isMyTurn ? 2 : 1
+  return go.totalSteps >= requiredSteps
+})
 
 // 形势判断只在打开时计算，数子确认与终局阶段以服务端结果为准
 const situation = computed(() => {

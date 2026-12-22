@@ -1,7 +1,7 @@
 import type Long from 'long'
 
 // 只在界面边界将 64 位 ID 转成十进制字符串。资产、时间和枚举保留 protobufjs 的原类型。
-const idFields = ['applicantId', 'replayId', 'fromPlayerId', 'guildId', 'leaderId', 'msgUid', 'opponentId', 'pendingDrawOfferBy', 'requesterId', 'responderId', 'playerId', 'roomId', 'senderId', 'targetId', 'targetPlayerId', 'winnerPlayerId'] as const
+const idFields = ['applicantId', 'replayId', 'fromPlayerId', 'guildId', 'leaderId', 'msgUid', 'opponentId', 'pendingDrawOfferBy', 'pendingUndoOfferBy', 'requesterId', 'responderId', 'playerId', 'roomId', 'senderId', 'targetId', 'targetPlayerId', 'winnerPlayerId'] as const
 const ids = new Set<string>(idFields)
 type IdField = typeof idFields[number]
 

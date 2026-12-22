@@ -27,6 +27,8 @@ export const useGoStore = defineStore('go', () => {
   const roomFinished = ref(false)
   const pendingDrawOfferBy = ref('')
   const incomingDrawOffer = ref<{ fromPlayerId: string; fromNickname: string } | null>(null)
+  const pendingUndoOfferBy = ref('')
+  const incomingUndoOffer = ref<{ fromPlayerId: string; fromNickname: string } | null>(null)
   const finishData = ref<ProtoView<proto.IGoFinishPush> | null>(null)
   // 服务端正在判定死子（申请数子或双方连续虚着后）
   const countingComputing = ref(false)
@@ -86,6 +88,15 @@ export const useGoStore = defineStore('go', () => {
     send(proto.MsgId.MsgGoCountingRespondReq, proto.GoCountingRespondReq.encode({ accept }).finish())
   }
 
+  function requestUndo() {
+    send(proto.MsgId.MsgGoUndoReq, proto.GoUndoReq.encode({}).finish())
+  }
+
+  function respondUndo(accept: boolean) {
+    send(proto.MsgId.MsgGoUndoRespondReq, proto.GoUndoRespondReq.encode({ accept }).finish())
+    incomingUndoOffer.value = null
+  }
+
   function clearRoom() {
     roomId.value = ''
     roomPlayers.value = []
@@ -99,6 +110,8 @@ export const useGoStore = defineStore('go', () => {
     roomFinished.value = false
     pendingDrawOfferBy.value = ''
     incomingDrawOffer.value = null
+    pendingUndoOfferBy.value = ''
+    incomingUndoOffer.value = null
     finishData.value = null
     countingComputing.value = false
     countingOffer.value = null
@@ -136,6 +149,10 @@ export const useGoStore = defineStore('go', () => {
     whiteCaptured.value = snap.whiteCaptured || 0
     roomFinished.value = !!snap.finished
     pendingDrawOfferBy.value = snap.pendingDrawOfferBy || ''
+    pendingUndoOfferBy.value = snap.pendingUndoOfferBy || ''
+    if (!pendingUndoOfferBy.value) {
+      incomingUndoOffer.value = null
+    }
     countingComputing.value = !!snap.countingComputing
     countingOffer.value = snap.pendingCounting ?? null
     gameStore.roomChats = snap.recentChats || []
@@ -165,9 +182,11 @@ export const useGoStore = defineStore('go', () => {
     whiteCaptured.value = push.whiteCaptured || 0
     consecutivePasses.value = push.consecutivePasses || 0
     currentTurn.value = push.nextTurn ?? proto.GoPieceColor.GoEmpty
-    // 任意一手都会让未回应的求和失效
+    // 任意一手都会让未回应的求和与悔棋失效
     pendingDrawOfferBy.value = ''
     incomingDrawOffer.value = null
+    pendingUndoOfferBy.value = ''
+    incomingUndoOffer.value = null
     // 双方连续各虚着一次，服务端随即进入数子判定
     if (consecutivePasses.value >= 2 && currentTurn.value === proto.GoPieceColor.GoEmpty) {
       countingComputing.value = !countingOffer.value
@@ -187,6 +206,7 @@ export const useGoStore = defineStore('go', () => {
     [proto.MsgId.MsgGoDrawAgreeResp]: proto.GoDrawAgreeResp,
     [proto.MsgId.MsgGoDrawDisagreeResp]: proto.GoDrawDisagreeResp,
     [proto.MsgId.MsgGoCountingRespondResp]: proto.GoCountingRespondResp,
+    [proto.MsgId.MsgGoUndoRespondResp]: proto.GoUndoRespondResp,
   }
 
   gameStore.registerResetListener(resetAll)
@@ -299,12 +319,41 @@ export const useGoStore = defineStore('go', () => {
         }
         break
       }
+      case proto.MsgId.MsgGoUndoResp: {
+        const resp = decodeView(proto.GoUndoResp, body)
+        if (resp.code === proto.ErrorCode.ErrOk) {
+          pendingUndoOfferBy.value = gameStore.myPlayerId
+          gameStore.showToast('已向对手申请悔棋，等待对方回应')
+        } else {
+          gameStore.showToast(errorCodeText(resp.code), true)
+        }
+        break
+      }
+      case proto.MsgId.MsgGoUndoOfferPush: {
+        const push = decodeView(proto.GoUndoOfferPush, body)
+        pendingUndoOfferBy.value = push.fromPlayerId || ''
+        incomingUndoOffer.value = push
+        break
+      }
+      case proto.MsgId.MsgGoUndoResultPush: {
+        const push = decodeView(proto.GoUndoResultPush, body)
+        pendingUndoOfferBy.value = ''
+        incomingUndoOffer.value = null
+        if (push.accepted) {
+          gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已同意对手悔棋' : '对手已同意悔棋，请重新落子')
+        } else {
+          gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已拒绝对手悔棋' : '对手拒绝了您的悔棋申请')
+        }
+        break
+      }
       case proto.MsgId.MsgGoFinishPush: {
         const push = decodeView(proto.GoFinishPush, body)
         roomFinished.value = true
         currentTurn.value = proto.GoPieceColor.GoEmpty
         pendingDrawOfferBy.value = ''
         incomingDrawOffer.value = null
+        pendingUndoOfferBy.value = ''
+        incomingUndoOffer.value = null
         countingComputing.value = false
         countingOffer.value = null
         finishData.value = push
@@ -337,6 +386,8 @@ export const useGoStore = defineStore('go', () => {
     roomFinished,
     pendingDrawOfferBy,
     incomingDrawOffer,
+    pendingUndoOfferBy,
+    incomingUndoOffer,
     finishData,
     countingComputing,
     countingOffer,
@@ -353,6 +404,8 @@ export const useGoStore = defineStore('go', () => {
     respondDraw,
     requestCounting,
     respondCounting,
+    requestUndo,
+    respondUndo,
     leaveFinishedRoom,
   }
 })

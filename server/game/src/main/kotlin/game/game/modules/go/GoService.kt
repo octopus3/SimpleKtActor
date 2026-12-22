@@ -10,6 +10,7 @@ import game.game.modules.player.model.Player
 import game.proto.ChatSendReq
 import game.proto.GoCountingRespondReq
 import game.proto.GoMoveReq
+import game.proto.GoUndoRespondReq
 import game.rpc.proto.GameGoMatchSuccessAsk
 import game.rpc.proto.GameGoSettleAnswer
 import game.rpc.proto.GameGoSettleAsk
@@ -102,6 +103,20 @@ object GoService : IService {
      */
     suspend fun handleGoCountingRespond(player: Player, request: GoCountingRespondReq) {
         goRoomProxyManager.handleGoCountingRespond(player, request)
+    }
+
+    /*
+     功能：处理围棋申请悔棋请求。
+     */
+    suspend fun handleGoUndo(player: Player) {
+        goRoomProxyManager.handleGoUndo(player)
+    }
+
+    /*
+     功能：处理围棋同意或拒绝悔棋请求。
+     */
+    suspend fun handleGoUndoRespond(player: Player, request: GoUndoRespondReq) {
+        goRoomProxyManager.handleGoUndoRespond(player, request)
     }
 
     /*

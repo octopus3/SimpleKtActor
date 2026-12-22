@@ -75,6 +75,7 @@ object GoCountingManager : IService {
         state.countingResumeTurn = resumeTurn
         state.currentTurn = GoPieceColor.GoEmpty
         state.pendingDrawOfferBy = null
+        state.pendingUndoOfferBy = null
 
         val roomId = state.roomId
         val board = state.board
