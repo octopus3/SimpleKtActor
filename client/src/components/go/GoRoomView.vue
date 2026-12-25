@@ -60,7 +60,7 @@
               :preview-color="go.myRoomPlayer?.color"
               :dead-stones="boardDeadStones"
               :territory="situation?.ownership"
-              @move="go.makeMove"
+              @move="onBoardMove"
             />
           </div>
           <div class="board-desc">
@@ -176,6 +176,11 @@ const showSituation = ref(false)
 
 // 棋盘上只要有棋子即可随时悔棋
 const canRequestUndo = computed(() => go.totalSteps > 0)
+
+function onBoardMove(x: number, y: number) {
+  showSituation.value = false
+  go.makeMove(x, y)
+}
 
 // 形势判断只在打开时计算，数子确认与终局阶段以服务端结果为准
 const situation = computed(() => {
