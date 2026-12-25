@@ -589,6 +589,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tabs != null && Object.hasOwnProperty.call(message, "tabs")) {
@@ -1372,6 +1378,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tabs) {
                 if (!Array.isArray(object.tabs))
@@ -2143,6 +2173,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -2929,6 +2965,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.addedBeans != null)
                 if ($util.Long)
@@ -3651,6 +3711,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -4436,6 +4502,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.addedBeans != null)
@@ -7078,6 +7168,12 @@ export const proto = $root.proto = (() => {
      * @property {number} GoGameAlreadyFinished=2309 GoGameAlreadyFinished value
      * @property {number} GoDrawAlreadyPending=2310 GoDrawAlreadyPending value
      * @property {number} GoDrawNoPending=2311 GoDrawNoPending value
+     * @property {number} GoCountingPending=2312 GoCountingPending value
+     * @property {number} GoCountingNoPending=2313 GoCountingNoPending value
+     * @property {number} GoCountingTooEarly=2314 GoCountingTooEarly value
+     * @property {number} GoUndoUnavailable=2315 GoUndoUnavailable value
+     * @property {number} GoUndoAlreadyPending=2316 GoUndoAlreadyPending value
+     * @property {number} GoUndoNoPending=2317 GoUndoNoPending value
      */
     proto.ErrorCode = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -7267,6 +7363,12 @@ export const proto = $root.proto = (() => {
         values[valuesById[2309] = "GoGameAlreadyFinished"] = 2309;
         values[valuesById[2310] = "GoDrawAlreadyPending"] = 2310;
         values[valuesById[2311] = "GoDrawNoPending"] = 2311;
+        values[valuesById[2312] = "GoCountingPending"] = 2312;
+        values[valuesById[2313] = "GoCountingNoPending"] = 2313;
+        values[valuesById[2314] = "GoCountingTooEarly"] = 2314;
+        values[valuesById[2315] = "GoUndoUnavailable"] = 2315;
+        values[valuesById[2316] = "GoUndoAlreadyPending"] = 2316;
+        values[valuesById[2317] = "GoUndoNoPending"] = 2317;
         return values;
     })();
 
@@ -7943,6 +8045,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -8744,6 +8852,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -9473,6 +9605,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.item != null && Object.hasOwnProperty.call(message, "item")) {
@@ -10255,6 +10393,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.item != null) {
                 if (!$util.isObject(object.item))
@@ -10979,6 +11141,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -11762,6 +11930,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.itemId != null)
                 if ($util.Long)
@@ -12528,6 +12720,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.record != null && Object.hasOwnProperty.call(message, "record")) {
@@ -13312,6 +13510,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.record != null) {
@@ -15287,6 +15509,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -16082,6 +16310,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -16854,6 +17106,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -17637,6 +17895,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -18279,6 +18561,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.refundedBeans != null && Object.hasOwnProperty.call(message, "refundedBeans"))
@@ -19056,6 +19344,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.refundedBeans != null)
                 if ($util.Long)
@@ -19813,6 +20125,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -20587,6 +20905,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -21267,6 +21609,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.newCellCount != null && Object.hasOwnProperty.call(message, "newCellCount"))
@@ -22044,6 +22392,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.newCellCount != null)
                 message.newCellCount = object.newCellCount | 0;
@@ -22730,6 +23102,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.ejectedCount != null && Object.hasOwnProperty.call(message, "ejectedCount"))
@@ -23507,6 +23885,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.ejectedCount != null)
                 message.ejectedCount = object.ejectedCount | 0;
@@ -24178,6 +24580,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -24951,6 +25359,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             return message;
@@ -31341,6 +31773,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -32114,6 +32552,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             return message;
@@ -32897,6 +33359,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
@@ -33695,6 +34163,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             switch (object.channel) {
@@ -35439,6 +35931,14 @@ export const proto = $root.proto = (() => {
                 case 2314:
                 case 2315:
                 case 2316:
+                case 2317:
+                case 2318:
+                case 2319:
+                case 2320:
+                case 2321:
+                case 2322:
+                case 2323:
+                case 2324:
                 case 2350:
                 case 2352:
                 case 2354:
@@ -35446,6 +35946,10 @@ export const proto = $root.proto = (() => {
                 case 2358:
                 case 2360:
                 case 2362:
+                case 2364:
+                case 2366:
+                case 2368:
+                case 2370:
                     break;
                 }
             if (message.body != null && Object.hasOwnProperty.call(message, "body"))
@@ -37075,6 +37579,38 @@ export const proto = $root.proto = (() => {
             case 2316:
                 message.msgId = 2316;
                 break;
+            case "MsgGoCountingReq":
+            case 2317:
+                message.msgId = 2317;
+                break;
+            case "MsgGoCountingResp":
+            case 2318:
+                message.msgId = 2318;
+                break;
+            case "MsgGoCountingRespondReq":
+            case 2319:
+                message.msgId = 2319;
+                break;
+            case "MsgGoCountingRespondResp":
+            case 2320:
+                message.msgId = 2320;
+                break;
+            case "MsgGoUndoReq":
+            case 2321:
+                message.msgId = 2321;
+                break;
+            case "MsgGoUndoResp":
+            case 2322:
+                message.msgId = 2322;
+                break;
+            case "MsgGoUndoRespondReq":
+            case 2323:
+                message.msgId = 2323;
+                break;
+            case "MsgGoUndoRespondResp":
+            case 2324:
+                message.msgId = 2324;
+                break;
             case "MsgGoMatchSuccessPush":
             case 2350:
                 message.msgId = 2350;
@@ -37102,6 +37638,22 @@ export const proto = $root.proto = (() => {
             case "MsgGoPlayerStatusPush":
             case 2362:
                 message.msgId = 2362;
+                break;
+            case "MsgGoCountingOfferPush":
+            case 2364:
+                message.msgId = 2364;
+                break;
+            case "MsgGoCountingResultPush":
+            case 2366:
+                message.msgId = 2366;
+                break;
+            case "MsgGoUndoOfferPush":
+            case 2368:
+                message.msgId = 2368;
+                break;
+            case "MsgGoUndoResultPush":
+            case 2370:
+                message.msgId = 2370;
                 break;
             }
             if (object.body != null)
@@ -41444,6 +41996,14 @@ export const proto = $root.proto = (() => {
      * @property {number} MsgGoDrawAgreeResp=2314 MsgGoDrawAgreeResp value
      * @property {number} MsgGoDrawDisagreeReq=2315 MsgGoDrawDisagreeReq value
      * @property {number} MsgGoDrawDisagreeResp=2316 MsgGoDrawDisagreeResp value
+     * @property {number} MsgGoCountingReq=2317 MsgGoCountingReq value
+     * @property {number} MsgGoCountingResp=2318 MsgGoCountingResp value
+     * @property {number} MsgGoCountingRespondReq=2319 MsgGoCountingRespondReq value
+     * @property {number} MsgGoCountingRespondResp=2320 MsgGoCountingRespondResp value
+     * @property {number} MsgGoUndoReq=2321 MsgGoUndoReq value
+     * @property {number} MsgGoUndoResp=2322 MsgGoUndoResp value
+     * @property {number} MsgGoUndoRespondReq=2323 MsgGoUndoRespondReq value
+     * @property {number} MsgGoUndoRespondResp=2324 MsgGoUndoRespondResp value
      * @property {number} MsgGoMatchSuccessPush=2350 MsgGoMatchSuccessPush value
      * @property {number} MsgGoRoomSnapshotPush=2352 MsgGoRoomSnapshotPush value
      * @property {number} MsgGoMovePush=2354 MsgGoMovePush value
@@ -41451,6 +42011,10 @@ export const proto = $root.proto = (() => {
      * @property {number} MsgGoDrawOfferPush=2358 MsgGoDrawOfferPush value
      * @property {number} MsgGoDrawResultPush=2360 MsgGoDrawResultPush value
      * @property {number} MsgGoPlayerStatusPush=2362 MsgGoPlayerStatusPush value
+     * @property {number} MsgGoCountingOfferPush=2364 MsgGoCountingOfferPush value
+     * @property {number} MsgGoCountingResultPush=2366 MsgGoCountingResultPush value
+     * @property {number} MsgGoUndoOfferPush=2368 MsgGoUndoOfferPush value
+     * @property {number} MsgGoUndoResultPush=2370 MsgGoUndoResultPush value
      */
     proto.MsgId = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -41853,6 +42417,14 @@ export const proto = $root.proto = (() => {
         values[valuesById[2314] = "MsgGoDrawAgreeResp"] = 2314;
         values[valuesById[2315] = "MsgGoDrawDisagreeReq"] = 2315;
         values[valuesById[2316] = "MsgGoDrawDisagreeResp"] = 2316;
+        values[valuesById[2317] = "MsgGoCountingReq"] = 2317;
+        values[valuesById[2318] = "MsgGoCountingResp"] = 2318;
+        values[valuesById[2319] = "MsgGoCountingRespondReq"] = 2319;
+        values[valuesById[2320] = "MsgGoCountingRespondResp"] = 2320;
+        values[valuesById[2321] = "MsgGoUndoReq"] = 2321;
+        values[valuesById[2322] = "MsgGoUndoResp"] = 2322;
+        values[valuesById[2323] = "MsgGoUndoRespondReq"] = 2323;
+        values[valuesById[2324] = "MsgGoUndoRespondResp"] = 2324;
         values[valuesById[2350] = "MsgGoMatchSuccessPush"] = 2350;
         values[valuesById[2352] = "MsgGoRoomSnapshotPush"] = 2352;
         values[valuesById[2354] = "MsgGoMovePush"] = 2354;
@@ -41860,6 +42432,10 @@ export const proto = $root.proto = (() => {
         values[valuesById[2358] = "MsgGoDrawOfferPush"] = 2358;
         values[valuesById[2360] = "MsgGoDrawResultPush"] = 2360;
         values[valuesById[2362] = "MsgGoPlayerStatusPush"] = 2362;
+        values[valuesById[2364] = "MsgGoCountingOfferPush"] = 2364;
+        values[valuesById[2366] = "MsgGoCountingResultPush"] = 2366;
+        values[valuesById[2368] = "MsgGoUndoOfferPush"] = 2368;
+        values[valuesById[2370] = "MsgGoUndoResultPush"] = 2370;
         return values;
     })();
 
@@ -42436,6 +43012,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -43219,6 +43801,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -43930,6 +44536,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -44713,6 +45325,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -45356,6 +45992,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -46130,6 +46772,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -46779,6 +47445,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -47553,6 +48225,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -48232,6 +48928,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -49006,6 +49708,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -49617,6 +50343,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -50391,6 +51123,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -51055,6 +51811,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -51832,6 +52594,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -52468,6 +53254,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -53250,6 +54042,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.games) {
@@ -54049,6 +54865,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -54858,6 +55680,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.replayId != null)
@@ -63503,6 +64349,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -64292,6 +65144,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -65035,6 +65911,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -65821,6 +66703,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -66563,6 +67469,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -67343,6 +68255,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -68011,6 +68947,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -68791,6 +69733,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -69528,6 +70494,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.seat != null && Object.hasOwnProperty.call(message, "seat"))
@@ -70311,6 +71283,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.seat != null)
                 message.seat = object.seat | 0;
@@ -70984,6 +71980,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -71764,6 +72766,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -72471,6 +73497,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.cannonLevel != null && Object.hasOwnProperty.call(message, "cannonLevel"))
@@ -73248,6 +74280,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.cannonLevel != null)
                 message.cannonLevel = object.cannonLevel | 0;
@@ -73957,6 +75013,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.bulletId != null && Object.hasOwnProperty.call(message, "bulletId"))
@@ -74737,6 +75799,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.bulletId != null)
                 if ($util.Long)
@@ -75440,6 +76526,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.packs != null && Object.hasOwnProperty.call(message, "packs")) {
@@ -76229,6 +77321,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.packs) {
                 if (!Array.isArray(object.packs))
@@ -77013,6 +78129,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.packId != null && Object.hasOwnProperty.call(message, "packId"))
@@ -77801,6 +78923,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.packId != null)
@@ -87901,6 +89047,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.friends != null && Object.hasOwnProperty.call(message, "friends")) {
@@ -88699,6 +89851,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.friends) {
                 if (!Array.isArray(object.friends))
@@ -89407,6 +90583,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -90181,6 +91363,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -90811,6 +92017,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.applies != null && Object.hasOwnProperty.call(message, "applies")) {
@@ -91594,6 +92806,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.applies) {
                 if (!Array.isArray(object.applies))
@@ -92300,6 +93536,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -93074,6 +94316,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -93739,6 +95005,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -94513,6 +95785,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -95181,6 +96477,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.results != null && Object.hasOwnProperty.call(message, "results")) {
@@ -95964,6 +97266,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.results) {
                 if (!Array.isArray(object.results))
@@ -96611,6 +97937,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.recommends != null && Object.hasOwnProperty.call(message, "recommends")) {
@@ -97394,6 +98726,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.recommends) {
                 if (!Array.isArray(object.recommends))
@@ -98136,6 +99492,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.targetPlayerId != null && Object.hasOwnProperty.call(message, "targetPlayerId"))
@@ -98921,6 +100283,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.targetPlayerId != null)
@@ -99716,6 +101102,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
@@ -100502,6 +101894,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.fromPlayerId != null)
                 if ($util.Long)
@@ -101287,6 +102703,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.claimedCount != null && Object.hasOwnProperty.call(message, "claimedCount"))
@@ -102081,6 +103503,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.claimedCount != null)
@@ -103916,6 +105362,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -104696,6 +106148,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -105349,6 +106825,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -106126,6 +107608,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -106821,6 +108327,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -107595,6 +109107,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -108206,6 +109742,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -108980,6 +110522,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -109591,6 +111157,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -110365,6 +111937,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -110976,6 +112572,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -111750,6 +113352,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -112361,6 +113987,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -113135,6 +114767,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -113746,6 +115402,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -114520,6 +116182,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -114575,6 +116261,5742 @@ export const proto = $root.proto = (() => {
         };
 
         return GoDrawDisagreeResp;
+    })();
+
+    proto.GoCountingReq = (function() {
+
+        /**
+         * Properties of a GoCountingReq.
+         * @memberof proto
+         * @interface IGoCountingReq
+         */
+
+        /**
+         * Constructs a new GoCountingReq.
+         * @memberof proto
+         * @classdesc Represents a GoCountingReq.
+         * @implements IGoCountingReq
+         * @constructor
+         * @param {proto.IGoCountingReq=} [properties] Properties to set
+         */
+        function GoCountingReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoCountingReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {proto.IGoCountingReq=} [properties] Properties to set
+         * @returns {proto.GoCountingReq} GoCountingReq instance
+         */
+        GoCountingReq.create = function create(properties) {
+            return new GoCountingReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingReq message. Does not implicitly {@link proto.GoCountingReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {proto.IGoCountingReq} message GoCountingReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingReq message, length delimited. Does not implicitly {@link proto.GoCountingReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {proto.IGoCountingReq} message GoCountingReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingReq} GoCountingReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingReq} GoCountingReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingReq message.
+         * @function verify
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingReq} GoCountingReq
+         */
+        GoCountingReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingReq)
+                return object;
+            return new $root.proto.GoCountingReq();
+        };
+
+        /**
+         * Creates a plain object from a GoCountingReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {proto.GoCountingReq} message GoCountingReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoCountingReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingReq
+         * @function getTypeUrl
+         * @memberof proto.GoCountingReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingReq";
+        };
+
+        return GoCountingReq;
+    })();
+
+    proto.GoCountingResp = (function() {
+
+        /**
+         * Properties of a GoCountingResp.
+         * @memberof proto
+         * @interface IGoCountingResp
+         * @property {proto.ErrorCode|null} [code] GoCountingResp code
+         */
+
+        /**
+         * Constructs a new GoCountingResp.
+         * @memberof proto
+         * @classdesc Represents a GoCountingResp.
+         * @implements IGoCountingResp
+         * @constructor
+         * @param {proto.IGoCountingResp=} [properties] Properties to set
+         */
+        function GoCountingResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoCountingResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoCountingResp
+         * @instance
+         */
+        GoCountingResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoCountingResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {proto.IGoCountingResp=} [properties] Properties to set
+         * @returns {proto.GoCountingResp} GoCountingResp instance
+         */
+        GoCountingResp.create = function create(properties) {
+            return new GoCountingResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingResp message. Does not implicitly {@link proto.GoCountingResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {proto.IGoCountingResp} message GoCountingResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingResp message, length delimited. Does not implicitly {@link proto.GoCountingResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {proto.IGoCountingResp} message GoCountingResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingResp} GoCountingResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingResp} GoCountingResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingResp message.
+         * @function verify
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingResp} GoCountingResp
+         */
+        GoCountingResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoCountingResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoCountingResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoCountingResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {proto.GoCountingResp} message GoCountingResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoCountingResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingResp
+         * @function getTypeUrl
+         * @memberof proto.GoCountingResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingResp";
+        };
+
+        return GoCountingResp;
+    })();
+
+    proto.GoCountingRespondReq = (function() {
+
+        /**
+         * Properties of a GoCountingRespondReq.
+         * @memberof proto
+         * @interface IGoCountingRespondReq
+         * @property {boolean|null} [accept] GoCountingRespondReq accept
+         */
+
+        /**
+         * Constructs a new GoCountingRespondReq.
+         * @memberof proto
+         * @classdesc Represents a GoCountingRespondReq.
+         * @implements IGoCountingRespondReq
+         * @constructor
+         * @param {proto.IGoCountingRespondReq=} [properties] Properties to set
+         */
+        function GoCountingRespondReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoCountingRespondReq accept.
+         * @member {boolean} accept
+         * @memberof proto.GoCountingRespondReq
+         * @instance
+         */
+        GoCountingRespondReq.prototype.accept = false;
+
+        /**
+         * Creates a new GoCountingRespondReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {proto.IGoCountingRespondReq=} [properties] Properties to set
+         * @returns {proto.GoCountingRespondReq} GoCountingRespondReq instance
+         */
+        GoCountingRespondReq.create = function create(properties) {
+            return new GoCountingRespondReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingRespondReq message. Does not implicitly {@link proto.GoCountingRespondReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {proto.IGoCountingRespondReq} message GoCountingRespondReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingRespondReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.accept);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingRespondReq message, length delimited. Does not implicitly {@link proto.GoCountingRespondReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {proto.IGoCountingRespondReq} message GoCountingRespondReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingRespondReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingRespondReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingRespondReq} GoCountingRespondReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingRespondReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingRespondReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.accept = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingRespondReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingRespondReq} GoCountingRespondReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingRespondReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingRespondReq message.
+         * @function verify
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingRespondReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                if (typeof message.accept !== "boolean")
+                    return "accept: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingRespondReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingRespondReq} GoCountingRespondReq
+         */
+        GoCountingRespondReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingRespondReq)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoCountingRespondReq: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoCountingRespondReq();
+            if (object.accept != null)
+                message.accept = Boolean(object.accept);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoCountingRespondReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {proto.GoCountingRespondReq} message GoCountingRespondReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingRespondReq.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.accept = false;
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                object.accept = message.accept;
+            return object;
+        };
+
+        /**
+         * Converts this GoCountingRespondReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingRespondReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingRespondReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingRespondReq
+         * @function getTypeUrl
+         * @memberof proto.GoCountingRespondReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingRespondReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingRespondReq";
+        };
+
+        return GoCountingRespondReq;
+    })();
+
+    proto.GoCountingRespondResp = (function() {
+
+        /**
+         * Properties of a GoCountingRespondResp.
+         * @memberof proto
+         * @interface IGoCountingRespondResp
+         * @property {proto.ErrorCode|null} [code] GoCountingRespondResp code
+         */
+
+        /**
+         * Constructs a new GoCountingRespondResp.
+         * @memberof proto
+         * @classdesc Represents a GoCountingRespondResp.
+         * @implements IGoCountingRespondResp
+         * @constructor
+         * @param {proto.IGoCountingRespondResp=} [properties] Properties to set
+         */
+        function GoCountingRespondResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoCountingRespondResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoCountingRespondResp
+         * @instance
+         */
+        GoCountingRespondResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoCountingRespondResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {proto.IGoCountingRespondResp=} [properties] Properties to set
+         * @returns {proto.GoCountingRespondResp} GoCountingRespondResp instance
+         */
+        GoCountingRespondResp.create = function create(properties) {
+            return new GoCountingRespondResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingRespondResp message. Does not implicitly {@link proto.GoCountingRespondResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {proto.IGoCountingRespondResp} message GoCountingRespondResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingRespondResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingRespondResp message, length delimited. Does not implicitly {@link proto.GoCountingRespondResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {proto.IGoCountingRespondResp} message GoCountingRespondResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingRespondResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingRespondResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingRespondResp} GoCountingRespondResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingRespondResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingRespondResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingRespondResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingRespondResp} GoCountingRespondResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingRespondResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingRespondResp message.
+         * @function verify
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingRespondResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingRespondResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingRespondResp} GoCountingRespondResp
+         */
+        GoCountingRespondResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingRespondResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoCountingRespondResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoCountingRespondResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoCountingRespondResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {proto.GoCountingRespondResp} message GoCountingRespondResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingRespondResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoCountingRespondResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingRespondResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingRespondResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingRespondResp
+         * @function getTypeUrl
+         * @memberof proto.GoCountingRespondResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingRespondResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingRespondResp";
+        };
+
+        return GoCountingRespondResp;
+    })();
+
+    proto.GoUndoReq = (function() {
+
+        /**
+         * Properties of a GoUndoReq.
+         * @memberof proto
+         * @interface IGoUndoReq
+         */
+
+        /**
+         * Constructs a new GoUndoReq.
+         * @memberof proto
+         * @classdesc Represents a GoUndoReq.
+         * @implements IGoUndoReq
+         * @constructor
+         * @param {proto.IGoUndoReq=} [properties] Properties to set
+         */
+        function GoUndoReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoUndoReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {proto.IGoUndoReq=} [properties] Properties to set
+         * @returns {proto.GoUndoReq} GoUndoReq instance
+         */
+        GoUndoReq.create = function create(properties) {
+            return new GoUndoReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoReq message. Does not implicitly {@link proto.GoUndoReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {proto.IGoUndoReq} message GoUndoReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoReq message, length delimited. Does not implicitly {@link proto.GoUndoReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {proto.IGoUndoReq} message GoUndoReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoReq} GoUndoReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoReq} GoUndoReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoReq message.
+         * @function verify
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoReq} GoUndoReq
+         */
+        GoUndoReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoReq)
+                return object;
+            return new $root.proto.GoUndoReq();
+        };
+
+        /**
+         * Creates a plain object from a GoUndoReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {proto.GoUndoReq} message GoUndoReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoUndoReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoReq
+         * @function getTypeUrl
+         * @memberof proto.GoUndoReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoReq";
+        };
+
+        return GoUndoReq;
+    })();
+
+    proto.GoUndoResp = (function() {
+
+        /**
+         * Properties of a GoUndoResp.
+         * @memberof proto
+         * @interface IGoUndoResp
+         * @property {proto.ErrorCode|null} [code] GoUndoResp code
+         */
+
+        /**
+         * Constructs a new GoUndoResp.
+         * @memberof proto
+         * @classdesc Represents a GoUndoResp.
+         * @implements IGoUndoResp
+         * @constructor
+         * @param {proto.IGoUndoResp=} [properties] Properties to set
+         */
+        function GoUndoResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoUndoResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoUndoResp
+         * @instance
+         */
+        GoUndoResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoUndoResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {proto.IGoUndoResp=} [properties] Properties to set
+         * @returns {proto.GoUndoResp} GoUndoResp instance
+         */
+        GoUndoResp.create = function create(properties) {
+            return new GoUndoResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoResp message. Does not implicitly {@link proto.GoUndoResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {proto.IGoUndoResp} message GoUndoResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoResp message, length delimited. Does not implicitly {@link proto.GoUndoResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {proto.IGoUndoResp} message GoUndoResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoResp} GoUndoResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoResp} GoUndoResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoResp message.
+         * @function verify
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoResp} GoUndoResp
+         */
+        GoUndoResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoUndoResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoUndoResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoUndoResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {proto.GoUndoResp} message GoUndoResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoUndoResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoResp
+         * @function getTypeUrl
+         * @memberof proto.GoUndoResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoResp";
+        };
+
+        return GoUndoResp;
+    })();
+
+    proto.GoUndoRespondReq = (function() {
+
+        /**
+         * Properties of a GoUndoRespondReq.
+         * @memberof proto
+         * @interface IGoUndoRespondReq
+         * @property {boolean|null} [accept] GoUndoRespondReq accept
+         */
+
+        /**
+         * Constructs a new GoUndoRespondReq.
+         * @memberof proto
+         * @classdesc Represents a GoUndoRespondReq.
+         * @implements IGoUndoRespondReq
+         * @constructor
+         * @param {proto.IGoUndoRespondReq=} [properties] Properties to set
+         */
+        function GoUndoRespondReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoUndoRespondReq accept.
+         * @member {boolean} accept
+         * @memberof proto.GoUndoRespondReq
+         * @instance
+         */
+        GoUndoRespondReq.prototype.accept = false;
+
+        /**
+         * Creates a new GoUndoRespondReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {proto.IGoUndoRespondReq=} [properties] Properties to set
+         * @returns {proto.GoUndoRespondReq} GoUndoRespondReq instance
+         */
+        GoUndoRespondReq.create = function create(properties) {
+            return new GoUndoRespondReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoRespondReq message. Does not implicitly {@link proto.GoUndoRespondReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {proto.IGoUndoRespondReq} message GoUndoRespondReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoRespondReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.accept);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoRespondReq message, length delimited. Does not implicitly {@link proto.GoUndoRespondReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {proto.IGoUndoRespondReq} message GoUndoRespondReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoRespondReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoRespondReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoRespondReq} GoUndoRespondReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoRespondReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoRespondReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.accept = reader.bool();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoRespondReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoRespondReq} GoUndoRespondReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoRespondReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoRespondReq message.
+         * @function verify
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoRespondReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                if (typeof message.accept !== "boolean")
+                    return "accept: boolean expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoRespondReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoRespondReq} GoUndoRespondReq
+         */
+        GoUndoRespondReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoRespondReq)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoUndoRespondReq: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoUndoRespondReq();
+            if (object.accept != null)
+                message.accept = Boolean(object.accept);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoUndoRespondReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {proto.GoUndoRespondReq} message GoUndoRespondReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoRespondReq.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.accept = false;
+            if (message.accept != null && Object.hasOwnProperty.call(message, "accept"))
+                object.accept = message.accept;
+            return object;
+        };
+
+        /**
+         * Converts this GoUndoRespondReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoRespondReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoRespondReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoRespondReq
+         * @function getTypeUrl
+         * @memberof proto.GoUndoRespondReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoRespondReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoRespondReq";
+        };
+
+        return GoUndoRespondReq;
+    })();
+
+    proto.GoUndoRespondResp = (function() {
+
+        /**
+         * Properties of a GoUndoRespondResp.
+         * @memberof proto
+         * @interface IGoUndoRespondResp
+         * @property {proto.ErrorCode|null} [code] GoUndoRespondResp code
+         */
+
+        /**
+         * Constructs a new GoUndoRespondResp.
+         * @memberof proto
+         * @classdesc Represents a GoUndoRespondResp.
+         * @implements IGoUndoRespondResp
+         * @constructor
+         * @param {proto.IGoUndoRespondResp=} [properties] Properties to set
+         */
+        function GoUndoRespondResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoUndoRespondResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoUndoRespondResp
+         * @instance
+         */
+        GoUndoRespondResp.prototype.code = 0;
+
+        /**
+         * Creates a new GoUndoRespondResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {proto.IGoUndoRespondResp=} [properties] Properties to set
+         * @returns {proto.GoUndoRespondResp} GoUndoRespondResp instance
+         */
+        GoUndoRespondResp.create = function create(properties) {
+            return new GoUndoRespondResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoRespondResp message. Does not implicitly {@link proto.GoUndoRespondResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {proto.IGoUndoRespondResp} message GoUndoRespondResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoRespondResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoRespondResp message, length delimited. Does not implicitly {@link proto.GoUndoRespondResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {proto.IGoUndoRespondResp} message GoUndoRespondResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoRespondResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoRespondResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoRespondResp} GoUndoRespondResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoRespondResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoRespondResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoRespondResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoRespondResp} GoUndoRespondResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoRespondResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoRespondResp message.
+         * @function verify
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoRespondResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoRespondResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoRespondResp} GoUndoRespondResp
+         */
+        GoUndoRespondResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoRespondResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoUndoRespondResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoUndoRespondResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoUndoRespondResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {proto.GoUndoRespondResp} message GoUndoRespondResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoRespondResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults)
+                object.code = options.enums === String ? "ErrOk" : 0;
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            return object;
+        };
+
+        /**
+         * Converts this GoUndoRespondResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoRespondResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoRespondResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoRespondResp
+         * @function getTypeUrl
+         * @memberof proto.GoUndoRespondResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoRespondResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoRespondResp";
+        };
+
+        return GoUndoRespondResp;
     })();
 
     proto.GoMatchSuccessPush = (function() {
@@ -114940,6 +122362,9 @@ export const proto = $root.proto = (() => {
          * @property {boolean|null} [finished] GoRoomSnapshotPush finished
          * @property {number|Long|null} [pendingDrawOfferBy] GoRoomSnapshotPush pendingDrawOfferBy
          * @property {Array.<proto.IChatMessage>|null} [recentChats] GoRoomSnapshotPush recentChats
+         * @property {boolean|null} [countingComputing] GoRoomSnapshotPush countingComputing
+         * @property {proto.IGoCountingOfferPush|null} [pendingCounting] GoRoomSnapshotPush pendingCounting
+         * @property {number|Long|null} [pendingUndoOfferBy] GoRoomSnapshotPush pendingUndoOfferBy
          */
 
         /**
@@ -115065,6 +122490,30 @@ export const proto = $root.proto = (() => {
         GoRoomSnapshotPush.prototype.recentChats = $util.emptyArray;
 
         /**
+         * GoRoomSnapshotPush countingComputing.
+         * @member {boolean} countingComputing
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.countingComputing = false;
+
+        /**
+         * GoRoomSnapshotPush pendingCounting.
+         * @member {proto.IGoCountingOfferPush|null|undefined} pendingCounting
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.pendingCounting = null;
+
+        /**
+         * GoRoomSnapshotPush pendingUndoOfferBy.
+         * @member {number|Long} pendingUndoOfferBy
+         * @memberof proto.GoRoomSnapshotPush
+         * @instance
+         */
+        GoRoomSnapshotPush.prototype.pendingUndoOfferBy = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
          * Creates a new GoRoomSnapshotPush instance using the specified properties.
          * @function create
          * @memberof proto.GoRoomSnapshotPush
@@ -115124,6 +122573,12 @@ export const proto = $root.proto = (() => {
             if (message.recentChats != null && message.recentChats.length)
                 for (let i = 0; i < message.recentChats.length; ++i)
                     $root.proto.ChatMessage.encode(message.recentChats[i], writer.uint32(/* id 13, wireType 2 =*/106).fork(), q + 1).ldelim();
+            if (message.countingComputing != null && Object.hasOwnProperty.call(message, "countingComputing"))
+                writer.uint32(/* id 14, wireType 0 =*/112).bool(message.countingComputing);
+            if (message.pendingCounting != null && Object.hasOwnProperty.call(message, "pendingCounting"))
+                $root.proto.GoCountingOfferPush.encode(message.pendingCounting, writer.uint32(/* id 15, wireType 2 =*/122).fork(), q + 1).ldelim();
+            if (message.pendingUndoOfferBy != null && Object.hasOwnProperty.call(message, "pendingUndoOfferBy"))
+                writer.uint32(/* id 16, wireType 0 =*/128).int64(message.pendingUndoOfferBy);
             return writer;
         };
 
@@ -115243,6 +122698,18 @@ export const proto = $root.proto = (() => {
                         message.recentChats.push($root.proto.ChatMessage.decode(reader, reader.uint32(), undefined, long + 1));
                         break;
                     }
+                case 14: {
+                        message.countingComputing = reader.bool();
+                        break;
+                    }
+                case 15: {
+                        message.pendingCounting = $root.proto.GoCountingOfferPush.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                case 16: {
+                        message.pendingUndoOfferBy = reader.int64();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -115350,6 +122817,17 @@ export const proto = $root.proto = (() => {
                         return "recentChats." + error;
                 }
             }
+            if (message.countingComputing != null && Object.hasOwnProperty.call(message, "countingComputing"))
+                if (typeof message.countingComputing !== "boolean")
+                    return "countingComputing: boolean expected";
+            if (message.pendingCounting != null && Object.hasOwnProperty.call(message, "pendingCounting")) {
+                let error = $root.proto.GoCountingOfferPush.verify(message.pendingCounting, long + 1);
+                if (error)
+                    return "pendingCounting." + error;
+            }
+            if (message.pendingUndoOfferBy != null && Object.hasOwnProperty.call(message, "pendingUndoOfferBy"))
+                if (!$util.isInteger(message.pendingUndoOfferBy) && !(message.pendingUndoOfferBy && $util.isInteger(message.pendingUndoOfferBy.low) && $util.isInteger(message.pendingUndoOfferBy.high)))
+                    return "pendingUndoOfferBy: integer|Long expected";
             return null;
         };
 
@@ -115453,6 +122931,22 @@ export const proto = $root.proto = (() => {
                     message.recentChats[i] = $root.proto.ChatMessage.fromObject(object.recentChats[i], long + 1);
                 }
             }
+            if (object.countingComputing != null)
+                message.countingComputing = Boolean(object.countingComputing);
+            if (object.pendingCounting != null) {
+                if (!$util.isObject(object.pendingCounting))
+                    throw TypeError(".proto.GoRoomSnapshotPush.pendingCounting: object expected");
+                message.pendingCounting = $root.proto.GoCountingOfferPush.fromObject(object.pendingCounting, long + 1);
+            }
+            if (object.pendingUndoOfferBy != null)
+                if ($util.Long)
+                    message.pendingUndoOfferBy = $util.Long.fromValue(object.pendingUndoOfferBy, false);
+                else if (typeof object.pendingUndoOfferBy === "string")
+                    message.pendingUndoOfferBy = parseInt(object.pendingUndoOfferBy, 10);
+                else if (typeof object.pendingUndoOfferBy === "number")
+                    message.pendingUndoOfferBy = object.pendingUndoOfferBy;
+                else if (typeof object.pendingUndoOfferBy === "object")
+                    message.pendingUndoOfferBy = new $util.LongBits(object.pendingUndoOfferBy.low >>> 0, object.pendingUndoOfferBy.high >>> 0).toNumber();
             return message;
         };
 
@@ -115497,6 +122991,13 @@ export const proto = $root.proto = (() => {
                     object.pendingDrawOfferBy = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
                 } else
                     object.pendingDrawOfferBy = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.countingComputing = false;
+                object.pendingCounting = null;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.pendingUndoOfferBy = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.pendingUndoOfferBy = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
             }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
@@ -115543,6 +123044,17 @@ export const proto = $root.proto = (() => {
                 for (let j = 0; j < message.recentChats.length; ++j)
                     object.recentChats[j] = $root.proto.ChatMessage.toObject(message.recentChats[j], options, q + 1);
             }
+            if (message.countingComputing != null && Object.hasOwnProperty.call(message, "countingComputing"))
+                object.countingComputing = message.countingComputing;
+            if (message.pendingCounting != null && Object.hasOwnProperty.call(message, "pendingCounting"))
+                object.pendingCounting = $root.proto.GoCountingOfferPush.toObject(message.pendingCounting, options, q + 1);
+            if (message.pendingUndoOfferBy != null && Object.hasOwnProperty.call(message, "pendingUndoOfferBy"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.pendingUndoOfferBy = typeof message.pendingUndoOfferBy === "number" ? BigInt(message.pendingUndoOfferBy) : $util.Long.fromBits(message.pendingUndoOfferBy.low >>> 0, message.pendingUndoOfferBy.high >>> 0, false).toBigInt();
+                else if (typeof message.pendingUndoOfferBy === "number")
+                    object.pendingUndoOfferBy = options.longs === String ? String(message.pendingUndoOfferBy) : message.pendingUndoOfferBy;
+                else
+                    object.pendingUndoOfferBy = options.longs === String ? $util.Long.prototype.toString.call(message.pendingUndoOfferBy) : options.longs === Number ? new $util.LongBits(message.pendingUndoOfferBy.low >>> 0, message.pendingUndoOfferBy.high >>> 0).toNumber() : message.pendingUndoOfferBy;
             return object;
         };
 
@@ -116995,6 +124507,1480 @@ export const proto = $root.proto = (() => {
         return GoPlayerStatusPush;
     })();
 
+    proto.GoCountingOfferPush = (function() {
+
+        /**
+         * Properties of a GoCountingOfferPush.
+         * @memberof proto
+         * @interface IGoCountingOfferPush
+         * @property {number|Long|null} [roomId] GoCountingOfferPush roomId
+         * @property {number|Long|null} [requesterId] GoCountingOfferPush requesterId
+         * @property {Array.<number>|null} [deadStones] GoCountingOfferPush deadStones
+         * @property {number|null} [blackScore] GoCountingOfferPush blackScore
+         * @property {number|null} [whiteScore] GoCountingOfferPush whiteScore
+         * @property {Array.<number|Long>|null} [waitingPlayerIds] GoCountingOfferPush waitingPlayerIds
+         */
+
+        /**
+         * Constructs a new GoCountingOfferPush.
+         * @memberof proto
+         * @classdesc Represents a GoCountingOfferPush.
+         * @implements IGoCountingOfferPush
+         * @constructor
+         * @param {proto.IGoCountingOfferPush=} [properties] Properties to set
+         */
+        function GoCountingOfferPush(properties) {
+            this.deadStones = [];
+            this.waitingPlayerIds = [];
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoCountingOfferPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoCountingOfferPush requesterId.
+         * @member {number|Long} requesterId
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.requesterId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoCountingOfferPush deadStones.
+         * @member {Array.<number>} deadStones
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.deadStones = $util.emptyArray;
+
+        /**
+         * GoCountingOfferPush blackScore.
+         * @member {number} blackScore
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.blackScore = 0;
+
+        /**
+         * GoCountingOfferPush whiteScore.
+         * @member {number} whiteScore
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.whiteScore = 0;
+
+        /**
+         * GoCountingOfferPush waitingPlayerIds.
+         * @member {Array.<number|Long>} waitingPlayerIds
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         */
+        GoCountingOfferPush.prototype.waitingPlayerIds = $util.emptyArray;
+
+        /**
+         * Creates a new GoCountingOfferPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {proto.IGoCountingOfferPush=} [properties] Properties to set
+         * @returns {proto.GoCountingOfferPush} GoCountingOfferPush instance
+         */
+        GoCountingOfferPush.create = function create(properties) {
+            return new GoCountingOfferPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingOfferPush message. Does not implicitly {@link proto.GoCountingOfferPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {proto.IGoCountingOfferPush} message GoCountingOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingOfferPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.requesterId != null && Object.hasOwnProperty.call(message, "requesterId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.requesterId);
+            if (message.deadStones != null && message.deadStones.length) {
+                writer.uint32(/* id 3, wireType 2 =*/26).fork();
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    writer.int32(message.deadStones[i]);
+                writer.ldelim();
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.blackScore);
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.whiteScore);
+            if (message.waitingPlayerIds != null && message.waitingPlayerIds.length) {
+                writer.uint32(/* id 6, wireType 2 =*/50).fork();
+                for (let i = 0; i < message.waitingPlayerIds.length; ++i)
+                    writer.int64(message.waitingPlayerIds[i]);
+                writer.ldelim();
+            }
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingOfferPush message, length delimited. Does not implicitly {@link proto.GoCountingOfferPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {proto.IGoCountingOfferPush} message GoCountingOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingOfferPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingOfferPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingOfferPush} GoCountingOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingOfferPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingOfferPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.requesterId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.deadStones && message.deadStones.length))
+                            message.deadStones = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.deadStones.push(reader.int32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.deadStones.push(reader.int32());
+                        break;
+                    }
+                case 4: {
+                        message.blackScore = reader.int32();
+                        break;
+                    }
+                case 5: {
+                        message.whiteScore = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        if (!(message.waitingPlayerIds && message.waitingPlayerIds.length))
+                            message.waitingPlayerIds = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.waitingPlayerIds.push(reader.int64());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.waitingPlayerIds.push(reader.int64());
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingOfferPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingOfferPush} GoCountingOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingOfferPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingOfferPush message.
+         * @function verify
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingOfferPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.requesterId != null && Object.hasOwnProperty.call(message, "requesterId"))
+                if (!$util.isInteger(message.requesterId) && !(message.requesterId && $util.isInteger(message.requesterId.low) && $util.isInteger(message.requesterId.high)))
+                    return "requesterId: integer|Long expected";
+            if (message.deadStones != null && Object.hasOwnProperty.call(message, "deadStones")) {
+                if (!Array.isArray(message.deadStones))
+                    return "deadStones: array expected";
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    if (!$util.isInteger(message.deadStones[i]))
+                        return "deadStones: integer[] expected";
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                if (!$util.isInteger(message.blackScore))
+                    return "blackScore: integer expected";
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                if (!$util.isInteger(message.whiteScore))
+                    return "whiteScore: integer expected";
+            if (message.waitingPlayerIds != null && Object.hasOwnProperty.call(message, "waitingPlayerIds")) {
+                if (!Array.isArray(message.waitingPlayerIds))
+                    return "waitingPlayerIds: array expected";
+                for (let i = 0; i < message.waitingPlayerIds.length; ++i)
+                    if (!$util.isInteger(message.waitingPlayerIds[i]) && !(message.waitingPlayerIds[i] && $util.isInteger(message.waitingPlayerIds[i].low) && $util.isInteger(message.waitingPlayerIds[i].high)))
+                        return "waitingPlayerIds: integer|Long[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingOfferPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingOfferPush} GoCountingOfferPush
+         */
+        GoCountingOfferPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingOfferPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoCountingOfferPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoCountingOfferPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.requesterId != null)
+                if ($util.Long)
+                    message.requesterId = $util.Long.fromValue(object.requesterId, false);
+                else if (typeof object.requesterId === "string")
+                    message.requesterId = parseInt(object.requesterId, 10);
+                else if (typeof object.requesterId === "number")
+                    message.requesterId = object.requesterId;
+                else if (typeof object.requesterId === "object")
+                    message.requesterId = new $util.LongBits(object.requesterId.low >>> 0, object.requesterId.high >>> 0).toNumber();
+            if (object.deadStones) {
+                if (!Array.isArray(object.deadStones))
+                    throw TypeError(".proto.GoCountingOfferPush.deadStones: array expected");
+                message.deadStones = [];
+                for (let i = 0; i < object.deadStones.length; ++i)
+                    message.deadStones[i] = object.deadStones[i] | 0;
+            }
+            if (object.blackScore != null)
+                message.blackScore = object.blackScore | 0;
+            if (object.whiteScore != null)
+                message.whiteScore = object.whiteScore | 0;
+            if (object.waitingPlayerIds) {
+                if (!Array.isArray(object.waitingPlayerIds))
+                    throw TypeError(".proto.GoCountingOfferPush.waitingPlayerIds: array expected");
+                message.waitingPlayerIds = [];
+                for (let i = 0; i < object.waitingPlayerIds.length; ++i)
+                    if ($util.Long)
+                        message.waitingPlayerIds[i] = $util.Long.fromValue(object.waitingPlayerIds[i], false);
+                    else if (typeof object.waitingPlayerIds[i] === "string")
+                        message.waitingPlayerIds[i] = parseInt(object.waitingPlayerIds[i], 10);
+                    else if (typeof object.waitingPlayerIds[i] === "number")
+                        message.waitingPlayerIds[i] = object.waitingPlayerIds[i];
+                    else if (typeof object.waitingPlayerIds[i] === "object")
+                        message.waitingPlayerIds[i] = new $util.LongBits(object.waitingPlayerIds[i].low >>> 0, object.waitingPlayerIds[i].high >>> 0).toNumber();
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoCountingOfferPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {proto.GoCountingOfferPush} message GoCountingOfferPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingOfferPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults) {
+                object.deadStones = [];
+                object.waitingPlayerIds = [];
+            }
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.requesterId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.requesterId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.blackScore = 0;
+                object.whiteScore = 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.requesterId != null && Object.hasOwnProperty.call(message, "requesterId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.requesterId = typeof message.requesterId === "number" ? BigInt(message.requesterId) : $util.Long.fromBits(message.requesterId.low >>> 0, message.requesterId.high >>> 0, false).toBigInt();
+                else if (typeof message.requesterId === "number")
+                    object.requesterId = options.longs === String ? String(message.requesterId) : message.requesterId;
+                else
+                    object.requesterId = options.longs === String ? $util.Long.prototype.toString.call(message.requesterId) : options.longs === Number ? new $util.LongBits(message.requesterId.low >>> 0, message.requesterId.high >>> 0).toNumber() : message.requesterId;
+            if (message.deadStones && message.deadStones.length) {
+                object.deadStones = [];
+                for (let j = 0; j < message.deadStones.length; ++j)
+                    object.deadStones[j] = message.deadStones[j];
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                object.blackScore = message.blackScore;
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                object.whiteScore = message.whiteScore;
+            if (message.waitingPlayerIds && message.waitingPlayerIds.length) {
+                object.waitingPlayerIds = [];
+                for (let j = 0; j < message.waitingPlayerIds.length; ++j)
+                    if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                        object.waitingPlayerIds[j] = typeof message.waitingPlayerIds[j] === "number" ? BigInt(message.waitingPlayerIds[j]) : $util.Long.fromBits(message.waitingPlayerIds[j].low >>> 0, message.waitingPlayerIds[j].high >>> 0, false).toBigInt();
+                    else if (typeof message.waitingPlayerIds[j] === "number")
+                        object.waitingPlayerIds[j] = options.longs === String ? String(message.waitingPlayerIds[j]) : message.waitingPlayerIds[j];
+                    else
+                        object.waitingPlayerIds[j] = options.longs === String ? $util.Long.prototype.toString.call(message.waitingPlayerIds[j]) : options.longs === Number ? new $util.LongBits(message.waitingPlayerIds[j].low >>> 0, message.waitingPlayerIds[j].high >>> 0).toNumber() : message.waitingPlayerIds[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this GoCountingOfferPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingOfferPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingOfferPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingOfferPush
+         * @function getTypeUrl
+         * @memberof proto.GoCountingOfferPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingOfferPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingOfferPush";
+        };
+
+        return GoCountingOfferPush;
+    })();
+
+    proto.GoCountingResultPush = (function() {
+
+        /**
+         * Properties of a GoCountingResultPush.
+         * @memberof proto
+         * @interface IGoCountingResultPush
+         * @property {number|Long|null} [roomId] GoCountingResultPush roomId
+         * @property {boolean|null} [accepted] GoCountingResultPush accepted
+         * @property {number|Long|null} [responderId] GoCountingResultPush responderId
+         * @property {proto.GoPieceColor|null} [nextTurn] GoCountingResultPush nextTurn
+         */
+
+        /**
+         * Constructs a new GoCountingResultPush.
+         * @memberof proto
+         * @classdesc Represents a GoCountingResultPush.
+         * @implements IGoCountingResultPush
+         * @constructor
+         * @param {proto.IGoCountingResultPush=} [properties] Properties to set
+         */
+        function GoCountingResultPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoCountingResultPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoCountingResultPush
+         * @instance
+         */
+        GoCountingResultPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoCountingResultPush accepted.
+         * @member {boolean} accepted
+         * @memberof proto.GoCountingResultPush
+         * @instance
+         */
+        GoCountingResultPush.prototype.accepted = false;
+
+        /**
+         * GoCountingResultPush responderId.
+         * @member {number|Long} responderId
+         * @memberof proto.GoCountingResultPush
+         * @instance
+         */
+        GoCountingResultPush.prototype.responderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoCountingResultPush nextTurn.
+         * @member {proto.GoPieceColor} nextTurn
+         * @memberof proto.GoCountingResultPush
+         * @instance
+         */
+        GoCountingResultPush.prototype.nextTurn = 0;
+
+        /**
+         * Creates a new GoCountingResultPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {proto.IGoCountingResultPush=} [properties] Properties to set
+         * @returns {proto.GoCountingResultPush} GoCountingResultPush instance
+         */
+        GoCountingResultPush.create = function create(properties) {
+            return new GoCountingResultPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoCountingResultPush message. Does not implicitly {@link proto.GoCountingResultPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {proto.IGoCountingResultPush} message GoCountingResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingResultPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.accepted);
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.responderId);
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.nextTurn);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoCountingResultPush message, length delimited. Does not implicitly {@link proto.GoCountingResultPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {proto.IGoCountingResultPush} message GoCountingResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoCountingResultPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoCountingResultPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoCountingResultPush} GoCountingResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingResultPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoCountingResultPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.accepted = reader.bool();
+                        break;
+                    }
+                case 3: {
+                        message.responderId = reader.int64();
+                        break;
+                    }
+                case 4: {
+                        message.nextTurn = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoCountingResultPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoCountingResultPush} GoCountingResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoCountingResultPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoCountingResultPush message.
+         * @function verify
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoCountingResultPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                if (typeof message.accepted !== "boolean")
+                    return "accepted: boolean expected";
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (!$util.isInteger(message.responderId) && !(message.responderId && $util.isInteger(message.responderId.low) && $util.isInteger(message.responderId.high)))
+                    return "responderId: integer|Long expected";
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                switch (message.nextTurn) {
+                default:
+                    return "nextTurn: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a GoCountingResultPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoCountingResultPush} GoCountingResultPush
+         */
+        GoCountingResultPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoCountingResultPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoCountingResultPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoCountingResultPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.accepted != null)
+                message.accepted = Boolean(object.accepted);
+            if (object.responderId != null)
+                if ($util.Long)
+                    message.responderId = $util.Long.fromValue(object.responderId, false);
+                else if (typeof object.responderId === "string")
+                    message.responderId = parseInt(object.responderId, 10);
+                else if (typeof object.responderId === "number")
+                    message.responderId = object.responderId;
+                else if (typeof object.responderId === "object")
+                    message.responderId = new $util.LongBits(object.responderId.low >>> 0, object.responderId.high >>> 0).toNumber();
+            switch (object.nextTurn) {
+            default:
+                if (typeof object.nextTurn === "number") {
+                    message.nextTurn = object.nextTurn;
+                    break;
+                }
+                break;
+            case "GoEmpty":
+            case 0:
+                message.nextTurn = 0;
+                break;
+            case "GoBlack":
+            case 1:
+                message.nextTurn = 1;
+                break;
+            case "GoWhite":
+            case 2:
+                message.nextTurn = 2;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoCountingResultPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {proto.GoCountingResultPush} message GoCountingResultPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoCountingResultPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.accepted = false;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.responderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.responderId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.nextTurn = options.enums === String ? "GoEmpty" : 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                object.accepted = message.accepted;
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.responderId = typeof message.responderId === "number" ? BigInt(message.responderId) : $util.Long.fromBits(message.responderId.low >>> 0, message.responderId.high >>> 0, false).toBigInt();
+                else if (typeof message.responderId === "number")
+                    object.responderId = options.longs === String ? String(message.responderId) : message.responderId;
+                else
+                    object.responderId = options.longs === String ? $util.Long.prototype.toString.call(message.responderId) : options.longs === Number ? new $util.LongBits(message.responderId.low >>> 0, message.responderId.high >>> 0).toNumber() : message.responderId;
+            if (message.nextTurn != null && Object.hasOwnProperty.call(message, "nextTurn"))
+                object.nextTurn = options.enums === String ? $root.proto.GoPieceColor[message.nextTurn] === undefined ? message.nextTurn : $root.proto.GoPieceColor[message.nextTurn] : message.nextTurn;
+            return object;
+        };
+
+        /**
+         * Converts this GoCountingResultPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoCountingResultPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoCountingResultPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoCountingResultPush
+         * @function getTypeUrl
+         * @memberof proto.GoCountingResultPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoCountingResultPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoCountingResultPush";
+        };
+
+        return GoCountingResultPush;
+    })();
+
+    proto.GoUndoOfferPush = (function() {
+
+        /**
+         * Properties of a GoUndoOfferPush.
+         * @memberof proto
+         * @interface IGoUndoOfferPush
+         * @property {number|Long|null} [roomId] GoUndoOfferPush roomId
+         * @property {number|Long|null} [fromPlayerId] GoUndoOfferPush fromPlayerId
+         * @property {string|null} [fromNickname] GoUndoOfferPush fromNickname
+         */
+
+        /**
+         * Constructs a new GoUndoOfferPush.
+         * @memberof proto
+         * @classdesc Represents a GoUndoOfferPush.
+         * @implements IGoUndoOfferPush
+         * @constructor
+         * @param {proto.IGoUndoOfferPush=} [properties] Properties to set
+         */
+        function GoUndoOfferPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoUndoOfferPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoUndoOfferPush
+         * @instance
+         */
+        GoUndoOfferPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoUndoOfferPush fromPlayerId.
+         * @member {number|Long} fromPlayerId
+         * @memberof proto.GoUndoOfferPush
+         * @instance
+         */
+        GoUndoOfferPush.prototype.fromPlayerId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoUndoOfferPush fromNickname.
+         * @member {string} fromNickname
+         * @memberof proto.GoUndoOfferPush
+         * @instance
+         */
+        GoUndoOfferPush.prototype.fromNickname = "";
+
+        /**
+         * Creates a new GoUndoOfferPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {proto.IGoUndoOfferPush=} [properties] Properties to set
+         * @returns {proto.GoUndoOfferPush} GoUndoOfferPush instance
+         */
+        GoUndoOfferPush.create = function create(properties) {
+            return new GoUndoOfferPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoOfferPush message. Does not implicitly {@link proto.GoUndoOfferPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {proto.IGoUndoOfferPush} message GoUndoOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoOfferPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int64(message.fromPlayerId);
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                writer.uint32(/* id 3, wireType 2 =*/26).string(message.fromNickname);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoOfferPush message, length delimited. Does not implicitly {@link proto.GoUndoOfferPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {proto.IGoUndoOfferPush} message GoUndoOfferPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoOfferPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoOfferPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoOfferPush} GoUndoOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoOfferPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoOfferPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.fromPlayerId = reader.int64();
+                        break;
+                    }
+                case 3: {
+                        message.fromNickname = reader.string();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoOfferPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoOfferPush} GoUndoOfferPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoOfferPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoOfferPush message.
+         * @function verify
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoOfferPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                if (!$util.isInteger(message.fromPlayerId) && !(message.fromPlayerId && $util.isInteger(message.fromPlayerId.low) && $util.isInteger(message.fromPlayerId.high)))
+                    return "fromPlayerId: integer|Long expected";
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                if (!$util.isString(message.fromNickname))
+                    return "fromNickname: string expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoOfferPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoOfferPush} GoUndoOfferPush
+         */
+        GoUndoOfferPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoOfferPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoUndoOfferPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoUndoOfferPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.fromPlayerId != null)
+                if ($util.Long)
+                    message.fromPlayerId = $util.Long.fromValue(object.fromPlayerId, false);
+                else if (typeof object.fromPlayerId === "string")
+                    message.fromPlayerId = parseInt(object.fromPlayerId, 10);
+                else if (typeof object.fromPlayerId === "number")
+                    message.fromPlayerId = object.fromPlayerId;
+                else if (typeof object.fromPlayerId === "object")
+                    message.fromPlayerId = new $util.LongBits(object.fromPlayerId.low >>> 0, object.fromPlayerId.high >>> 0).toNumber();
+            if (object.fromNickname != null)
+                message.fromNickname = String(object.fromNickname);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoUndoOfferPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {proto.GoUndoOfferPush} message GoUndoOfferPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoOfferPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.fromPlayerId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.fromPlayerId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.fromNickname = "";
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.fromPlayerId = typeof message.fromPlayerId === "number" ? BigInt(message.fromPlayerId) : $util.Long.fromBits(message.fromPlayerId.low >>> 0, message.fromPlayerId.high >>> 0, false).toBigInt();
+                else if (typeof message.fromPlayerId === "number")
+                    object.fromPlayerId = options.longs === String ? String(message.fromPlayerId) : message.fromPlayerId;
+                else
+                    object.fromPlayerId = options.longs === String ? $util.Long.prototype.toString.call(message.fromPlayerId) : options.longs === Number ? new $util.LongBits(message.fromPlayerId.low >>> 0, message.fromPlayerId.high >>> 0).toNumber() : message.fromPlayerId;
+            if (message.fromNickname != null && Object.hasOwnProperty.call(message, "fromNickname"))
+                object.fromNickname = message.fromNickname;
+            return object;
+        };
+
+        /**
+         * Converts this GoUndoOfferPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoOfferPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoOfferPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoOfferPush
+         * @function getTypeUrl
+         * @memberof proto.GoUndoOfferPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoOfferPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoOfferPush";
+        };
+
+        return GoUndoOfferPush;
+    })();
+
+    proto.GoUndoResultPush = (function() {
+
+        /**
+         * Properties of a GoUndoResultPush.
+         * @memberof proto
+         * @interface IGoUndoResultPush
+         * @property {number|Long|null} [roomId] GoUndoResultPush roomId
+         * @property {boolean|null} [accepted] GoUndoResultPush accepted
+         * @property {number|Long|null} [responderId] GoUndoResultPush responderId
+         */
+
+        /**
+         * Constructs a new GoUndoResultPush.
+         * @memberof proto
+         * @classdesc Represents a GoUndoResultPush.
+         * @implements IGoUndoResultPush
+         * @constructor
+         * @param {proto.IGoUndoResultPush=} [properties] Properties to set
+         */
+        function GoUndoResultPush(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoUndoResultPush roomId.
+         * @member {number|Long} roomId
+         * @memberof proto.GoUndoResultPush
+         * @instance
+         */
+        GoUndoResultPush.prototype.roomId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * GoUndoResultPush accepted.
+         * @member {boolean} accepted
+         * @memberof proto.GoUndoResultPush
+         * @instance
+         */
+        GoUndoResultPush.prototype.accepted = false;
+
+        /**
+         * GoUndoResultPush responderId.
+         * @member {number|Long} responderId
+         * @memberof proto.GoUndoResultPush
+         * @instance
+         */
+        GoUndoResultPush.prototype.responderId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * Creates a new GoUndoResultPush instance using the specified properties.
+         * @function create
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {proto.IGoUndoResultPush=} [properties] Properties to set
+         * @returns {proto.GoUndoResultPush} GoUndoResultPush instance
+         */
+        GoUndoResultPush.create = function create(properties) {
+            return new GoUndoResultPush(properties);
+        };
+
+        /**
+         * Encodes the specified GoUndoResultPush message. Does not implicitly {@link proto.GoUndoResultPush.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {proto.IGoUndoResultPush} message GoUndoResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoResultPush.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.roomId);
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.accepted);
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.responderId);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoUndoResultPush message, length delimited. Does not implicitly {@link proto.GoUndoResultPush.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {proto.IGoUndoResultPush} message GoUndoResultPush message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoUndoResultPush.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoUndoResultPush message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoUndoResultPush} GoUndoResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoResultPush.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoUndoResultPush();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.roomId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.accepted = reader.bool();
+                        break;
+                    }
+                case 3: {
+                        message.responderId = reader.int64();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoUndoResultPush message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoUndoResultPush} GoUndoResultPush
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoUndoResultPush.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoUndoResultPush message.
+         * @function verify
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoUndoResultPush.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (!$util.isInteger(message.roomId) && !(message.roomId && $util.isInteger(message.roomId.low) && $util.isInteger(message.roomId.high)))
+                    return "roomId: integer|Long expected";
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                if (typeof message.accepted !== "boolean")
+                    return "accepted: boolean expected";
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (!$util.isInteger(message.responderId) && !(message.responderId && $util.isInteger(message.responderId.low) && $util.isInteger(message.responderId.high)))
+                    return "responderId: integer|Long expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoUndoResultPush message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoUndoResultPush} GoUndoResultPush
+         */
+        GoUndoResultPush.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoUndoResultPush)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoUndoResultPush: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoUndoResultPush();
+            if (object.roomId != null)
+                if ($util.Long)
+                    message.roomId = $util.Long.fromValue(object.roomId, false);
+                else if (typeof object.roomId === "string")
+                    message.roomId = parseInt(object.roomId, 10);
+                else if (typeof object.roomId === "number")
+                    message.roomId = object.roomId;
+                else if (typeof object.roomId === "object")
+                    message.roomId = new $util.LongBits(object.roomId.low >>> 0, object.roomId.high >>> 0).toNumber();
+            if (object.accepted != null)
+                message.accepted = Boolean(object.accepted);
+            if (object.responderId != null)
+                if ($util.Long)
+                    message.responderId = $util.Long.fromValue(object.responderId, false);
+                else if (typeof object.responderId === "string")
+                    message.responderId = parseInt(object.responderId, 10);
+                else if (typeof object.responderId === "number")
+                    message.responderId = object.responderId;
+                else if (typeof object.responderId === "object")
+                    message.responderId = new $util.LongBits(object.responderId.low >>> 0, object.responderId.high >>> 0).toNumber();
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoUndoResultPush message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {proto.GoUndoResultPush} message GoUndoResultPush
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoUndoResultPush.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.roomId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.roomId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.accepted = false;
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.responderId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.responderId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+            }
+            if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.roomId = typeof message.roomId === "number" ? BigInt(message.roomId) : $util.Long.fromBits(message.roomId.low >>> 0, message.roomId.high >>> 0, false).toBigInt();
+                else if (typeof message.roomId === "number")
+                    object.roomId = options.longs === String ? String(message.roomId) : message.roomId;
+                else
+                    object.roomId = options.longs === String ? $util.Long.prototype.toString.call(message.roomId) : options.longs === Number ? new $util.LongBits(message.roomId.low >>> 0, message.roomId.high >>> 0).toNumber() : message.roomId;
+            if (message.accepted != null && Object.hasOwnProperty.call(message, "accepted"))
+                object.accepted = message.accepted;
+            if (message.responderId != null && Object.hasOwnProperty.call(message, "responderId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.responderId = typeof message.responderId === "number" ? BigInt(message.responderId) : $util.Long.fromBits(message.responderId.low >>> 0, message.responderId.high >>> 0, false).toBigInt();
+                else if (typeof message.responderId === "number")
+                    object.responderId = options.longs === String ? String(message.responderId) : message.responderId;
+                else
+                    object.responderId = options.longs === String ? $util.Long.prototype.toString.call(message.responderId) : options.longs === Number ? new $util.LongBits(message.responderId.low >>> 0, message.responderId.high >>> 0).toNumber() : message.responderId;
+            return object;
+        };
+
+        /**
+         * Converts this GoUndoResultPush to JSON.
+         * @function toJSON
+         * @memberof proto.GoUndoResultPush
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoUndoResultPush.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoUndoResultPush
+         * @function getTypeUrl
+         * @memberof proto.GoUndoResultPush
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoUndoResultPush.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoUndoResultPush";
+        };
+
+        return GoUndoResultPush;
+    })();
+
     proto.GoFinishPush = (function() {
 
         /**
@@ -117008,6 +125994,7 @@ export const proto = $root.proto = (() => {
          * @property {number|null} [blackScore] GoFinishPush blackScore
          * @property {number|null} [whiteScore] GoFinishPush whiteScore
          * @property {Array.<proto.IGoPlayerSettle>|null} [settles] GoFinishPush settles
+         * @property {Array.<number>|null} [deadStones] GoFinishPush deadStones
          */
 
         /**
@@ -117020,6 +126007,7 @@ export const proto = $root.proto = (() => {
          */
         function GoFinishPush(properties) {
             this.settles = [];
+            this.deadStones = [];
             if (properties)
                 for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
                     if (properties[keys[i]] != null && keys[i] !== "__proto__")
@@ -117083,6 +126071,14 @@ export const proto = $root.proto = (() => {
         GoFinishPush.prototype.settles = $util.emptyArray;
 
         /**
+         * GoFinishPush deadStones.
+         * @member {Array.<number>} deadStones
+         * @memberof proto.GoFinishPush
+         * @instance
+         */
+        GoFinishPush.prototype.deadStones = $util.emptyArray;
+
+        /**
          * Creates a new GoFinishPush instance using the specified properties.
          * @function create
          * @memberof proto.GoFinishPush
@@ -117125,6 +126121,12 @@ export const proto = $root.proto = (() => {
             if (message.settles != null && message.settles.length)
                 for (let i = 0; i < message.settles.length; ++i)
                     $root.proto.GoPlayerSettle.encode(message.settles[i], writer.uint32(/* id 7, wireType 2 =*/58).fork(), q + 1).ldelim();
+            if (message.deadStones != null && message.deadStones.length) {
+                writer.uint32(/* id 8, wireType 2 =*/66).fork();
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    writer.int32(message.deadStones[i]);
+                writer.ldelim();
+            }
             return writer;
         };
 
@@ -117203,6 +126205,23 @@ export const proto = $root.proto = (() => {
                         if (!(message.settles && message.settles.length))
                             message.settles = [];
                         message.settles.push($root.proto.GoPlayerSettle.decode(reader, reader.uint32(), undefined, long + 1));
+                        break;
+                    }
+                case 8: {
+                        if (!(message.deadStones && message.deadStones.length))
+                            message.deadStones = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.deadStones.push(reader.int32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.deadStones.push(reader.int32());
                         break;
                     }
                 default:
@@ -117288,6 +126307,13 @@ export const proto = $root.proto = (() => {
                     if (error)
                         return "settles." + error;
                 }
+            }
+            if (message.deadStones != null && Object.hasOwnProperty.call(message, "deadStones")) {
+                if (!Array.isArray(message.deadStones))
+                    return "deadStones: array expected";
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    if (!$util.isInteger(message.deadStones[i]))
+                        return "deadStones: integer[] expected";
             }
             return null;
         };
@@ -117386,6 +126412,13 @@ export const proto = $root.proto = (() => {
                     message.settles[i] = $root.proto.GoPlayerSettle.fromObject(object.settles[i], long + 1);
                 }
             }
+            if (object.deadStones) {
+                if (!Array.isArray(object.deadStones))
+                    throw TypeError(".proto.GoFinishPush.deadStones: array expected");
+                message.deadStones = [];
+                for (let i = 0; i < object.deadStones.length; ++i)
+                    message.deadStones[i] = object.deadStones[i] | 0;
+            }
             return message;
         };
 
@@ -117406,8 +126439,10 @@ export const proto = $root.proto = (() => {
             if (q > $util.recursionLimit)
                 throw Error("max depth exceeded");
             let object = {};
-            if (options.arrays || options.defaults)
+            if (options.arrays || options.defaults) {
                 object.settles = [];
+                object.deadStones = [];
+            }
             if (options.defaults) {
                 if ($util.Long) {
                     let long = new $util.Long(0, 0, false);
@@ -117450,6 +126485,11 @@ export const proto = $root.proto = (() => {
                 object.settles = [];
                 for (let j = 0; j < message.settles.length; ++j)
                     object.settles[j] = $root.proto.GoPlayerSettle.toObject(message.settles[j], options, q + 1);
+            }
+            if (message.deadStones && message.deadStones.length) {
+                object.deadStones = [];
+                for (let j = 0; j < message.deadStones.length; ++j)
+                    object.deadStones[j] = message.deadStones[j];
             }
             return object;
         };
@@ -119177,6 +128217,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -119957,6 +129003,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -120610,6 +129680,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -121387,6 +130463,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -122082,6 +131182,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -122856,6 +131962,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -123467,6 +132597,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -124241,6 +133377,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -124852,6 +134012,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -125626,6 +134792,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -126275,6 +135465,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -127049,6 +136245,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -127679,6 +136899,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -128462,6 +137688,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -129178,6 +138428,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -129963,6 +139219,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.replayId != null)
@@ -135758,6 +145038,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -136537,6 +145823,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -137214,6 +146524,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.guilds != null && Object.hasOwnProperty.call(message, "guilds")) {
@@ -137997,6 +147313,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.guilds) {
                 if (!Array.isArray(object.guilds))
@@ -138725,6 +148065,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -139504,6 +148850,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -140208,6 +149578,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.joinedImmediately != null && Object.hasOwnProperty.call(message, "joinedImmediately"))
@@ -140990,6 +150366,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.joinedImmediately != null)
                 message.joinedImmediately = Boolean(object.joinedImmediately);
@@ -141693,6 +151093,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -142467,6 +151873,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -143132,6 +152562,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -143906,6 +153342,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -144517,6 +153977,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -145291,6 +154757,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -145940,6 +155430,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -146714,6 +156210,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -147363,6 +156883,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -148137,6 +157663,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -148855,6 +158405,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -149629,6 +159185,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -150294,6 +159874,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -151068,6 +160654,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -151679,6 +161289,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -152452,6 +162068,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             return message;
@@ -155330,6 +164970,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -156115,6 +165761,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.items) {
@@ -156922,6 +166592,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -157719,6 +167395,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.itemId != null)
@@ -160923,6 +170623,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.player != null && Object.hasOwnProperty.call(message, "player")) {
@@ -161708,6 +171414,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.player != null) {
                 if (!$util.isObject(object.player))
@@ -162423,6 +172153,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.message != null && Object.hasOwnProperty.call(message, "message"))
@@ -163199,6 +172935,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.message != null)
@@ -165126,6 +174886,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mails != null && Object.hasOwnProperty.call(message, "mails")) {
@@ -165918,6 +175684,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.mails) {
                 if (!Array.isArray(object.mails))
@@ -166631,6 +176421,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -167410,6 +177206,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -168123,6 +177943,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -168902,6 +178728,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -169615,6 +179465,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -170394,6 +180250,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -171165,6 +181045,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.claimedMailIds != null && Object.hasOwnProperty.call(message, "claimedMailIds")) {
@@ -171964,6 +181850,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.claimedMailIds) {
                 if (!Array.isArray(object.claimedMailIds))
@@ -172747,6 +182657,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.deletedMailIds != null && Object.hasOwnProperty.call(message, "deletedMailIds")) {
@@ -173527,6 +183443,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.deletedMailIds) {
@@ -175962,6 +185902,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -176745,6 +186691,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -177456,6 +187426,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -178239,6 +188215,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -178882,6 +188882,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -179656,6 +189662,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -180305,6 +190335,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -181079,6 +191115,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -181752,6 +191812,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -182526,6 +192592,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -183137,6 +193227,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -183911,6 +194007,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -184560,6 +194680,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -185334,6 +195460,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -185945,6 +196095,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -186719,6 +196875,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -187330,6 +197510,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -188104,6 +198290,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -188768,6 +198978,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -189545,6 +199761,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -190181,6 +200421,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -190964,6 +201210,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -191729,6 +201999,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -192531,6 +202807,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.replayId != null)
@@ -202834,6 +213134,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.modes != null && Object.hasOwnProperty.call(message, "modes")) {
@@ -203623,6 +213929,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.modes) {
                 if (!Array.isArray(object.modes))
@@ -204344,6 +214674,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -205121,6 +215457,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -205769,6 +216129,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
@@ -206546,6 +216912,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.queueSize != null)
                 message.queueSize = object.queueSize | 0;
@@ -207163,6 +217553,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -207937,6 +218333,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -208630,6 +219050,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -209409,6 +219835,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -210083,6 +220533,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -210857,6 +221313,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -211537,6 +222017,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -212316,6 +222802,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -212936,6 +223446,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -213710,6 +224226,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -214359,6 +224899,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -215133,6 +225679,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -215903,6 +226473,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -216677,6 +227253,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -217303,6 +227903,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -218080,6 +228686,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -218821,6 +229451,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -219595,6 +230231,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -220268,6 +230928,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -221042,6 +231708,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -221712,6 +232402,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -222486,6 +233182,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -223159,6 +233879,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -223933,6 +234659,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -224670,6 +235420,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.currentServerFrame != null && Object.hasOwnProperty.call(message, "currentServerFrame"))
@@ -225462,6 +236218,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.currentServerFrame != null)
                 message.currentServerFrame = object.currentServerFrame | 0;
@@ -226144,6 +236924,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -226917,6 +237703,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             return message;
@@ -227716,6 +238526,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             return null;
@@ -228490,6 +239306,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             return message;
         };
@@ -229120,6 +239960,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.replays != null && Object.hasOwnProperty.call(message, "replays")) {
@@ -229902,6 +240748,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.replays) {
@@ -230743,6 +241613,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.matchInit != null && Object.hasOwnProperty.call(message, "matchInit")) {
@@ -231568,6 +242444,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.matchInit != null) {
@@ -243376,6 +254276,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.rankType != null && Object.hasOwnProperty.call(message, "rankType"))
@@ -244177,6 +255083,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             switch (object.rankType) {
@@ -245255,6 +256185,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -246033,6 +256969,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.shelf != null) {
@@ -246861,6 +257821,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -247648,6 +258614,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.shelf != null) {
@@ -249324,6 +260314,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.city != null && Object.hasOwnProperty.call(message, "city")) {
@@ -250103,6 +261099,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.city != null) {
                 if (!$util.isObject(object.city))
@@ -250836,6 +261856,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.gainedFood != null && Object.hasOwnProperty.call(message, "gainedFood"))
@@ -251627,6 +262653,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.gainedFood != null)
                 if ($util.Long)
@@ -252399,6 +263449,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -253183,6 +264239,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -253926,6 +265006,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
@@ -254708,6 +265794,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.finished != null)
                 message.finished = Boolean(object.finished);
@@ -255401,6 +266511,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -256185,6 +267301,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -256905,6 +268045,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -257689,6 +268835,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -258435,6 +269605,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -259219,6 +270395,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -259939,6 +271139,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -260723,6 +271929,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -261419,6 +272649,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -262203,6 +273439,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -262923,6 +274183,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -263707,6 +274973,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -264397,6 +275687,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.presets != null && Object.hasOwnProperty.call(message, "presets")) {
@@ -265179,6 +276475,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.presets) {
@@ -270246,6 +281566,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -271029,6 +282355,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -271734,6 +283084,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.helpedCount != null && Object.hasOwnProperty.call(message, "helpedCount"))
@@ -272511,6 +283867,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.helpedCount != null)
                 message.helpedCount = object.helpedCount | 0;
@@ -273274,6 +284654,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.guildTechLevels != null && Object.hasOwnProperty.call(message, "guildTechLevels")) {
@@ -274069,6 +285455,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.guildTechLevels) {
@@ -274913,6 +286323,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.objId != null && Object.hasOwnProperty.call(message, "objId"))
@@ -275690,6 +287106,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.objId != null)
                 if ($util.Long)
@@ -276342,6 +287782,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.rallies != null && Object.hasOwnProperty.call(message, "rallies")) {
@@ -277124,6 +288570,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.rallies) {
@@ -278059,6 +289529,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -278837,6 +290313,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.rally != null) {
@@ -279655,6 +291155,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -280434,6 +291940,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.rally != null) {
                 if (!$util.isObject(object.rally))
@@ -281201,6 +292731,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -282001,6 +293537,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.mapId != null)
@@ -282833,6 +294393,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.currentSectorId != null && Object.hasOwnProperty.call(message, "currentSectorId"))
@@ -283637,6 +295203,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.currentSectorId != null)
                 message.currentSectorId = object.currentSectorId | 0;
@@ -284431,6 +296021,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.newSectorId != null && Object.hasOwnProperty.call(message, "newSectorId"))
@@ -285217,6 +296813,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.newSectorId != null)
                 message.newSectorId = object.newSectorId | 0;
@@ -285988,6 +297608,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.seasonId != null && Object.hasOwnProperty.call(message, "seasonId"))
@@ -286795,6 +298421,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.seasonId != null)
                 message.seasonId = object.seasonId | 0;
@@ -287557,6 +299207,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.kvkMapId != null && Object.hasOwnProperty.call(message, "kvkMapId"))
@@ -288340,6 +299996,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.kvkMapId != null)
                 message.kvkMapId = object.kvkMapId | 0;
@@ -289012,6 +300692,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.homeMapId != null && Object.hasOwnProperty.call(message, "homeMapId"))
@@ -289794,6 +301480,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.homeMapId != null)
@@ -293862,6 +305572,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -294639,6 +306355,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.mapId != null)
                 message.mapId = object.mapId | 0;
@@ -295349,6 +307089,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.detail != null && Object.hasOwnProperty.call(message, "detail")) {
@@ -296127,6 +307873,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.detail != null) {
@@ -296919,6 +308689,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.found != null && Object.hasOwnProperty.call(message, "found"))
@@ -297700,6 +309476,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.found != null)
@@ -298845,6 +310645,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -299623,6 +311429,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.troop != null) {
@@ -300461,6 +312291,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -301240,6 +313076,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -301953,6 +313813,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -302732,6 +314598,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -303421,6 +315311,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -304200,6 +316096,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -304936,6 +316856,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -305715,6 +317641,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -306450,6 +318400,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.newX != null && Object.hasOwnProperty.call(message, "newX"))
@@ -307230,6 +319186,30 @@ export const proto = $root.proto = (() => {
             case 2311:
                 message.code = 2311;
                 break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
             }
             if (object.newX != null)
                 message.newX = object.newX | 0;
@@ -307905,6 +319885,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.shieldEndTimeMs != null && Object.hasOwnProperty.call(message, "shieldEndTimeMs"))
@@ -308681,6 +320667,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.shieldEndTimeMs != null)
@@ -309511,6 +321521,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.bookmarks != null && Object.hasOwnProperty.call(message, "bookmarks")) {
@@ -310293,6 +322309,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.bookmarks) {
@@ -319464,6 +331504,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.pages != null && Object.hasOwnProperty.call(message, "pages")) {
@@ -320246,6 +332292,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.pages) {
@@ -321070,6 +333140,12 @@ export const proto = $root.proto = (() => {
                 case 2309:
                 case 2310:
                 case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -321855,6 +333931,30 @@ export const proto = $root.proto = (() => {
             case "GoDrawNoPending":
             case 2311:
                 message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
                 break;
             }
             if (object.addedBeans != null)
