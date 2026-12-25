@@ -1629,7 +1629,8 @@ export namespace proto {
         GoCountingTooEarly = 2314,
         GoUndoUnavailable = 2315,
         GoUndoAlreadyPending = 2316,
-        GoUndoNoPending = 2317
+        GoUndoNoPending = 2317,
+        GoReplayUnavailable = 2318
     }
 
     /** Properties of an AuctionListReq. */
@@ -8567,6 +8568,10 @@ export namespace proto {
         MsgGoUndoResp = 2322,
         MsgGoUndoRespondReq = 2323,
         MsgGoUndoRespondResp = 2324,
+        MsgGoReplayListReq = 2325,
+        MsgGoReplayListResp = 2326,
+        MsgGoReplayPlayReq = 2327,
+        MsgGoReplayPlayResp = 2328,
         MsgGoMatchSuccessPush = 2350,
         MsgGoRoomSnapshotPush = 2352,
         MsgGoMovePush = 2354,
@@ -22408,6 +22413,418 @@ export namespace proto {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a GoReplayListReq. */
+    interface IGoReplayListReq {
+    }
+
+    /** Represents a GoReplayListReq. */
+    class GoReplayListReq implements IGoReplayListReq {
+
+        /**
+         * Constructs a new GoReplayListReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplayListReq);
+
+        /**
+         * Creates a new GoReplayListReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplayListReq instance
+         */
+        public static create(properties?: proto.IGoReplayListReq): proto.GoReplayListReq;
+
+        /**
+         * Encodes the specified GoReplayListReq message. Does not implicitly {@link proto.GoReplayListReq.verify|verify} messages.
+         * @param message GoReplayListReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplayListReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplayListReq message, length delimited. Does not implicitly {@link proto.GoReplayListReq.verify|verify} messages.
+         * @param message GoReplayListReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplayListReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplayListReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplayListReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplayListReq;
+
+        /**
+         * Decodes a GoReplayListReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplayListReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplayListReq;
+
+        /**
+         * Verifies a GoReplayListReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplayListReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplayListReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplayListReq;
+
+        /**
+         * Creates a plain object from a GoReplayListReq message. Also converts values to other types if specified.
+         * @param message GoReplayListReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplayListReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplayListReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplayListReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoReplayListResp. */
+    interface IGoReplayListResp {
+
+        /** GoReplayListResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** GoReplayListResp games */
+        games?: (proto.IGoReplaySummary[]|null);
+    }
+
+    /** Represents a GoReplayListResp. */
+    class GoReplayListResp implements IGoReplayListResp {
+
+        /**
+         * Constructs a new GoReplayListResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplayListResp);
+
+        /** GoReplayListResp code. */
+        public code: proto.ErrorCode;
+
+        /** GoReplayListResp games. */
+        public games: proto.IGoReplaySummary[];
+
+        /**
+         * Creates a new GoReplayListResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplayListResp instance
+         */
+        public static create(properties?: proto.IGoReplayListResp): proto.GoReplayListResp;
+
+        /**
+         * Encodes the specified GoReplayListResp message. Does not implicitly {@link proto.GoReplayListResp.verify|verify} messages.
+         * @param message GoReplayListResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplayListResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplayListResp message, length delimited. Does not implicitly {@link proto.GoReplayListResp.verify|verify} messages.
+         * @param message GoReplayListResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplayListResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplayListResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplayListResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplayListResp;
+
+        /**
+         * Decodes a GoReplayListResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplayListResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplayListResp;
+
+        /**
+         * Verifies a GoReplayListResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplayListResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplayListResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplayListResp;
+
+        /**
+         * Creates a plain object from a GoReplayListResp message. Also converts values to other types if specified.
+         * @param message GoReplayListResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplayListResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplayListResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplayListResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoReplayPlayReq. */
+    interface IGoReplayPlayReq {
+
+        /** GoReplayPlayReq replayId */
+        replayId?: (number|Long|null);
+    }
+
+    /** Represents a GoReplayPlayReq. */
+    class GoReplayPlayReq implements IGoReplayPlayReq {
+
+        /**
+         * Constructs a new GoReplayPlayReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplayPlayReq);
+
+        /** GoReplayPlayReq replayId. */
+        public replayId: (number|Long);
+
+        /**
+         * Creates a new GoReplayPlayReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplayPlayReq instance
+         */
+        public static create(properties?: proto.IGoReplayPlayReq): proto.GoReplayPlayReq;
+
+        /**
+         * Encodes the specified GoReplayPlayReq message. Does not implicitly {@link proto.GoReplayPlayReq.verify|verify} messages.
+         * @param message GoReplayPlayReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplayPlayReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplayPlayReq message, length delimited. Does not implicitly {@link proto.GoReplayPlayReq.verify|verify} messages.
+         * @param message GoReplayPlayReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplayPlayReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplayPlayReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplayPlayReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplayPlayReq;
+
+        /**
+         * Decodes a GoReplayPlayReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplayPlayReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplayPlayReq;
+
+        /**
+         * Verifies a GoReplayPlayReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplayPlayReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplayPlayReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplayPlayReq;
+
+        /**
+         * Creates a plain object from a GoReplayPlayReq message. Also converts values to other types if specified.
+         * @param message GoReplayPlayReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplayPlayReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplayPlayReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplayPlayReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoReplayPlayResp. */
+    interface IGoReplayPlayResp {
+
+        /** GoReplayPlayResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** GoReplayPlayResp replayId */
+        replayId?: (number|Long|null);
+
+        /** GoReplayPlayResp boardSize */
+        boardSize?: (number|null);
+
+        /** GoReplayPlayResp moves */
+        moves?: (proto.IGoMoveRecord[]|null);
+
+        /** GoReplayPlayResp deadStones */
+        deadStones?: (number[]|null);
+    }
+
+    /** Represents a GoReplayPlayResp. */
+    class GoReplayPlayResp implements IGoReplayPlayResp {
+
+        /**
+         * Constructs a new GoReplayPlayResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplayPlayResp);
+
+        /** GoReplayPlayResp code. */
+        public code: proto.ErrorCode;
+
+        /** GoReplayPlayResp replayId. */
+        public replayId: (number|Long);
+
+        /** GoReplayPlayResp boardSize. */
+        public boardSize: number;
+
+        /** GoReplayPlayResp moves. */
+        public moves: proto.IGoMoveRecord[];
+
+        /** GoReplayPlayResp deadStones. */
+        public deadStones: number[];
+
+        /**
+         * Creates a new GoReplayPlayResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplayPlayResp instance
+         */
+        public static create(properties?: proto.IGoReplayPlayResp): proto.GoReplayPlayResp;
+
+        /**
+         * Encodes the specified GoReplayPlayResp message. Does not implicitly {@link proto.GoReplayPlayResp.verify|verify} messages.
+         * @param message GoReplayPlayResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplayPlayResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplayPlayResp message, length delimited. Does not implicitly {@link proto.GoReplayPlayResp.verify|verify} messages.
+         * @param message GoReplayPlayResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplayPlayResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplayPlayResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplayPlayResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplayPlayResp;
+
+        /**
+         * Decodes a GoReplayPlayResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplayPlayResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplayPlayResp;
+
+        /**
+         * Verifies a GoReplayPlayResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplayPlayResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplayPlayResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplayPlayResp;
+
+        /**
+         * Creates a plain object from a GoReplayPlayResp message. Also converts values to other types if specified.
+         * @param message GoReplayPlayResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplayPlayResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplayPlayResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplayPlayResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** Properties of a GoMatchSuccessPush. */
     interface IGoMatchSuccessPush {
 
@@ -24014,6 +24431,266 @@ export namespace proto {
 
         /**
          * Gets the default type url for GoMoveRecord
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoReplaySummary. */
+    interface IGoReplaySummary {
+
+        /** GoReplaySummary replayId */
+        replayId?: (number|Long|null);
+
+        /** GoReplaySummary boardSize */
+        boardSize?: (number|null);
+
+        /** GoReplaySummary endedAt */
+        endedAt?: (number|Long|null);
+
+        /** GoReplaySummary expiresAt */
+        expiresAt?: (number|Long|null);
+
+        /** GoReplaySummary moveCount */
+        moveCount?: (number|null);
+
+        /** GoReplaySummary reason */
+        reason?: (proto.GoFinishReason|null);
+
+        /** GoReplaySummary winnerColor */
+        winnerColor?: (proto.GoPieceColor|null);
+
+        /** GoReplaySummary blackScore */
+        blackScore?: (number|null);
+
+        /** GoReplaySummary whiteScore */
+        whiteScore?: (number|null);
+
+        /** GoReplaySummary players */
+        players?: (proto.IGoReplaySeat[]|null);
+    }
+
+    /** Represents a GoReplaySummary. */
+    class GoReplaySummary implements IGoReplaySummary {
+
+        /**
+         * Constructs a new GoReplaySummary.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplaySummary);
+
+        /** GoReplaySummary replayId. */
+        public replayId: (number|Long);
+
+        /** GoReplaySummary boardSize. */
+        public boardSize: number;
+
+        /** GoReplaySummary endedAt. */
+        public endedAt: (number|Long);
+
+        /** GoReplaySummary expiresAt. */
+        public expiresAt: (number|Long);
+
+        /** GoReplaySummary moveCount. */
+        public moveCount: number;
+
+        /** GoReplaySummary reason. */
+        public reason: proto.GoFinishReason;
+
+        /** GoReplaySummary winnerColor. */
+        public winnerColor: proto.GoPieceColor;
+
+        /** GoReplaySummary blackScore. */
+        public blackScore: number;
+
+        /** GoReplaySummary whiteScore. */
+        public whiteScore: number;
+
+        /** GoReplaySummary players. */
+        public players: proto.IGoReplaySeat[];
+
+        /**
+         * Creates a new GoReplaySummary instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplaySummary instance
+         */
+        public static create(properties?: proto.IGoReplaySummary): proto.GoReplaySummary;
+
+        /**
+         * Encodes the specified GoReplaySummary message. Does not implicitly {@link proto.GoReplaySummary.verify|verify} messages.
+         * @param message GoReplaySummary message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplaySummary, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplaySummary message, length delimited. Does not implicitly {@link proto.GoReplaySummary.verify|verify} messages.
+         * @param message GoReplaySummary message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplaySummary, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplaySummary message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplaySummary
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplaySummary;
+
+        /**
+         * Decodes a GoReplaySummary message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplaySummary
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplaySummary;
+
+        /**
+         * Verifies a GoReplaySummary message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplaySummary message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplaySummary
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplaySummary;
+
+        /**
+         * Creates a plain object from a GoReplaySummary message. Also converts values to other types if specified.
+         * @param message GoReplaySummary
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplaySummary, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplaySummary to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplaySummary
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoReplaySeat. */
+    interface IGoReplaySeat {
+
+        /** GoReplaySeat playerId */
+        playerId?: (number|Long|null);
+
+        /** GoReplaySeat nickname */
+        nickname?: (string|null);
+
+        /** GoReplaySeat color */
+        color?: (proto.GoPieceColor|null);
+    }
+
+    /** Represents a GoReplaySeat. */
+    class GoReplaySeat implements IGoReplaySeat {
+
+        /**
+         * Constructs a new GoReplaySeat.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoReplaySeat);
+
+        /** GoReplaySeat playerId. */
+        public playerId: (number|Long);
+
+        /** GoReplaySeat nickname. */
+        public nickname: string;
+
+        /** GoReplaySeat color. */
+        public color: proto.GoPieceColor;
+
+        /**
+         * Creates a new GoReplaySeat instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoReplaySeat instance
+         */
+        public static create(properties?: proto.IGoReplaySeat): proto.GoReplaySeat;
+
+        /**
+         * Encodes the specified GoReplaySeat message. Does not implicitly {@link proto.GoReplaySeat.verify|verify} messages.
+         * @param message GoReplaySeat message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoReplaySeat, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoReplaySeat message, length delimited. Does not implicitly {@link proto.GoReplaySeat.verify|verify} messages.
+         * @param message GoReplaySeat message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoReplaySeat, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoReplaySeat message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoReplaySeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoReplaySeat;
+
+        /**
+         * Decodes a GoReplaySeat message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoReplaySeat
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoReplaySeat;
+
+        /**
+         * Verifies a GoReplaySeat message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoReplaySeat message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoReplaySeat
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoReplaySeat;
+
+        /**
+         * Creates a plain object from a GoReplaySeat message. Also converts values to other types if specified.
+         * @param message GoReplaySeat
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoReplaySeat, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoReplaySeat to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoReplaySeat
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
