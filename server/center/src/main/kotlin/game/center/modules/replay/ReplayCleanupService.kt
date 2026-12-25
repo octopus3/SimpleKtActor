@@ -2,6 +2,7 @@ package game.center.modules.replay
 
 import game.common.coroutine.Dispatcher
 import game.common.modules.ddz.DdzReplayArchiveService
+import game.common.modules.go.GoReplayArchiveService
 import game.common.modules.gomoku.GomokuReplayArchiveService
 import game.common.modules.mj.MjReplayArchiveService
 import game.common.modules.moba.MobaReplayArchiveService
@@ -24,6 +25,8 @@ object ReplayCleanupService : IService {
     private val logger = KotlinLogging.logger {}
     private val gomokuReplayArchiveService: GomokuReplayArchiveService
         get() = SingletonFactory.getInst(GomokuReplayArchiveService::class.java)
+    private val goReplayArchiveService: GoReplayArchiveService
+        get() = SingletonFactory.getInst(GoReplayArchiveService::class.java)
     private val ddzReplayArchiveService: DdzReplayArchiveService
         get() = SingletonFactory.getInst(DdzReplayArchiveService::class.java)
     private val mjReplayArchiveService: MjReplayArchiveService
@@ -41,6 +44,7 @@ object ReplayCleanupService : IService {
                 try {
                     val nowMillis = GameClock.nowMillis()
                     gomokuReplayArchiveService.deleteExpiredAt(nowMillis)
+                    goReplayArchiveService.deleteExpiredAt(nowMillis)
                     ddzReplayArchiveService.deleteExpiredAt(nowMillis)
                     mjReplayArchiveService.deleteExpiredAt(nowMillis)
                     mobaReplayArchiveService.deleteExpiredAt(nowMillis)

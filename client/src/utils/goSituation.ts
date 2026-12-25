@@ -17,7 +17,7 @@ const DEAD_MAX_LIBERTIES = 4
 const DEAD_MAX_STONES = 6
 // 棋块的气上平均被对方势力压制超过该值才判为死棋
 const DEAD_INFLUENCE_THRESHOLD = 2
-// 白方贴目
+// 黑贴目，计入白方得分
 const KOMI = 7.5
 
 export interface GoSituation {

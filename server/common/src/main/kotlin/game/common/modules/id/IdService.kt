@@ -81,6 +81,13 @@ class IdService : IService {
     }
 
     /*
+     功能：原子递增围棋棋谱序列，返回新棋谱 ID（删除过期棋谱不回收编号）。
+     */
+    suspend fun newGoReplayId(): Long {
+        return Db.dbGlobal.inc(DbGlobal.ID, DbGlobal::seq, DbGlobal.SeqType.GoReplay, 1)
+    }
+
+    /*
      功能：原子递增麻将房间序列，返回新麻将房间 ID。
      */
     suspend fun newMjRoomId(): Long {

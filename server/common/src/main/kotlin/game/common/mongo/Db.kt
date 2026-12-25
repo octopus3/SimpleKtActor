@@ -13,6 +13,7 @@ import com.mongodb.client.model.Filters
 import com.mongodb.client.model.IndexOptions
 import com.mongodb.client.model.Indexes
 import game.common.db.DbDdzReplay
+import game.common.db.DbGoReplay
 import game.common.db.DbGomokuReplay
 import game.common.db.DbMail
 import game.common.db.DbMjReplay
@@ -32,6 +33,8 @@ object Db {
     lateinit var dbAccount: DbCollection<String, DbAccount>
         private set
     lateinit var dbGomokuReplay: DbCollection<Long, DbGomokuReplay>
+        private set
+    lateinit var dbGoReplay: DbCollection<Long, DbGoReplay>
         private set
     lateinit var dbDdzReplay: DbCollection<Long, DbDdzReplay>
         private set
@@ -75,6 +78,9 @@ object Db {
         dbGomokuReplay = DbCollection.create(database)
         dbGomokuReplay.createIndex(DbGomokuReplay::endedAt)
         dbGomokuReplay.createIndex(Indexes.compoundIndex(Indexes.ascending("players.playerId"), Indexes.descending("endedAt", "_id")))
+        dbGoReplay = DbCollection.create(database)
+        dbGoReplay.createIndex(DbGoReplay::endedAt)
+        dbGoReplay.createIndex(Indexes.compoundIndex(Indexes.ascending("players.playerId"), Indexes.descending("endedAt", "_id")))
         dbDdzReplay = DbCollection.create(database)
         dbDdzReplay.createIndex(DbDdzReplay::endedAt)
         dbDdzReplay.createIndex(Indexes.compoundIndex(Indexes.ascending("players.playerId"), Indexes.descending("endedAt", "_id")))

@@ -1,7 +1,11 @@
 package game.room.modules.go.manager
 
 import com.google.protobuf.Message
+import game.common.db.DbGoReplay
+import game.common.db.model.GoRecordedMove
+import game.common.db.model.GoReplayParticipant
 import game.common.modules.chat.config.ChatConfigModule
+import game.common.modules.go.GoReplayArchiveService
 import game.common.modules.gomoku.config.GomokuConfigModule
 import game.common.modules.id.IdService
 import game.common.nacos.NodeId
@@ -52,12 +56,15 @@ import game.rpc.proto.GoRoomPlayerOfflineAsk
 import game.rpc.proto.GoRoomPlayerReconnectAnswer
 import game.rpc.proto.GoRoomPlayerReconnectAsk
 import io.github.oshai.kotlinlogging.KotlinLogging
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import kotlin.time.Instant
 
 /*
  功能：围棋对局规则、断线重连快照恢复、房间聊天与终局结算管理器（豆子与积分沿用五子棋的全局配置）。
  */
 object GoRoomGameManager : IService {
-    // 白方贴目（10 倍定点数，75 = 7.5 目，半目保证数子不会平局）
+    // 黑贴目，计入白方得分（10 倍定点数，75 = 7.5 目，半目保证数子不会平局）
     const val KOMI_TENTHS = 75
 
     // 支持的棋盘尺寸
@@ -74,6 +81,9 @@ object GoRoomGameManager : IService {
 
     private val goCountingManager: GoCountingManager
         get() = SingletonFactory.getInst(GoCountingManager::class.java)
+
+    private val goReplayArchiveService: GoReplayArchiveService
+        get() = SingletonFactory.getInst(GoReplayArchiveService::class.java)
 
     // 模块日志
     private val logger = KotlinLogging.logger {}
@@ -493,10 +503,67 @@ object GoRoomGameManager : IService {
         state.countingComputing = false
         state.pendingCounting = null
         state.currentTurn = GoPieceColor.GoEmpty
+        val endedAt = GameClock.now()
+        val recordedMoveList = state.board.moveRecords.map { moveRecord ->
+            GoRecordedMove(moveRecord.colorValue, moveRecord.x, moveRecord.y, moveRecord.isPass)
+        }
         actor.onClose {
-            settleFinishedRoom(state, winner, reason, areaScore, deadIndexList)
+            try {
+                archiveFinishedReplay(state, winner, reason, areaScore, deadIndexList, endedAt, recordedMoveList)
+            } finally {
+                settleFinishedRoom(state, winner, reason, areaScore, deadIndexList)
+            }
         }
         actor.close()
+    }
+
+    /*
+     功能：分配棋谱 ID 并写入围棋终局棋谱，失败时有限重试，最终失败只记录日志不影响结算。
+     */
+    private suspend fun archiveFinishedReplay(
+        state: GoRoomActorState,
+        winner: GoRoomPlayerState?,
+        reason: GoFinishReason,
+        areaScore: GoAreaScore?,
+        deadIndexList: List<Int>,
+        endedAt: Instant,
+        recordedMoveList: List<GoRecordedMove>,
+    ) {
+        val finishedReplay = try {
+            DbGoReplay(
+                _id = idService.newGoReplayId(),
+                endedAt = endedAt,
+                players = state.playerId2RoomPlayerStateMap.values.sortedBy { it.color.number }.map { roomPlayer ->
+                    GoReplayParticipant(roomPlayer.playerId, roomPlayer.brief.nickname, roomPlayer.color.number)
+                },
+                boardSize = state.board.boardSize,
+                moveCount = recordedMoveList.size,
+                winnerColor = winner?.color?.number ?: GoPieceColor.GoEmpty.number,
+                endReason = reason.number,
+                blackScore = areaScore?.blackScore ?: 0,
+                whiteScore = areaScore?.whiteScore ?: 0,
+                moves = recordedMoveList,
+                deadStones = deadIndexList,
+            )
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            logger.error(failure) { "围棋棋谱 ID 分配失败，本局不保存棋谱: roomId=${state.roomId}" }
+            return
+        }
+        for (attempt in 1..3) {
+            try {
+                goReplayArchiveService.archiveFinishedGame(finishedReplay)
+                return
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                logger.error(failure) { "围棋终局棋谱写入失败: replayId=${finishedReplay._id}, attempt=$attempt" }
+                if (attempt < 3) {
+                    delay(250L * attempt)
+                }
+            }
+        }
     }
 
     /*

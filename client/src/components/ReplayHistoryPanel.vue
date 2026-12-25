@@ -2,6 +2,7 @@
   <section class="history" aria-label="对局历史">
     <nav class="game-tabs" aria-label="玩法筛选">
       <button :class="{ active: tab === 'gomoku' }" @click="switchTab('gomoku')">经典五子棋</button>
+      <button :class="{ active: tab === 'go' }" @click="switchTab('go')">围棋</button>
       <button :class="{ active: tab === 'ddz' }" @click="switchTab('ddz')">欢乐斗地主</button>
       <button :class="{ active: tab === 'mj' }" @click="switchTab('mj')">经典麻将</button>
       <button :class="{ active: tab === 'moba' }" @click="switchTab('moba')">5v5 英雄峡谷</button>
@@ -43,6 +44,38 @@
             <button class="control" @click="toggle">{{ finished ? '重新播放' : paused ? '继续' : '暂停' }}</button>
           </aside>
         </div>
+      </template>
+    </template>
+
+    <!-- 围棋历史页签 -->
+    <template v-else-if="tab === 'go'">
+      <template v-if="!go.selectedReplay">
+        <header class="intro">
+          <div><small>松间游艺 · 棋谱</small><h3>围棋近期对局</h3><p>收录最近 72 小时内结束的对局</p></div>
+          <span class="count">{{ go.replayGames.length }} 局</span>
+        </header>
+        <p v-if="go.replayLoading" role="status">正在读取围棋棋谱…</p>
+        <p v-else-if="go.replayError" role="alert">{{ go.replayError }} <button class="link" @click="go.requestReplayList()">刷新列表</button></p>
+        <div v-if="!go.replayLoading && !go.replayGames.length" class="empty"><img :src="historyIcon" alt="" /><strong>暂无围棋对局</strong><p>完成一局围棋后，双方都可以在这里逐手复盘。</p></div>
+        <ul v-else class="games">
+          <li v-for="game in go.replayGames" :key="game.replayId!">
+            <span class="result" :class="goOutcome(game)">{{ ({ win: '胜', loss: '负', draw: '和' })[goOutcome(game)] }}</span>
+            <div class="match">
+              <strong>{{ goOpponent(game) }}</strong>
+              <small>{{ game.boardSize }} 路 · {{ goMyColor(game) }} · {{ game.moveCount }} 手 · {{ goResultText(game) }}</small>
+            </div>
+            <time>{{ dateText(game.endedAt) }}</time>
+            <button class="open" :aria-label="'回放与' + goOpponent(game) + '的对局'" @click="go.openReplay(game)">回放 <span>›</span></button>
+          </li>
+        </ul>
+      </template>
+      <template v-else>
+        <div class="replay-top">
+          <button class="link" @click="go.requestReplayList()">‹ 返回围棋历史</button>
+          <time>{{ dateText(go.selectedReplay.endedAt) }}</time>
+        </div>
+        <p v-if="go.replayLoading" role="status">正在读取对局步骤…</p>
+        <GoReplayPlayer v-else-if="go.replayPlayResp" :replay="go.replayPlayResp" :summary="go.selectedReplay" />
       </template>
     </template>
 
@@ -179,24 +212,29 @@ import { useGameStore } from '../stores/gameStore'
 import { useDdzStore } from '../stores/ddzStore'
 import { useMjStore } from '../stores/mjStore'
 import { useMobaStore } from '../stores/mobaStore'
+import { useGoStore } from '../stores/goStore'
 import { endTypeLabel } from '../utils/mjRules'
 import { getHeroDef } from '../moba/sim/MobaConfigData'
 import GomokuBoard from './gomoku/GomokuBoard.vue'
 import DdzReplayPlayer from './ddz/DdzReplayPlayer.vue'
 import MjReplayPlayer from './mj/MjReplayPlayer.vue'
+import GoReplayPlayer from './go/GoReplayPlayer.vue'
 import historyIcon from '../assets/game/history.svg'
 
 type Summary = ProtoView<proto.IGomokuReplaySummary>
 type DdzSummary = ProtoView<proto.IDdzReplaySummary>
 type MjSummary = ProtoView<proto.IMjReplaySummary>
+type GoSummary = ProtoView<proto.IGoReplaySummary>
+type HistoryTab = 'gomoku' | 'go' | 'ddz' | 'mj' | 'moba'
 
 const store = useGameStore()
+const go = useGoStore()
 const ddz = useDdzStore()
 const mj = useMjStore()
 const moba = useMobaStore()
 const history = store.replayHistory
 
-const tab = ref<'gomoku' | 'ddz' | 'mj' | 'moba'>(moba.replayList.length > 0 && !history.selectedGame && !ddz.selectedReplay && !mj.selectedReplay ? 'moba' : 'gomoku')
+const tab = ref<HistoryTab>(moba.replayList.length > 0 && !history.selectedGame && !ddz.selectedReplay && !mj.selectedReplay ? 'moba' : 'gomoku')
 const white = proto.GomokuPieceColor.GomokuPieceWhite
 const step = ref(0), paused = ref(false)
 let timer: number | undefined
@@ -274,6 +312,30 @@ function mjMyScoreDelta(game: MjSummary): string {
   return (val >= 0 ? '+' : '') + String(val)
 }
 
+function goSelfSeat(game: GoSummary) {
+  return game.players?.find((seat) => seat.playerId === store.myPlayerId)
+}
+function goOpponent(game: GoSummary): string {
+  return game.players?.find((seat) => seat.playerId !== store.myPlayerId)?.nickname || '对手'
+}
+function goMyColor(game: GoSummary): string {
+  return goSelfSeat(game)?.color === proto.GoPieceColor.GoWhite ? '我执白' : '我执黑'
+}
+function goOutcome(game: GoSummary): 'win' | 'loss' | 'draw' {
+  if (!game.winnerColor) return 'draw'
+  return game.winnerColor === goSelfSeat(game)?.color ? 'win' : 'loss'
+}
+// 数子终局附带胜负目数（分数按 10 倍存储以表示半目）
+function goResultText(game: GoSummary): string {
+  if (game.reason === proto.GoFinishReason.GoFinishResign) return '认输'
+  if (game.reason === proto.GoFinishReason.GoFinishDraw) return '协议和棋'
+  if (game.reason === proto.GoFinishReason.GoFinishCount) {
+    const margin = Math.abs((game.blackScore ?? 0) - (game.whiteScore ?? 0)) / 10
+    return game.winnerColor ? `数子 · 胜负 ${margin.toFixed(1)} 目` : '数子 · 和棋'
+  }
+  return '终局'
+}
+
 function mobaModeLabel(modeType?: number | null): string {
   if (modeType === proto.MobaModeType.MobaModeBot) return '快速人机'
   if (modeType === proto.MobaModeType.MobaModeCustom) return '好友约战'
@@ -281,12 +343,14 @@ function mobaModeLabel(modeType?: number | null): string {
   return '英雄峡谷'
 }
 
-function switchTab(next: 'gomoku' | 'ddz' | 'mj' | 'moba') {
+function switchTab(next: HistoryTab) {
   if (tab.value === next) return
   stop()
   tab.value = next
   if (next === 'gomoku') {
     history.list()
+  } else if (next === 'go') {
+    go.requestReplayList()
   } else if (next === 'ddz') {
     ddz.requestReplayList()
   } else if (next === 'mj') {
@@ -326,7 +390,7 @@ function toggle() {
 }
 watch(() => history.playResponse, restart, { flush: 'sync' })
 onMounted(() => history.list())
-onUnmounted(() => { stop(); history.close(); ddz.closeReplay(); mj.closeReplay(); if (!moba.replayPlayResp) moba.closeReplay() })
+onUnmounted(() => { stop(); history.close(); go.closeReplay(); ddz.closeReplay(); mj.closeReplay(); if (!moba.replayPlayResp) moba.closeReplay() })
 </script>
 
 <style scoped>

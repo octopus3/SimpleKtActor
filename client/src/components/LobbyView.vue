@@ -252,7 +252,7 @@
           <div class="card-tags">
             <span>入场 {{ globalConfig.matchEntryFee }} 豆</span>
             <span>胜 +{{ globalConfig.scoreWinDelta }} 积分</span>
-            <span>白贴 7.5 目</span>
+            <span>黑贴 7.5 目</span>
           </div>
           <div class="card-actions">
             <button v-if="go.matching" class="gold-action compact" @click="go.cancelMatch()">取消匹配</button>

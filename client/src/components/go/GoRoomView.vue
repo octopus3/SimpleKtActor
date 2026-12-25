@@ -42,7 +42,7 @@
                   <span v-if="roomPlayer.brief?.playerId === store.myPlayerId" class="name-self">我</span>
                 </div>
                 <div class="info-desc">
-                  {{ roomPlayer.color === BLACK ? '执黑（先手）' : '执白（贴 7.5 目）' }} · 提子 {{ capturedOf(roomPlayer.color) }} · 积分 {{ roomPlayer.brief?.score }}
+                  {{ roomPlayer.color === BLACK ? '执黑（先手 · 贴 7.5 目）' : '执白（受贴 7.5 目）' }} · 提子 {{ capturedOf(roomPlayer.color) }} · 积分 {{ roomPlayer.brief?.score }}
                 </div>
               </div>
               <span class="item-online" :class="roomPlayer.online ? 'is-online' : 'is-offline'">

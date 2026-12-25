@@ -38,5 +38,6 @@ data class DbGlobal(
         SlgTroop,
         SlgBattle,
         SlgRally,
+        GoReplay,
     }
 }

@@ -3,6 +3,7 @@ package game.game.modules.go
 import game.common.service.IService
 import game.common.service.SingletonFactory
 import game.game.modules.go.manager.GoMatchManager
+import game.game.modules.go.manager.GoReplayManager
 import game.game.modules.go.manager.GoRoomProxyManager
 import game.game.modules.go.manager.GoSettleManager
 import game.game.modules.player.actor.PlayerActor
@@ -10,6 +11,7 @@ import game.game.modules.player.model.Player
 import game.proto.ChatSendReq
 import game.proto.GoCountingRespondReq
 import game.proto.GoMoveReq
+import game.proto.GoReplayPlayReq
 import game.proto.GoUndoRespondReq
 import game.rpc.proto.GameGoMatchSuccessAsk
 import game.rpc.proto.GameGoSettleAnswer
@@ -27,6 +29,9 @@ object GoService : IService {
 
     private val goSettleManager: GoSettleManager
         get() = SingletonFactory.getInst(GoSettleManager::class.java)
+
+    private val goReplayManager: GoReplayManager
+        get() = SingletonFactory.getInst(GoReplayManager::class.java)
 
     /*
      功能：处理开始围棋快速匹配请求（预扣入场费）。
@@ -117,6 +122,20 @@ object GoService : IService {
      */
     suspend fun handleGoUndoRespond(player: Player, request: GoUndoRespondReq) {
         goRoomProxyManager.handleGoUndoRespond(player, request)
+    }
+
+    /*
+     功能：处理查询本人最近 72 小时围棋对局历史列表请求。
+     */
+    suspend fun handleGoReplayList(player: Player) {
+        goReplayManager.handleGoReplayList(player)
+    }
+
+    /*
+     功能：处理读取单局完整围棋棋谱请求（校验参赛身份与有效期）。
+     */
+    suspend fun handleGoReplayPlay(player: Player, request: GoReplayPlayReq) {
+        goReplayManager.handleGoReplayPlay(player, request)
     }
 
     /*

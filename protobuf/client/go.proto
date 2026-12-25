@@ -100,6 +100,26 @@ message GoUndoRespondResp {
   ErrorCode code = 1; // 错误码（ErrOk 表示回应成功）
 }
 
+// 查询本人最近 72 小时的围棋对局摘要（不含着手）
+message GoReplayListReq {
+}
+message GoReplayListResp {
+  ErrorCode code = 1;                 // 错误码（ErrOk 表示读取成功）
+  repeated GoReplaySummary games = 2; // 按结束时间倒序的对局摘要
+}
+
+// 读取单局完整围棋棋谱（服务端按当前玩家身份与逻辑时间再次校验）
+message GoReplayPlayReq {
+  int64 replayId = 1; // 棋谱 ID
+}
+message GoReplayPlayResp {
+  ErrorCode code = 1;              // 错误码（GoReplayUnavailable 表示已过期或无权查看）
+  int64 replayId = 2;              // 棋谱 ID
+  int32 boardSize = 3;             // 棋盘尺寸
+  repeated GoMoveRecord moves = 4; // 按顺序排列的全部落子与虚着
+  repeated int32 deadStones = 5;   // 数子终局时判定的死子索引列表（y*boardSize+x）
+}
+
 // 围棋匹配成功推送
 message GoMatchSuccessPush {
   int64 roomId = 1;        // 分配的对局房间 ID
@@ -236,6 +256,27 @@ message GoMoveRecord {
   GoPieceColor color = 4; // 执子颜色
   int64 playerId = 5;     // 操作玩家 ID
   bool isPass = 6;        // 是否为虚着（Pass）
+}
+
+// 围棋棋谱摘要
+message GoReplaySummary {
+  int64 replayId = 1;                 // 棋谱 ID
+  int32 boardSize = 2;                // 棋盘尺寸
+  int64 endedAt = 3;                  // 结束时间（逻辑时钟毫秒）
+  int64 expiresAt = 4;                // 过期时间（结束后 72 小时）
+  int32 moveCount = 5;                // 总手数（含虚着）
+  GoFinishReason reason = 6;          // 终局原因
+  GoPieceColor winnerColor = 7;       // 胜方颜色（和棋时为 GoEmpty）
+  int32 blackScore = 8;               // 黑方数子得分（10 倍定点数，非数子终局为 0）
+  int32 whiteScore = 9;               // 白方数子得分（含贴目，10 倍定点数）
+  repeated GoReplaySeat players = 10; // 黑白双方信息
+}
+
+// 围棋棋谱参与者
+message GoReplaySeat {
+  int64 playerId = 1;     // 玩家 ID
+  string nickname = 2;    // 终局时昵称
+  GoPieceColor color = 3; // 执子颜色
 }
 
 // 单玩家终局结算明细

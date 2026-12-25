@@ -84,6 +84,8 @@ export function errorCodeText(code: number | null | undefined): string {
       return '已有待处理的悔棋申请'
     case E.GoUndoNoPending:
       return '当前没有待处理的悔棋申请'
+    case E.GoReplayUnavailable:
+      return '棋谱已过期或不可查看'
     case E.ChatEmptyContent:
       return '聊天内容不能为空'
     case E.ChatTooLong:

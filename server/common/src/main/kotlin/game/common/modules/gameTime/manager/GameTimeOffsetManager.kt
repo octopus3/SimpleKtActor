@@ -1,6 +1,7 @@
 package game.common.modules.gameTime.manager
 
 import game.common.modules.ddz.DdzReplayArchiveService
+import game.common.modules.go.GoReplayArchiveService
 import game.common.modules.gomoku.GomokuReplayArchiveService
 import game.common.modules.mail.MailArchiveService
 import game.common.modules.mj.MjReplayArchiveService
@@ -26,6 +27,9 @@ object GameTimeOffsetManager : IService {
 
     private val gomokuReplayArchiveService: GomokuReplayArchiveService
         get() = SingletonFactory.getInst(GomokuReplayArchiveService::class.java)
+
+    private val goReplayArchiveService: GoReplayArchiveService
+        get() = SingletonFactory.getInst(GoReplayArchiveService::class.java)
 
     private val ddzReplayArchiveService: DdzReplayArchiveService
         get() = SingletonFactory.getInst(DdzReplayArchiveService::class.java)
@@ -84,6 +88,7 @@ object GameTimeOffsetManager : IService {
             val previousOffsetMillis = readPersistedOffsetMillis()
             val previousLogicalNowMillis = GameClock.systemNowMillis() + previousOffsetMillis
             gomokuReplayArchiveService.deleteExpiredAt(previousLogicalNowMillis)
+            goReplayArchiveService.deleteExpiredAt(previousLogicalNowMillis)
             ddzReplayArchiveService.deleteExpiredAt(previousLogicalNowMillis)
             mjReplayArchiveService.deleteExpiredAt(previousLogicalNowMillis)
             mobaReplayArchiveService.deleteExpiredAt(previousLogicalNowMillis)

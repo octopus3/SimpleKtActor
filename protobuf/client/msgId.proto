@@ -475,6 +475,10 @@ enum MsgId {
   MsgGoUndoResp = 2322;            // 围棋申请悔棋响应
   MsgGoUndoRespondReq = 2323;      // 围棋回应悔棋请求
   MsgGoUndoRespondResp = 2324;     // 围棋回应悔棋响应
+  MsgGoReplayListReq = 2325;       // 围棋历史列表请求
+  MsgGoReplayListResp = 2326;      // 围棋历史列表响应
+  MsgGoReplayPlayReq = 2327;       // 围棋完整棋谱请求
+  MsgGoReplayPlayResp = 2328;      // 围棋完整棋谱响应
 
   MsgGoMatchSuccessPush = 2350;    // 围棋匹配成功通知推送
   MsgGoRoomSnapshotPush = 2352;    // 围棋房间与棋盘全量快照推送

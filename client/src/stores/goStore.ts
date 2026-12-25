@@ -35,6 +35,14 @@ export const useGoStore = defineStore('go', () => {
   // 待确认的数子结果
   const countingOffer = ref<ProtoView<proto.IGoCountingOfferPush> | null>(null)
 
+  // ==================== 72 小时棋谱回放 ====================
+  const replayGames = ref<ProtoView<proto.IGoReplaySummary>[]>([])
+  const selectedReplay = ref<ProtoView<proto.IGoReplaySummary> | null>(null)
+  const replayPlayResp = ref<ProtoView<proto.IGoReplayPlayResp> | null>(null)
+  const replayLoading = ref(false)
+  const replayError = ref('')
+  let replayVisible = false
+
   const myRoomPlayer = computed(() => roomPlayers.value.find((p) => p.brief?.playerId === gameStore.myPlayerId) ?? null)
   const isMyTurn = computed(() => !roomFinished.value && !!myRoomPlayer.value && myRoomPlayer.value.color === currentTurn.value)
   const countingInProgress = computed(() => countingComputing.value || !!countingOffer.value)
@@ -97,6 +105,48 @@ export const useGoStore = defineStore('go', () => {
     incomingUndoOffer.value = null
   }
 
+  function closeReplay() {
+    replayVisible = false
+    replayGames.value = []
+    selectedReplay.value = null
+    replayPlayResp.value = null
+    replayLoading.value = false
+    replayError.value = ''
+  }
+
+  function requestReplayList() {
+    replayVisible = true
+    selectedReplay.value = null
+    replayPlayResp.value = null
+    replayError.value = ''
+    replayLoading.value = true
+    send(proto.MsgId.MsgGoReplayListReq)
+  }
+
+  function openReplay(game: ProtoView<proto.IGoReplaySummary>) {
+    selectedReplay.value = game
+    replayPlayResp.value = null
+    replayError.value = ''
+    replayLoading.value = true
+    send(proto.MsgId.MsgGoReplayPlayReq, proto.GoReplayPlayReq.encode(
+      proto.GoReplayPlayReq.fromObject({ replayId: game.replayId }),
+    ).finish())
+  }
+
+  // 逻辑时钟推进后剔除已满 72 小时的棋谱，正在播放的也一并关闭
+  function expireReplays(now: number) {
+    if (!replayVisible) return
+    if (replayGames.value.some((game) => Number(game.expiresAt) <= now)) {
+      replayGames.value = replayGames.value.filter((game) => Number(game.expiresAt) > now)
+    }
+    if (selectedReplay.value && Number(selectedReplay.value.expiresAt) <= now) {
+      selectedReplay.value = null
+      replayPlayResp.value = null
+      replayLoading.value = false
+      replayError.value = '棋谱已满 72 小时，无法继续回放。'
+    }
+  }
+
   function clearRoom() {
     roomId.value = ''
     roomPlayers.value = []
@@ -128,6 +178,7 @@ export const useGoStore = defineStore('go', () => {
     matching.value = false
     matchQueueSize.value = 0
     clearRoom()
+    closeReplay()
   }
 
   function enterRoomStage() {
@@ -364,8 +415,36 @@ export const useGoStore = defineStore('go', () => {
         gameStore.showToast(push.online ? '对手已重新连回房间' : '对手已离线（对局保留，等待重连）')
         break
       }
+      case proto.MsgId.MsgGoReplayListResp: {
+        if (!replayVisible || selectedReplay.value) break
+        const resp = decodeView(proto.GoReplayListResp, body)
+        replayLoading.value = false
+        if (resp.code !== proto.ErrorCode.ErrOk) {
+          replayError.value = errorCodeText(resp.code)
+          break
+        }
+        replayGames.value = (resp.games || []).filter((game) => Number(game.expiresAt) > gameStore.serverTimeMillis)
+        break
+      }
+      case proto.MsgId.MsgGoReplayPlayResp: {
+        const resp = decodeView(proto.GoReplayPlayResp, body)
+        if (!replayVisible || !selectedReplay.value || resp.replayId !== selectedReplay.value.replayId) break
+        replayLoading.value = false
+        if (resp.code !== proto.ErrorCode.ErrOk) {
+          if (resp.code === proto.ErrorCode.GoReplayUnavailable) {
+            replayGames.value = replayGames.value.filter((game) => game.replayId !== resp.replayId)
+          }
+          selectedReplay.value = null
+          replayError.value = errorCodeText(resp.code)
+          break
+        }
+        replayPlayResp.value = resp
+        break
+      }
     }
   })
+
+  gameStore.registerClockListener(expireReplays)
 
   return {
     matching,
@@ -404,5 +483,13 @@ export const useGoStore = defineStore('go', () => {
     requestUndo,
     respondUndo,
     leaveFinishedRoom,
+    replayGames,
+    selectedReplay,
+    replayPlayResp,
+    replayLoading,
+    replayError,
+    requestReplayList,
+    openReplay,
+    closeReplay,
   }
 })
