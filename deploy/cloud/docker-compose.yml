@@ -107,6 +107,15 @@ services:
     ports:
       - "${HOST_PORT_GAME1}:20100"
 
+  # 王国远征 SLG：单机只部署 1 服大地图，不开跨服 KvK 战场，仅容器内网互通
+  slg1:
+    <<: *game-server
+    command: java -Xms256m -Xmx512m -DlogFile=slg1 -Dlog.console.level=INFO -jar ../lib/server.jar --kind=slg --id=1 --map-id=1
+    environment:
+      - TZ=${CONTAINER_TIMEZONE}
+      - RPC_CONFIG_PRIVATE_IP=slg1
+      - SLG_MAP_ID=1
+
   insight:
     <<: *game-server
     command: java -Xms128m -Xmx256m -DlogFile=insight -Dlog.console.level=INFO -jar ../lib/server.jar --kind=insight --id=1

@@ -6,28 +6,28 @@ import game.common.service.IService
 import game.common.service.SingletonFactory
 
 /*
- 功能：多区服元数据领域唯一对外入口，负责起服幂等补齐默认区服（至少 3 服支撑跨服）及区服查询与人数统计。
+ 功能：多区服元数据领域唯一对外入口，负责起服幂等补齐开放区服（默认至少 3 服支撑跨服，部署可通过 SLG_OPEN_SECTOR_COUNT 限制）及区服查询与人数统计。
  */
 object SectorService : IService {
     private val sectorManager: SectorManager
         get() = SingletonFactory.getInst(SectorManager::class.java)
 
     /*
-     功能：起服时在分布式锁保护下幂等补齐缺失的默认区服（1服/2服/3服），支持多进程并发安全启动。
+     功能：起服时在分布式锁保护下幂等补齐缺失的开放区服，支持多进程并发安全启动。
      */
     suspend fun ensureDefaultSectors(): List<DbSector> {
         return sectorManager.ensureDefaultSectors()
     }
 
     /*
-     功能：按区服编号升序返回全部已配置区服列表。
+     功能：按区服编号升序返回全部已开放区服列表。
      */
     suspend fun listAllSectors(): List<DbSector> {
         return sectorManager.listAllSectors()
     }
 
     /*
-     功能：查询指定区服文档。
+     功能：查询指定的已开放区服文档，未开放时返回 null。
      */
     suspend fun findSector(sectorId: Int): DbSector? {
         return sectorManager.findSector(sectorId)

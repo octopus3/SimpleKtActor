@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 按依赖倒序逐层优雅停服：web/portal/insight -> game1/room1 -> center -> 基础设施
+# 按依赖倒序逐层优雅停服：web/portal/insight -> game1/room1/slg1 -> center -> 基础设施
 # 只发送 SIGTERM 并无限等待进程自行退出，保证玩家存盘与账号占位释放，不做超时强杀
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -26,8 +26,8 @@ gracefulStopLayer() {
 
 echo "[1/4] 停止入口层..."
 gracefulStopLayer "web/portal/insight" web portal insight
-echo "[2/4] 停止 game1/room1..."
-gracefulStopLayer "game1/room1" game1 room1
+echo "[2/4] 停止 game1/room1/slg1（SLG 会先休战回写并全量落库）..."
+gracefulStopLayer "game1/room1/slg1" game1 room1 slg1
 echo "[3/4] 停止 center..."
 gracefulStopLayer "center" center
 echo "[4/4] 停止基础设施..."

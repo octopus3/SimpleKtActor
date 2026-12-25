@@ -267,8 +267,8 @@
           </div>
         </article>
 
-        <!-- 卡片 7：王国远征 SLG（暂隐藏，不开 slg 服时不展示入口） -->
-        <article v-if="false" class="hall-card slg-card">
+        <!-- 卡片 7：王国远征 SLG（仅 1 服开放） -->
+        <article v-if="store.player?.sectorId === 1" class="hall-card slg-card">
           <div class="card-top">
             <span class="game-seal slg">王</span>
             <div>

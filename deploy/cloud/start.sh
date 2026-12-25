@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 按依赖顺序分阶段起服：基础设施 -> center -> room1/game1 -> portal/insight -> web
+# 按依赖顺序分阶段起服：基础设施 -> center -> room1/slg1/game1 -> portal/insight -> web
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -55,7 +55,8 @@ portalRouteReady() {
     healthJson="$(curl -fs "http://127.0.0.1:${HOST_PORT_PORTAL}/health")"
     echo "$healthJson" | grep -Eq '"gameCount":[1-9]' \
         && echo "$healthJson" | grep -Eq '"centerCount":[1-9]' \
-        && echo "$healthJson" | grep -Eq '"roomCount":[1-9]'
+        && echo "$healthJson" | grep -Eq '"roomCount":[1-9]' \
+        && echo "$healthJson" | grep -Eq '"slgCount":[1-9]'
 }
 
 if [ ! -f ./gameserver/lib/server.jar ]; then
@@ -79,9 +80,10 @@ echo "[2/5] 启动 center..."
 docker compose up -d --force-recreate --no-deps center
 waitUntil "center(21300)" 180 containerPortOpen center 21300
 
-echo "[3/5] 启动 room1 / game1..."
-docker compose up -d --force-recreate --no-deps room1 game1
+echo "[3/5] 启动 room1 / slg1 / game1..."
+docker compose up -d --force-recreate --no-deps room1 slg1 game1
 waitUntil "room1(21400)" 180 containerPortOpen room1 21400
+waitUntil "slg1(21600)" 240 containerPortOpen slg1 21600
 waitUntil "game1(21200)" 180 containerPortOpen game1 21200
 
 echo "[4/5] 启动 portal / insight..."
