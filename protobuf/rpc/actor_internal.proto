@@ -187,6 +187,19 @@ message GoRoomCountingReadyAnswer {
   bool ok = 1; // 是否处理成功
 }
 
+// 形势判断前读取房间当前棋盘快照（在 Actor 外查询 KataGo，避免阻塞房间邮箱）
+message GoRoomSituationSnapshotAsk {
+  int64 roomId = 1;   // 围棋房间 ID
+  int64 playerId = 2; // 请求形势判断的玩家 ID
+}
+message GoRoomSituationSnapshotAnswer {
+  proto.ErrorCode code = 1;     // 错误码（非房间成员或已终局时返回对应错误）
+  int32 boardSize = 2;          // 棋盘尺寸
+  int32 step = 3;               // 当前棋盘手数
+  repeated int32 cells = 4;     // 棋盘格子颜色（0 空、1 黑、2 白，按 y*boardSize+x）
+  repeated GoGtpMove moves = 5; // 按顺序的全部 GTP 着手（含虚着）
+}
+
 // Room 节点停服时广播关闭全部 GoRoomActor
 message GoRoomShutdownAsk {
   string reason = 1; // 关闭原因说明
@@ -320,6 +333,12 @@ enum GuildSyncEventType {
   GuildSyncMemberRemoved = 2; // 成员退出或被踢出
   GuildSyncApplyRemoved = 3;  // 申请被拒绝移除
   GuildSyncDisbanded = 4;     // 公会解散
+}
+
+// 围棋 GTP 着手（供 KataGo 分析使用）
+message GoGtpMove {
+  string color = 1;      // 着手颜色（B / W）
+  string coordinate = 2; // GTP 坐标（如 D4，虚着为 pass）
 }
 
 // GuildManagerActor 内存缓存的公会简要索引

@@ -34,6 +34,8 @@ import game.rpc.proto.GoRoomPlayerReconnectAsk
 import game.rpc.proto.GoRoomResignAnswer
 import game.rpc.proto.GoRoomResignAsk
 import game.rpc.proto.GoRoomRpcServiceGrpcKt
+import game.rpc.proto.GoRoomSituationAnswer
+import game.rpc.proto.GoRoomSituationAsk
 
 /*
  功能：Room 节点围棋玩法 gRPC 服务端实现，零 Bean 转换直接透传 Protobuf 至 GoRoomService。
@@ -131,6 +133,13 @@ class GoRoomRpcImpl : GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineImplBase()
      */
     override suspend fun goUndoRespond(request: GoRoomUndoRespondAsk): GoRoomUndoRespondAnswer {
         return goRoomService.callGoRoomActorUndoRespond(request)
+    }
+
+    /*
+     功能：受理围棋玩家形势判断请求（读取棋盘快照后在 Actor 外查询 KataGo）。
+     */
+    override suspend fun goSituation(request: GoRoomSituationAsk): GoRoomSituationAnswer {
+        return goRoomService.callGoRoomSituation(request)
     }
 
     /*

@@ -125,6 +125,13 @@ object GoService : IService {
     }
 
     /*
+     功能：处理围棋形势判断请求（Room 侧 KataGo 判定归属与死子）。
+     */
+    suspend fun handleGoSituation(player: Player) {
+        goRoomProxyManager.handleGoSituation(player)
+    }
+
+    /*
      功能：处理查询本人最近 72 小时围棋对局历史列表请求。
      */
     suspend fun handleGoReplayList(player: Player) {

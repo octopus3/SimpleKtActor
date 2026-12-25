@@ -596,6 +596,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tabs != null && Object.hasOwnProperty.call(message, "tabs")) {
@@ -1407,6 +1408,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tabs) {
                 if (!Array.isArray(object.tabs))
@@ -2185,6 +2190,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -2999,6 +3005,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.addedBeans != null)
                 if ($util.Long)
@@ -3728,6 +3738,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -4541,6 +4552,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.addedBeans != null)
@@ -7190,6 +7205,7 @@ export const proto = $root.proto = (() => {
      * @property {number} GoUndoAlreadyPending=2316 GoUndoAlreadyPending value
      * @property {number} GoUndoNoPending=2317 GoUndoNoPending value
      * @property {number} GoReplayUnavailable=2318 GoReplayUnavailable value
+     * @property {number} GoSituationUnavailable=2319 GoSituationUnavailable value
      */
     proto.ErrorCode = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -7386,6 +7402,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[2316] = "GoUndoAlreadyPending"] = 2316;
         values[valuesById[2317] = "GoUndoNoPending"] = 2317;
         values[valuesById[2318] = "GoReplayUnavailable"] = 2318;
+        values[valuesById[2319] = "GoSituationUnavailable"] = 2319;
         return values;
     })();
 
@@ -8069,6 +8086,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -8898,6 +8916,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -9634,6 +9656,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.item != null && Object.hasOwnProperty.call(message, "item")) {
@@ -10444,6 +10467,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.item != null) {
                 if (!$util.isObject(object.item))
@@ -11175,6 +11202,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -11986,6 +12014,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.itemId != null)
                 if ($util.Long)
@@ -12759,6 +12791,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.record != null && Object.hasOwnProperty.call(message, "record")) {
@@ -13571,6 +13604,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.record != null) {
@@ -15553,6 +15590,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -16376,6 +16414,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -17155,6 +17197,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -17966,6 +18009,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -18615,6 +18662,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.refundedBeans != null && Object.hasOwnProperty.call(message, "refundedBeans"))
@@ -19420,6 +19468,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.refundedBeans != null)
                 if ($util.Long)
@@ -20184,6 +20236,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -20986,6 +21039,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -21673,6 +21730,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.newCellCount != null && Object.hasOwnProperty.call(message, "newCellCount"))
@@ -22478,6 +22536,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.newCellCount != null)
                 message.newCellCount = object.newCellCount | 0;
@@ -23171,6 +23233,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.ejectedCount != null && Object.hasOwnProperty.call(message, "ejectedCount"))
@@ -23976,6 +24039,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.ejectedCount != null)
                 message.ejectedCount = object.ejectedCount | 0;
@@ -24654,6 +24721,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -25455,6 +25523,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             return message;
@@ -31852,6 +31924,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -32654,6 +32727,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -33443,6 +33520,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.channel != null && Object.hasOwnProperty.call(message, "channel"))
@@ -34269,6 +34347,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             switch (object.channel) {
@@ -36025,6 +36107,8 @@ export const proto = $root.proto = (() => {
                 case 2326:
                 case 2327:
                 case 2328:
+                case 2329:
+                case 2330:
                 case 2350:
                 case 2352:
                 case 2354:
@@ -37712,6 +37796,14 @@ export const proto = $root.proto = (() => {
             case "MsgGoReplayPlayResp":
             case 2328:
                 message.msgId = 2328;
+                break;
+            case "MsgGoSituationReq":
+            case 2329:
+                message.msgId = 2329;
+                break;
+            case "MsgGoSituationResp":
+            case 2330:
+                message.msgId = 2330;
                 break;
             case "MsgGoMatchSuccessPush":
             case 2350:
@@ -42110,6 +42202,8 @@ export const proto = $root.proto = (() => {
      * @property {number} MsgGoReplayListResp=2326 MsgGoReplayListResp value
      * @property {number} MsgGoReplayPlayReq=2327 MsgGoReplayPlayReq value
      * @property {number} MsgGoReplayPlayResp=2328 MsgGoReplayPlayResp value
+     * @property {number} MsgGoSituationReq=2329 MsgGoSituationReq value
+     * @property {number} MsgGoSituationResp=2330 MsgGoSituationResp value
      * @property {number} MsgGoMatchSuccessPush=2350 MsgGoMatchSuccessPush value
      * @property {number} MsgGoRoomSnapshotPush=2352 MsgGoRoomSnapshotPush value
      * @property {number} MsgGoMovePush=2354 MsgGoMovePush value
@@ -42535,6 +42629,8 @@ export const proto = $root.proto = (() => {
         values[valuesById[2326] = "MsgGoReplayListResp"] = 2326;
         values[valuesById[2327] = "MsgGoReplayPlayReq"] = 2327;
         values[valuesById[2328] = "MsgGoReplayPlayResp"] = 2328;
+        values[valuesById[2329] = "MsgGoSituationReq"] = 2329;
+        values[valuesById[2330] = "MsgGoSituationResp"] = 2330;
         values[valuesById[2350] = "MsgGoMatchSuccessPush"] = 2350;
         values[valuesById[2352] = "MsgGoRoomSnapshotPush"] = 2352;
         values[valuesById[2354] = "MsgGoMovePush"] = 2354;
@@ -43129,6 +43225,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -43940,6 +44037,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -44658,6 +44759,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -45469,6 +45571,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -46119,6 +46225,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -46921,6 +47028,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -47577,6 +47688,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -48379,6 +48491,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -49065,6 +49181,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -49867,6 +49984,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -50485,6 +50606,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -51287,6 +51409,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -51958,6 +52084,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -52763,6 +52890,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -53406,6 +53537,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -54217,6 +54349,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -55022,6 +55158,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -55859,6 +55996,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.replayId != null)
@@ -64511,6 +64652,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -65328,6 +65470,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -66078,6 +66224,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -66892,6 +67039,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -67641,6 +67792,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -68449,6 +68601,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -69124,6 +69280,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -69932,6 +70089,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -70676,6 +70837,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.seat != null && Object.hasOwnProperty.call(message, "seat"))
@@ -71487,6 +71649,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.seat != null)
                 message.seat = object.seat | 0;
@@ -72167,6 +72333,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.fishBullets != null && Object.hasOwnProperty.call(message, "fishBullets"))
@@ -72975,6 +73142,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.fishBullets != null)
                 if ($util.Long)
@@ -73689,6 +73860,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.cannonLevel != null && Object.hasOwnProperty.call(message, "cannonLevel"))
@@ -74494,6 +74666,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.cannonLevel != null)
                 message.cannonLevel = object.cannonLevel | 0;
@@ -75210,6 +75386,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.bulletId != null && Object.hasOwnProperty.call(message, "bulletId"))
@@ -76018,6 +76195,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.bulletId != null)
                 if ($util.Long)
@@ -76728,6 +76909,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.packs != null && Object.hasOwnProperty.call(message, "packs")) {
@@ -77545,6 +77727,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.packs) {
                 if (!Array.isArray(object.packs))
@@ -78336,6 +78522,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.packId != null && Object.hasOwnProperty.call(message, "packId"))
@@ -79152,6 +79339,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.packId != null)
@@ -89259,6 +89450,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.friends != null && Object.hasOwnProperty.call(message, "friends")) {
@@ -90085,6 +90277,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.friends) {
                 if (!Array.isArray(object.friends))
@@ -90800,6 +90996,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -91602,6 +91799,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -92239,6 +92440,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.applies != null && Object.hasOwnProperty.call(message, "applies")) {
@@ -93050,6 +93252,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.applies) {
                 if (!Array.isArray(object.applies))
@@ -93763,6 +93969,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -94565,6 +94772,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -95237,6 +95448,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -96039,6 +96251,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -96714,6 +96930,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.results != null && Object.hasOwnProperty.call(message, "results")) {
@@ -97525,6 +97742,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.results) {
                 if (!Array.isArray(object.results))
@@ -98179,6 +98400,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.recommends != null && Object.hasOwnProperty.call(message, "recommends")) {
@@ -98990,6 +99212,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.recommends) {
                 if (!Array.isArray(object.recommends))
@@ -99739,6 +99965,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.targetPlayerId != null && Object.hasOwnProperty.call(message, "targetPlayerId"))
@@ -100553,6 +100780,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.targetPlayerId != null)
                 if ($util.Long)
@@ -101354,6 +101585,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.fromPlayerId != null && Object.hasOwnProperty.call(message, "fromPlayerId"))
@@ -102168,6 +102400,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.fromPlayerId != null)
                 if ($util.Long)
@@ -102960,6 +103196,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.claimedCount != null && Object.hasOwnProperty.call(message, "claimedCount"))
@@ -103782,6 +104019,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.claimedCount != null)
@@ -105624,6 +105865,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -106432,6 +106674,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -107092,6 +107338,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -107897,6 +108144,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -108599,6 +108850,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -109401,6 +109653,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -110019,6 +110275,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -110821,6 +111078,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -111439,6 +111700,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -112241,6 +112503,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -112859,6 +113125,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -113661,6 +113928,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -114279,6 +114550,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -115081,6 +115353,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -115699,6 +115975,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -116501,6 +116778,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -117119,6 +117400,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -117921,6 +118203,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -118577,6 +118863,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -119379,6 +119666,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -119997,6 +120288,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -120799,6 +121091,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -121455,6 +121751,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -122257,6 +122554,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -122894,6 +123195,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -123705,6 +124007,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -124476,6 +124782,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -125300,6 +125607,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.replayId != null)
                 if ($util.Long)
@@ -125413,6 +125724,1609 @@ export const proto = $root.proto = (() => {
         };
 
         return GoReplayPlayResp;
+    })();
+
+    proto.GoSituationReq = (function() {
+
+        /**
+         * Properties of a GoSituationReq.
+         * @memberof proto
+         * @interface IGoSituationReq
+         */
+
+        /**
+         * Constructs a new GoSituationReq.
+         * @memberof proto
+         * @classdesc Represents a GoSituationReq.
+         * @implements IGoSituationReq
+         * @constructor
+         * @param {proto.IGoSituationReq=} [properties] Properties to set
+         */
+        function GoSituationReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * Creates a new GoSituationReq instance using the specified properties.
+         * @function create
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {proto.IGoSituationReq=} [properties] Properties to set
+         * @returns {proto.GoSituationReq} GoSituationReq instance
+         */
+        GoSituationReq.create = function create(properties) {
+            return new GoSituationReq(properties);
+        };
+
+        /**
+         * Encodes the specified GoSituationReq message. Does not implicitly {@link proto.GoSituationReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {proto.IGoSituationReq} message GoSituationReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoSituationReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoSituationReq message, length delimited. Does not implicitly {@link proto.GoSituationReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {proto.IGoSituationReq} message GoSituationReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoSituationReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoSituationReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoSituationReq} GoSituationReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoSituationReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoSituationReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoSituationReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoSituationReq} GoSituationReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoSituationReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoSituationReq message.
+         * @function verify
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoSituationReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            return null;
+        };
+
+        /**
+         * Creates a GoSituationReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoSituationReq} GoSituationReq
+         */
+        GoSituationReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoSituationReq)
+                return object;
+            return new $root.proto.GoSituationReq();
+        };
+
+        /**
+         * Creates a plain object from a GoSituationReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {proto.GoSituationReq} message GoSituationReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoSituationReq.toObject = function toObject() {
+            return {};
+        };
+
+        /**
+         * Converts this GoSituationReq to JSON.
+         * @function toJSON
+         * @memberof proto.GoSituationReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoSituationReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoSituationReq
+         * @function getTypeUrl
+         * @memberof proto.GoSituationReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoSituationReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoSituationReq";
+        };
+
+        return GoSituationReq;
+    })();
+
+    proto.GoSituationResp = (function() {
+
+        /**
+         * Properties of a GoSituationResp.
+         * @memberof proto
+         * @interface IGoSituationResp
+         * @property {proto.ErrorCode|null} [code] GoSituationResp code
+         * @property {number|null} [step] GoSituationResp step
+         * @property {Array.<number>|null} [ownership] GoSituationResp ownership
+         * @property {Array.<number>|null} [deadStones] GoSituationResp deadStones
+         * @property {number|null} [blackScore] GoSituationResp blackScore
+         * @property {number|null} [whiteScore] GoSituationResp whiteScore
+         */
+
+        /**
+         * Constructs a new GoSituationResp.
+         * @memberof proto
+         * @classdesc Represents a GoSituationResp.
+         * @implements IGoSituationResp
+         * @constructor
+         * @param {proto.IGoSituationResp=} [properties] Properties to set
+         */
+        function GoSituationResp(properties) {
+            this.ownership = [];
+            this.deadStones = [];
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * GoSituationResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.code = 0;
+
+        /**
+         * GoSituationResp step.
+         * @member {number} step
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.step = 0;
+
+        /**
+         * GoSituationResp ownership.
+         * @member {Array.<number>} ownership
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.ownership = $util.emptyArray;
+
+        /**
+         * GoSituationResp deadStones.
+         * @member {Array.<number>} deadStones
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.deadStones = $util.emptyArray;
+
+        /**
+         * GoSituationResp blackScore.
+         * @member {number} blackScore
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.blackScore = 0;
+
+        /**
+         * GoSituationResp whiteScore.
+         * @member {number} whiteScore
+         * @memberof proto.GoSituationResp
+         * @instance
+         */
+        GoSituationResp.prototype.whiteScore = 0;
+
+        /**
+         * Creates a new GoSituationResp instance using the specified properties.
+         * @function create
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {proto.IGoSituationResp=} [properties] Properties to set
+         * @returns {proto.GoSituationResp} GoSituationResp instance
+         */
+        GoSituationResp.create = function create(properties) {
+            return new GoSituationResp(properties);
+        };
+
+        /**
+         * Encodes the specified GoSituationResp message. Does not implicitly {@link proto.GoSituationResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {proto.IGoSituationResp} message GoSituationResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoSituationResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.step);
+            if (message.ownership != null && message.ownership.length) {
+                writer.uint32(/* id 3, wireType 2 =*/26).fork();
+                for (let i = 0; i < message.ownership.length; ++i)
+                    writer.sint32(message.ownership[i]);
+                writer.ldelim();
+            }
+            if (message.deadStones != null && message.deadStones.length) {
+                writer.uint32(/* id 4, wireType 2 =*/34).fork();
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    writer.int32(message.deadStones[i]);
+                writer.ldelim();
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.blackScore);
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                writer.uint32(/* id 6, wireType 0 =*/48).int32(message.whiteScore);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GoSituationResp message, length delimited. Does not implicitly {@link proto.GoSituationResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {proto.IGoSituationResp} message GoSituationResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GoSituationResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a GoSituationResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GoSituationResp} GoSituationResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoSituationResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.GoSituationResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.step = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        if (!(message.ownership && message.ownership.length))
+                            message.ownership = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.ownership.push(reader.sint32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.ownership.push(reader.sint32());
+                        break;
+                    }
+                case 4: {
+                        if (!(message.deadStones && message.deadStones.length))
+                            message.deadStones = [];
+                        if ((tag & 7) === 2) {
+                            let end2 = reader.uint32() + reader.pos;
+                            if (end2 > reader.len)
+                                throw RangeError("index out of range");
+                            reader.len = end2;
+                            while (reader.pos < end2)
+                                message.deadStones.push(reader.int32());
+                            if (reader.pos !== end2)
+                                throw RangeError("index out of range");
+                            reader.len = end;
+                        } else
+                            message.deadStones.push(reader.int32());
+                        break;
+                    }
+                case 5: {
+                        message.blackScore = reader.int32();
+                        break;
+                    }
+                case 6: {
+                        message.whiteScore = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a GoSituationResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GoSituationResp} GoSituationResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GoSituationResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a GoSituationResp message.
+         * @function verify
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GoSituationResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                case 2318:
+                case 2319:
+                    break;
+                }
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                if (!$util.isInteger(message.step))
+                    return "step: integer expected";
+            if (message.ownership != null && Object.hasOwnProperty.call(message, "ownership")) {
+                if (!Array.isArray(message.ownership))
+                    return "ownership: array expected";
+                for (let i = 0; i < message.ownership.length; ++i)
+                    if (!$util.isInteger(message.ownership[i]))
+                        return "ownership: integer[] expected";
+            }
+            if (message.deadStones != null && Object.hasOwnProperty.call(message, "deadStones")) {
+                if (!Array.isArray(message.deadStones))
+                    return "deadStones: array expected";
+                for (let i = 0; i < message.deadStones.length; ++i)
+                    if (!$util.isInteger(message.deadStones[i]))
+                        return "deadStones: integer[] expected";
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                if (!$util.isInteger(message.blackScore))
+                    return "blackScore: integer expected";
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                if (!$util.isInteger(message.whiteScore))
+                    return "whiteScore: integer expected";
+            return null;
+        };
+
+        /**
+         * Creates a GoSituationResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GoSituationResp} GoSituationResp
+         */
+        GoSituationResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.GoSituationResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.GoSituationResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.GoSituationResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            case "GoReplayUnavailable":
+            case 2318:
+                message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
+            }
+            if (object.step != null)
+                message.step = object.step | 0;
+            if (object.ownership) {
+                if (!Array.isArray(object.ownership))
+                    throw TypeError(".proto.GoSituationResp.ownership: array expected");
+                message.ownership = [];
+                for (let i = 0; i < object.ownership.length; ++i)
+                    message.ownership[i] = object.ownership[i] | 0;
+            }
+            if (object.deadStones) {
+                if (!Array.isArray(object.deadStones))
+                    throw TypeError(".proto.GoSituationResp.deadStones: array expected");
+                message.deadStones = [];
+                for (let i = 0; i < object.deadStones.length; ++i)
+                    message.deadStones[i] = object.deadStones[i] | 0;
+            }
+            if (object.blackScore != null)
+                message.blackScore = object.blackScore | 0;
+            if (object.whiteScore != null)
+                message.whiteScore = object.whiteScore | 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GoSituationResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {proto.GoSituationResp} message GoSituationResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GoSituationResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults) {
+                object.ownership = [];
+                object.deadStones = [];
+            }
+            if (options.defaults) {
+                object.code = options.enums === String ? "ErrOk" : 0;
+                object.step = 0;
+                object.blackScore = 0;
+                object.whiteScore = 0;
+            }
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            if (message.step != null && Object.hasOwnProperty.call(message, "step"))
+                object.step = message.step;
+            if (message.ownership && message.ownership.length) {
+                object.ownership = [];
+                for (let j = 0; j < message.ownership.length; ++j)
+                    object.ownership[j] = message.ownership[j];
+            }
+            if (message.deadStones && message.deadStones.length) {
+                object.deadStones = [];
+                for (let j = 0; j < message.deadStones.length; ++j)
+                    object.deadStones[j] = message.deadStones[j];
+            }
+            if (message.blackScore != null && Object.hasOwnProperty.call(message, "blackScore"))
+                object.blackScore = message.blackScore;
+            if (message.whiteScore != null && Object.hasOwnProperty.call(message, "whiteScore"))
+                object.whiteScore = message.whiteScore;
+            return object;
+        };
+
+        /**
+         * Converts this GoSituationResp to JSON.
+         * @function toJSON
+         * @memberof proto.GoSituationResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GoSituationResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for GoSituationResp
+         * @function getTypeUrl
+         * @memberof proto.GoSituationResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        GoSituationResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.GoSituationResp";
+        };
+
+        return GoSituationResp;
     })();
 
     proto.GoMatchSuccessPush = (function() {
@@ -132542,6 +134456,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -133350,6 +135265,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -134010,6 +135929,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.remainBeans != null && Object.hasOwnProperty.call(message, "remainBeans"))
@@ -134815,6 +136735,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.remainBeans != null)
                 if ($util.Long)
@@ -135517,6 +137441,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -136319,6 +138244,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -136937,6 +138866,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -137739,6 +139669,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -138357,6 +140291,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -139159,6 +141094,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -139815,6 +141754,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -140617,6 +142557,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -141254,6 +143198,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -142065,6 +144010,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -142788,6 +144737,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -143601,6 +145551,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.replayId != null)
@@ -149403,6 +151357,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -150210,6 +152165,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -150894,6 +152853,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.guilds != null && Object.hasOwnProperty.call(message, "guilds")) {
@@ -151705,6 +153665,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.guilds) {
                 if (!Array.isArray(object.guilds))
@@ -152440,6 +154404,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.guild != null && Object.hasOwnProperty.call(message, "guild")) {
@@ -153247,6 +155212,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.guild != null) {
                 if (!$util.isObject(object.guild))
@@ -153958,6 +155927,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.joinedImmediately != null && Object.hasOwnProperty.call(message, "joinedImmediately"))
@@ -154768,6 +156738,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.joinedImmediately != null)
                 message.joinedImmediately = Boolean(object.joinedImmediately);
@@ -155478,6 +157452,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -156280,6 +158255,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -156952,6 +158931,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -157754,6 +159734,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -158372,6 +160356,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -159174,6 +161159,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -159830,6 +161819,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -160632,6 +162622,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -161288,6 +163282,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -162090,6 +164085,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -162815,6 +164814,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -163617,6 +165617,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -164289,6 +166293,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -165091,6 +167096,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -165709,6 +167718,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -166510,6 +168520,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             return message;
@@ -169395,6 +171409,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -170209,6 +172224,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -171022,6 +173041,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.itemId != null && Object.hasOwnProperty.call(message, "itemId"))
@@ -171847,6 +173867,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.itemId != null)
@@ -175058,6 +177082,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.player != null && Object.hasOwnProperty.call(message, "player")) {
@@ -175871,6 +177896,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.player != null) {
                 if (!$util.isObject(object.player))
@@ -176593,6 +178622,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.message != null && Object.hasOwnProperty.call(message, "message"))
@@ -177397,6 +179427,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.message != null)
@@ -179331,6 +181365,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mails != null && Object.hasOwnProperty.call(message, "mails")) {
@@ -180151,6 +182186,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.mails) {
                 if (!Array.isArray(object.mails))
@@ -180871,6 +182910,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -181678,6 +183718,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -182398,6 +184442,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -183205,6 +185250,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -183925,6 +185974,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mail != null && Object.hasOwnProperty.call(message, "mail")) {
@@ -184732,6 +186782,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.mail != null) {
                 if (!$util.isObject(object.mail))
@@ -185510,6 +187564,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.claimedMailIds != null && Object.hasOwnProperty.call(message, "claimedMailIds")) {
@@ -186337,6 +188392,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.claimedMailIds) {
                 if (!Array.isArray(object.claimedMailIds))
@@ -187127,6 +189186,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.deletedMailIds != null && Object.hasOwnProperty.call(message, "deletedMailIds")) {
@@ -187935,6 +189995,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.deletedMailIds) {
@@ -190377,6 +192441,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tiers != null && Object.hasOwnProperty.call(message, "tiers")) {
@@ -191188,6 +193253,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tiers) {
                 if (!Array.isArray(object.tiers))
@@ -191906,6 +193975,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.tierId != null && Object.hasOwnProperty.call(message, "tierId"))
@@ -192717,6 +194787,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.tierId != null)
                 message.tierId = object.tierId | 0;
@@ -193367,6 +195441,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -194169,6 +196244,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -194825,6 +196904,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -195627,6 +197707,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -196307,6 +198391,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -197109,6 +199194,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -197727,6 +199816,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -198529,6 +200619,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -199185,6 +201279,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -199987,6 +202082,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -200605,6 +202704,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -201407,6 +203507,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -202025,6 +204129,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -202827,6 +204932,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -203498,6 +205607,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.enabled != null && Object.hasOwnProperty.call(message, "enabled"))
@@ -204303,6 +206413,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.enabled != null)
                 message.enabled = Boolean(object.enabled);
@@ -204946,6 +207060,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.games != null && Object.hasOwnProperty.call(message, "games")) {
@@ -205757,6 +207872,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.games) {
                 if (!Array.isArray(object.games))
@@ -206529,6 +208648,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.replayId != null && Object.hasOwnProperty.call(message, "replayId"))
@@ -207359,6 +209479,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.replayId != null)
@@ -217669,6 +219793,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.modes != null && Object.hasOwnProperty.call(message, "modes")) {
@@ -218486,6 +220611,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.modes) {
                 if (!Array.isArray(object.modes))
@@ -219214,6 +221343,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -220019,6 +222149,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -220674,6 +222808,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.queueSize != null && Object.hasOwnProperty.call(message, "queueSize"))
@@ -221479,6 +223614,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.queueSize != null)
                 message.queueSize = object.queueSize | 0;
@@ -222103,6 +224242,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -222905,6 +225045,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -223605,6 +225749,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -224412,6 +226557,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -225093,6 +227242,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -225895,6 +228045,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -226582,6 +228736,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.lobby != null && Object.hasOwnProperty.call(message, "lobby")) {
@@ -227389,6 +229544,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.lobby != null) {
                 if (!$util.isObject(object.lobby))
@@ -228016,6 +230175,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -228818,6 +230978,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -229474,6 +231638,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -230276,6 +232441,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -231053,6 +233222,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -231855,6 +234025,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -232488,6 +234662,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.roomId != null && Object.hasOwnProperty.call(message, "roomId"))
@@ -233293,6 +235468,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.roomId != null)
                 if ($util.Long)
@@ -234041,6 +236220,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -234843,6 +237023,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -235523,6 +237707,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -236325,6 +238510,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -237002,6 +239191,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -237804,6 +239994,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -238484,6 +240678,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -239286,6 +241481,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -240030,6 +242229,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.currentServerFrame != null && Object.hasOwnProperty.call(message, "currentServerFrame"))
@@ -240850,6 +243050,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.currentServerFrame != null)
                 message.currentServerFrame = object.currentServerFrame | 0;
@@ -241539,6 +243743,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -242340,6 +244545,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             return message;
@@ -243146,6 +245355,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             return null;
@@ -243948,6 +246158,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             return message;
         };
@@ -244585,6 +246799,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.replays != null && Object.hasOwnProperty.call(message, "replays")) {
@@ -245395,6 +247610,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.replays) {
@@ -246243,6 +248462,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.matchInit != null && Object.hasOwnProperty.call(message, "matchInit")) {
@@ -247096,6 +249316,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.matchInit != null) {
@@ -258911,6 +261135,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.rankType != null && Object.hasOwnProperty.call(message, "rankType"))
@@ -259740,6 +261965,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             switch (object.rankType) {
@@ -260825,6 +263054,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -261631,6 +263861,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.shelf != null) {
@@ -262466,6 +264700,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.shelf != null && Object.hasOwnProperty.call(message, "shelf")) {
@@ -263281,6 +265516,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.shelf != null) {
@@ -264964,6 +267203,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.city != null && Object.hasOwnProperty.call(message, "city")) {
@@ -265771,6 +268011,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.city != null) {
                 if (!$util.isObject(object.city))
@@ -266511,6 +268755,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.gainedFood != null && Object.hasOwnProperty.call(message, "gainedFood"))
@@ -267330,6 +269575,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.gainedFood != null)
                 if ($util.Long)
@@ -268109,6 +270358,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -268921,6 +271171,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -269671,6 +271925,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.finished != null && Object.hasOwnProperty.call(message, "finished"))
@@ -270481,6 +272736,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.finished != null)
                 message.finished = Boolean(object.finished);
@@ -271181,6 +273440,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -271993,6 +274253,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -272720,6 +274984,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -273532,6 +275797,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -274285,6 +276554,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.queue != null && Object.hasOwnProperty.call(message, "queue")) {
@@ -275097,6 +277367,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.queue != null) {
                 if (!$util.isObject(object.queue))
@@ -275824,6 +278098,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -276636,6 +278911,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -277339,6 +279618,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -278151,6 +280431,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -278878,6 +281162,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.hero != null && Object.hasOwnProperty.call(message, "hero")) {
@@ -279690,6 +281975,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.hero != null) {
                 if (!$util.isObject(object.hero))
@@ -280387,6 +282676,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.presets != null && Object.hasOwnProperty.call(message, "presets")) {
@@ -281197,6 +283487,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.presets) {
@@ -286271,6 +288565,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.items != null && Object.hasOwnProperty.call(message, "items")) {
@@ -287082,6 +289377,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.items) {
                 if (!Array.isArray(object.items))
@@ -287794,6 +290093,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.helpedCount != null && Object.hasOwnProperty.call(message, "helpedCount"))
@@ -288599,6 +290899,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.helpedCount != null)
                 message.helpedCount = object.helpedCount | 0;
@@ -289369,6 +291673,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.guildTechLevels != null && Object.hasOwnProperty.call(message, "guildTechLevels")) {
@@ -290192,6 +292497,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.guildTechLevels) {
@@ -291043,6 +293352,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.objId != null && Object.hasOwnProperty.call(message, "objId"))
@@ -291848,6 +294158,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.objId != null)
                 if ($util.Long)
@@ -292507,6 +294821,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.rallies != null && Object.hasOwnProperty.call(message, "rallies")) {
@@ -293317,6 +295632,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.rallies) {
@@ -294259,6 +296578,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -295065,6 +297385,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.rally != null) {
@@ -295890,6 +298214,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.rally != null && Object.hasOwnProperty.call(message, "rally")) {
@@ -296697,6 +299022,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.rally != null) {
                 if (!$util.isObject(object.rally))
@@ -297471,6 +299800,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -298299,6 +300629,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.mapId != null)
@@ -299138,6 +301472,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.currentSectorId != null && Object.hasOwnProperty.call(message, "currentSectorId"))
@@ -299970,6 +302305,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.currentSectorId != null)
                 message.currentSectorId = object.currentSectorId | 0;
@@ -300771,6 +303110,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.newSectorId != null && Object.hasOwnProperty.call(message, "newSectorId"))
@@ -301585,6 +303925,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.newSectorId != null)
                 message.newSectorId = object.newSectorId | 0;
@@ -302363,6 +304707,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.seasonId != null && Object.hasOwnProperty.call(message, "seasonId"))
@@ -303198,6 +305543,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.seasonId != null)
                 message.seasonId = object.seasonId | 0;
@@ -303967,6 +306316,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.kvkMapId != null && Object.hasOwnProperty.call(message, "kvkMapId"))
@@ -304778,6 +307128,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.kvkMapId != null)
                 message.kvkMapId = object.kvkMapId | 0;
@@ -305457,6 +307811,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.homeMapId != null && Object.hasOwnProperty.call(message, "homeMapId"))
@@ -306267,6 +308622,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.homeMapId != null)
@@ -310342,6 +312701,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.mapId != null && Object.hasOwnProperty.call(message, "mapId"))
@@ -311147,6 +313507,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.mapId != null)
                 message.mapId = object.mapId | 0;
@@ -311864,6 +314228,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.detail != null && Object.hasOwnProperty.call(message, "detail")) {
@@ -312671,6 +315036,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.detail != null) {
                 if (!$util.isObject(object.detail))
@@ -313469,6 +315838,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.found != null && Object.hasOwnProperty.call(message, "found"))
@@ -314278,6 +316648,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.found != null)
@@ -315430,6 +317804,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -316236,6 +318611,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.troop != null) {
@@ -317081,6 +319460,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -317888,6 +320268,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -318608,6 +320992,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -319415,6 +321800,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -320111,6 +322500,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -320918,6 +323308,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -321661,6 +324055,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.troop != null && Object.hasOwnProperty.call(message, "troop")) {
@@ -322468,6 +324863,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.troop != null) {
                 if (!$util.isObject(object.troop))
@@ -323210,6 +325609,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.newX != null && Object.hasOwnProperty.call(message, "newX"))
@@ -324018,6 +326418,10 @@ export const proto = $root.proto = (() => {
             case 2318:
                 message.code = 2318;
                 break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
             }
             if (object.newX != null)
                 message.newX = object.newX | 0;
@@ -324700,6 +327104,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.shieldEndTimeMs != null && Object.hasOwnProperty.call(message, "shieldEndTimeMs"))
@@ -325504,6 +327909,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.shieldEndTimeMs != null)
@@ -326341,6 +328750,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.bookmarks != null && Object.hasOwnProperty.call(message, "bookmarks")) {
@@ -327151,6 +329561,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.bookmarks) {
@@ -336329,6 +338743,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.pages != null && Object.hasOwnProperty.call(message, "pages")) {
@@ -337139,6 +339554,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.pages) {
@@ -337970,6 +340389,7 @@ export const proto = $root.proto = (() => {
                 case 2316:
                 case 2317:
                 case 2318:
+                case 2319:
                     break;
                 }
             if (message.addedBeans != null && Object.hasOwnProperty.call(message, "addedBeans"))
@@ -338783,6 +341203,10 @@ export const proto = $root.proto = (() => {
             case "GoReplayUnavailable":
             case 2318:
                 message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
                 break;
             }
             if (object.addedBeans != null)

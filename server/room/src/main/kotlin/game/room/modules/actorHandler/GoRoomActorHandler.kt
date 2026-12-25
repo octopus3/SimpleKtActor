@@ -42,6 +42,8 @@ import game.rpc.proto.GoRoomResignAnswer
 import game.rpc.proto.GoRoomResignAsk
 import game.rpc.proto.GoRoomShutdownAnswer
 import game.rpc.proto.GoRoomShutdownAsk
+import game.rpc.proto.GoRoomSituationSnapshotAnswer
+import game.rpc.proto.GoRoomSituationSnapshotAsk
 
 /*
  功能：GoRoomActor 的消息注册入口。
@@ -161,6 +163,11 @@ class GoRoomActorHandler : IActorHandler {
             //功能：（Room.GoCountingManager KataGo 死子判定完成 -> Room.GoRoomActor）按中国规则数子并推送待确认结果。
             protoRequest<GoRoomCountingReadyAsk, GoRoomCountingReadyAnswer> { actor ->
                 goRoomService.handleGoRoomCountingReady(actor, this)
+            }
+
+            //功能：（Room.GoSituationManager -> Room.GoRoomActor）形势判断前校验棋手身份并复制棋盘快照。
+            protoRequest<GoRoomSituationSnapshotAsk, GoRoomSituationSnapshotAnswer> { actor ->
+                goRoomService.handleGoRoomSituationSnapshot(actor, this)
             }
         }
     }

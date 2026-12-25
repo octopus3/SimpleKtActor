@@ -244,4 +244,5 @@ enum ErrorCode {
   GoUndoAlreadyPending = 2316;      // 已有待处理的围棋悔棋申请
   GoUndoNoPending = 2317;           // 当前没有可回应的围棋悔棋申请
   GoReplayUnavailable = 2318;       // 围棋棋谱已过期、不存在或当前玩家无权查看
+  GoSituationUnavailable = 2319;    // 围棋形势判断引擎暂不可用
 }

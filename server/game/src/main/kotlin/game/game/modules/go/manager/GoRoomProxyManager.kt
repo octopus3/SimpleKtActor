@@ -21,6 +21,7 @@ import game.proto.GoMoveReq
 import game.proto.GoMoveResp
 import game.proto.GoPassResp
 import game.proto.GoResignResp
+import game.proto.GoSituationResp
 import game.proto.GoUndoResp
 import game.proto.GoUndoRespondReq
 import game.proto.GoUndoRespondResp
@@ -37,6 +38,7 @@ import game.rpc.proto.GoRoomUndoAsk
 import game.rpc.proto.GoRoomUndoRespondAsk
 import game.rpc.proto.GoRoomResignAsk
 import game.rpc.proto.GoRoomRpcServiceGrpcKt.GoRoomRpcServiceCoroutineStub
+import game.rpc.proto.GoRoomSituationAsk
 
 /*
  功能：Game 侧围棋对局操作与房间聊天转发管理器，把 Room 返回的 Resp 直接回给客户端。
@@ -195,6 +197,25 @@ object GoRoomProxyManager : IService {
                     .build(),
             )
         }?.response ?: GoUndoRespondResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build()
+        playerService.postToClient(player, response)
+    }
+
+    /*
+     功能：转发形势判断请求至当前围棋房间，Room 超时或不可达时返回引擎不可用，由客户端退回本地估算。
+     */
+    suspend fun handleGoSituation(player: Player) {
+        if (player.activeGameType != GameType.GameGo || player.roomId == null) {
+            playerService.postToClient(player, GoSituationResp.newBuilder().setCode(ErrorCode.GoRoomNotFound).build())
+            return
+        }
+        val response = callCurrentGoRoom(player) { roomId ->
+            goSituation(
+                GoRoomSituationAsk.newBuilder()
+                    .setPlayerId(player.playerId)
+                    .setRoomId(roomId)
+                    .build(),
+            )
+        }?.response ?: GoSituationResp.newBuilder().setCode(ErrorCode.GoSituationUnavailable).build()
         playerService.postToClient(player, response)
     }
 

@@ -4,6 +4,7 @@ import { proto } from '../proto/game_proto'
 import { decodeView, type ProtoView } from '../net/protoView'
 import { errorCodeText } from '../net/errorText'
 import { globalConfig } from '../config/globalConfig'
+import { estimateGoSituation, type GoSituation } from '../utils/goSituation'
 import { useGameStore } from './gameStore'
 
 export const useGoStore = defineStore('go', () => {
@@ -34,6 +35,15 @@ export const useGoStore = defineStore('go', () => {
   const countingComputing = ref(false)
   // 待确认的数子结果
   const countingOffer = ref<ProtoView<proto.IGoCountingOfferPush> | null>(null)
+  // 有人不同意数子结果时的提示文案
+  const countingRejectNotice = ref('')
+
+  // ==================== 形势判断 ====================
+  const situationVisible = ref(false)
+  const situationLoading = ref(false)
+  const situationResult = ref<GoSituation | null>(null)
+  // 结果是否来自服务端 KataGo（否则为前端粗略估算）
+  const situationFromEngine = ref(false)
 
   // ==================== 72 小时棋谱回放 ====================
   const replayGames = ref<ProtoView<proto.IGoReplaySummary>[]>([])
@@ -94,6 +104,56 @@ export const useGoStore = defineStore('go', () => {
 
   function respondCounting(accept: boolean) {
     send(proto.MsgId.MsgGoCountingRespondReq, proto.GoCountingRespondReq.encode({ accept }).finish())
+  }
+
+  function dismissCountingReject() {
+    countingRejectNotice.value = ''
+  }
+
+  function requestSituation() {
+    situationVisible.value = true
+    situationLoading.value = true
+    situationResult.value = null
+    send(proto.MsgId.MsgGoSituationReq, proto.GoSituationReq.encode({}).finish())
+  }
+
+  // 棋盘任何变化都会让判断结果过期，直接关闭
+  function closeSituation() {
+    situationVisible.value = false
+    situationLoading.value = false
+    situationResult.value = null
+  }
+
+  function applySituationResp(resp: ProtoView<proto.IGoSituationResp>) {
+    if (!situationVisible.value || !situationLoading.value) {
+      return
+    }
+    situationLoading.value = false
+    if (resp.code === proto.ErrorCode.GoSituationUnavailable) {
+      situationFromEngine.value = false
+      situationResult.value = estimateGoSituation(board.value, boardSize.value)
+      return
+    }
+    if (resp.code !== proto.ErrorCode.ErrOk) {
+      closeSituation()
+      gameStore.showToast(errorCodeText(resp.code), true)
+      return
+    }
+    if ((resp.step ?? 0) !== totalSteps.value) {
+      closeSituation()
+      return
+    }
+    situationFromEngine.value = true
+    situationResult.value = {
+      ownership: resp.ownership ?? [],
+      deadStones: resp.deadStones ?? [],
+      blackScore: (resp.blackScore ?? 0) / 10,
+      whiteScore: (resp.whiteScore ?? 0) / 10,
+    }
+  }
+
+  function nicknameOfRoomPlayer(playerId?: string | null): string {
+    return roomPlayers.value.find((p) => p.brief?.playerId === playerId)?.brief?.nickname || '对手'
   }
 
   function requestUndo() {
@@ -165,6 +225,8 @@ export const useGoStore = defineStore('go', () => {
     finishData.value = null
     countingComputing.value = false
     countingOffer.value = null
+    countingRejectNotice.value = ''
+    closeSituation()
   }
 
   function leaveFinishedRoom() {
@@ -206,6 +268,7 @@ export const useGoStore = defineStore('go', () => {
     }
     countingComputing.value = !!snap.countingComputing
     countingOffer.value = snap.pendingCounting ?? null
+    closeSituation()
     gameStore.roomChats = snap.recentChats || []
     // 重连时若对手的求和仍待回应，恢复求和确认弹窗
     if (pendingDrawOfferBy.value && pendingDrawOfferBy.value !== gameStore.myPlayerId) {
@@ -218,6 +281,7 @@ export const useGoStore = defineStore('go', () => {
   }
 
   function applyMove(push: ProtoView<proto.IGoMovePush>) {
+    closeSituation()
     const move = push.move
     if (move && !move.isPass) {
       const nextBoard = [...board.value]
@@ -357,6 +421,8 @@ export const useGoStore = defineStore('go', () => {
       case proto.MsgId.MsgGoCountingOfferPush: {
         countingComputing.value = false
         countingOffer.value = decodeView(proto.GoCountingOfferPush, body)
+        countingRejectNotice.value = ''
+        closeSituation()
         break
       }
       case proto.MsgId.MsgGoCountingResultPush: {
@@ -366,8 +432,14 @@ export const useGoStore = defineStore('go', () => {
         if (!push.accepted) {
           currentTurn.value = push.nextTurn ?? proto.GoPieceColor.GoEmpty
           consecutivePasses.value = 0
-          gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已拒绝数子结果，继续对局' : '对手拒绝了数子结果，继续对局')
+          countingRejectNotice.value = push.responderId === gameStore.myPlayerId
+            ? '您不同意数子结果，对局继续'
+            : `${nicknameOfRoomPlayer(push.responderId)} 不同意数子结果，对局继续`
         }
+        break
+      }
+      case proto.MsgId.MsgGoSituationResp: {
+        applySituationResp(decodeView(proto.GoSituationResp, body))
         break
       }
       case proto.MsgId.MsgGoUndoResp: {
@@ -388,6 +460,7 @@ export const useGoStore = defineStore('go', () => {
         pendingUndoOfferBy.value = ''
         incomingUndoOffer.value = null
         if (push.accepted) {
+          closeSituation()
           gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已同意对手悔棋' : '对手已同意悔棋，请重新落子')
         } else {
           gameStore.showToast(push.responderId === gameStore.myPlayerId ? '已拒绝对手悔棋' : '对手拒绝了您的悔棋申请')
@@ -404,6 +477,8 @@ export const useGoStore = defineStore('go', () => {
         incomingUndoOffer.value = null
         countingComputing.value = false
         countingOffer.value = null
+        countingRejectNotice.value = ''
+        closeSituation()
         finishData.value = push
         break
       }
@@ -467,6 +542,11 @@ export const useGoStore = defineStore('go', () => {
     finishData,
     countingComputing,
     countingOffer,
+    countingRejectNotice,
+    situationVisible,
+    situationLoading,
+    situationResult,
+    situationFromEngine,
     myRoomPlayer,
     isMyTurn,
     countingInProgress,
@@ -480,6 +560,9 @@ export const useGoStore = defineStore('go', () => {
     respondDraw,
     requestCounting,
     respondCounting,
+    dismissCountingReject,
+    requestSituation,
+    closeSituation,
     requestUndo,
     respondUndo,
     leaveFinishedRoom,

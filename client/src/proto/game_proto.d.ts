@@ -1630,7 +1630,8 @@ export namespace proto {
         GoUndoUnavailable = 2315,
         GoUndoAlreadyPending = 2316,
         GoUndoNoPending = 2317,
-        GoReplayUnavailable = 2318
+        GoReplayUnavailable = 2318,
+        GoSituationUnavailable = 2319
     }
 
     /** Properties of an AuctionListReq. */
@@ -8572,6 +8573,8 @@ export namespace proto {
         MsgGoReplayListResp = 2326,
         MsgGoReplayPlayReq = 2327,
         MsgGoReplayPlayResp = 2328,
+        MsgGoSituationReq = 2329,
+        MsgGoSituationResp = 2330,
         MsgGoMatchSuccessPush = 2350,
         MsgGoRoomSnapshotPush = 2352,
         MsgGoMovePush = 2354,
@@ -22819,6 +22822,224 @@ export namespace proto {
 
         /**
          * Gets the default type url for GoReplayPlayResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoSituationReq. */
+    interface IGoSituationReq {
+    }
+
+    /** Represents a GoSituationReq. */
+    class GoSituationReq implements IGoSituationReq {
+
+        /**
+         * Constructs a new GoSituationReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoSituationReq);
+
+        /**
+         * Creates a new GoSituationReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoSituationReq instance
+         */
+        public static create(properties?: proto.IGoSituationReq): proto.GoSituationReq;
+
+        /**
+         * Encodes the specified GoSituationReq message. Does not implicitly {@link proto.GoSituationReq.verify|verify} messages.
+         * @param message GoSituationReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoSituationReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoSituationReq message, length delimited. Does not implicitly {@link proto.GoSituationReq.verify|verify} messages.
+         * @param message GoSituationReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoSituationReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoSituationReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoSituationReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoSituationReq;
+
+        /**
+         * Decodes a GoSituationReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoSituationReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoSituationReq;
+
+        /**
+         * Verifies a GoSituationReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoSituationReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoSituationReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoSituationReq;
+
+        /**
+         * Creates a plain object from a GoSituationReq message. Also converts values to other types if specified.
+         * @param message GoSituationReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoSituationReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoSituationReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoSituationReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GoSituationResp. */
+    interface IGoSituationResp {
+
+        /** GoSituationResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** GoSituationResp step */
+        step?: (number|null);
+
+        /** GoSituationResp ownership */
+        ownership?: (number[]|null);
+
+        /** GoSituationResp deadStones */
+        deadStones?: (number[]|null);
+
+        /** GoSituationResp blackScore */
+        blackScore?: (number|null);
+
+        /** GoSituationResp whiteScore */
+        whiteScore?: (number|null);
+    }
+
+    /** Represents a GoSituationResp. */
+    class GoSituationResp implements IGoSituationResp {
+
+        /**
+         * Constructs a new GoSituationResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGoSituationResp);
+
+        /** GoSituationResp code. */
+        public code: proto.ErrorCode;
+
+        /** GoSituationResp step. */
+        public step: number;
+
+        /** GoSituationResp ownership. */
+        public ownership: number[];
+
+        /** GoSituationResp deadStones. */
+        public deadStones: number[];
+
+        /** GoSituationResp blackScore. */
+        public blackScore: number;
+
+        /** GoSituationResp whiteScore. */
+        public whiteScore: number;
+
+        /**
+         * Creates a new GoSituationResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GoSituationResp instance
+         */
+        public static create(properties?: proto.IGoSituationResp): proto.GoSituationResp;
+
+        /**
+         * Encodes the specified GoSituationResp message. Does not implicitly {@link proto.GoSituationResp.verify|verify} messages.
+         * @param message GoSituationResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGoSituationResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GoSituationResp message, length delimited. Does not implicitly {@link proto.GoSituationResp.verify|verify} messages.
+         * @param message GoSituationResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGoSituationResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GoSituationResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GoSituationResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GoSituationResp;
+
+        /**
+         * Decodes a GoSituationResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GoSituationResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GoSituationResp;
+
+        /**
+         * Verifies a GoSituationResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GoSituationResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GoSituationResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GoSituationResp;
+
+        /**
+         * Creates a plain object from a GoSituationResp message. Also converts values to other types if specified.
+         * @param message GoSituationResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GoSituationResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GoSituationResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GoSituationResp
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */

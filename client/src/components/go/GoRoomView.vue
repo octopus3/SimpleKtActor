@@ -14,8 +14,13 @@
           <button class="btn" :disabled="go.roomFinished || go.countingInProgress || !!go.pendingUndoOfferBy || !canRequestUndo" @click="go.requestUndo()">
             {{ go.pendingUndoOfferBy === store.myPlayerId ? '已申请悔棋...' : '悔棋' }}
           </button>
-          <button class="btn" :class="{ 'is-active': showSituation }" :disabled="go.roomFinished" @click="showSituation = !showSituation">
-            {{ showSituation ? '关闭形势' : '形势判断' }}
+          <button
+            class="btn"
+            :class="{ 'is-active': go.situationVisible }"
+            :disabled="go.roomFinished || go.countingInProgress"
+            @click="toggleSituation"
+          >
+            {{ situationBtnText }}
           </button>
           <button class="btn" :disabled="go.roomFinished || go.countingInProgress" @click="onRequestCounting">申请数子</button>
           <button class="btn warn" :disabled="go.roomFinished || go.countingInProgress || !!go.pendingDrawOfferBy" @click="go.offerDraw()">
@@ -66,15 +71,20 @@
           <div class="board-desc">
             第 {{ go.totalSteps }} 手 · {{ passText }} · 中国规则数子，双方连续各虚着一次或申请数子后进入数子确认
           </div>
-          <div v-if="situation" class="board-situation">
+          <div v-if="go.situationVisible && go.situationLoading" class="board-situation">
+            <div class="situation-desc">正在分析形势（判断死活与归属）...</div>
+          </div>
+          <div v-else-if="situation" class="board-situation">
             <div class="situation-main">
               <span>形势判断：黑 {{ situation.blackScore.toFixed(1) }} 目 · 白 {{ situation.whiteScore.toFixed(1) }} 目（含贴目 7.5）</span>
               <span class="situation-diff" :class="situationDiffClass">{{ situationMyLeadText }}</span>
             </div>
-            <div class="situation-desc">前端粗略估算，仅供参考，最终以数子结果为准</div>
+            <div class="situation-desc">
+              {{ go.situationFromEngine ? 'AI 引擎判断死活与归属，打叉的为判定死子，仅供参考，最终以数子结果为准' : '引擎暂不可用，以下为前端粗略估算，仅供参考' }}
+            </div>
           </div>
 
-          <!-- 数子判定与确认面板（不遮挡棋盘，便于查看死子标记） -->
+          <!-- 数子判定与确认面板（弹窗收起后在棋盘下方保留，便于对照死子标记） -->
           <div v-if="go.countingComputing" class="board-counting">
             <div class="counting-title">正在判定死子并按中国规则数子...</div>
           </div>
@@ -86,11 +96,14 @@
             <div class="counting-desc">
               棋盘上半透明并打叉的棋子为判定的死子（共 {{ go.countingOffer.deadStones?.length ?? 0 }} 颗），已计入对方。
             </div>
-            <div v-if="go.needMyCountingConfirm" class="counting-actions">
-              <button class="btn success" @click="go.respondCounting(true)">同意结果并终局</button>
-              <button class="btn danger" @click="go.respondCounting(false)">不同意，继续下</button>
+            <div class="counting-actions">
+              <template v-if="go.needMyCountingConfirm">
+                <button class="btn success" @click="go.respondCounting(true)">同意</button>
+                <button class="btn danger" @click="go.respondCounting(false)">不同意，继续下</button>
+              </template>
+              <button class="btn" @click="countingModalHidden = false">查看数子结果</button>
             </div>
-            <div v-else class="counting-desc">已确认，等待对手确认数子结果...</div>
+            <div v-if="!go.needMyCountingConfirm" class="counting-desc">{{ countingWaitingText }}</div>
           </div>
         </section>
 
@@ -111,6 +124,46 @@
           <div class="draw-actions">
             <button class="btn success" @click="go.respondDraw(true)">同意和棋</button>
             <button class="btn danger" @click="go.respondDraw(false)">拒绝继续下</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数子结果确认弹窗（双方都同意才终局，可收起查看棋盘上的死子标记） -->
+      <div v-if="go.countingOffer && !countingModalHidden" class="modal-mask">
+        <div class="modal-card counting-modal-content">
+          <h3 class="counting-modal-title">数子结果</h3>
+          <p class="counting-modal-desc">{{ countingTitle }}</p>
+          <p class="counting-modal-score">
+            黑 {{ formatScore(go.countingOffer.blackScore) }} 目 : 白 {{ formatScore(go.countingOffer.whiteScore) }} 目（含贴目 7.5）
+          </p>
+          <p class="counting-modal-lead">{{ countingLeadText }}</p>
+          <p class="counting-modal-desc">
+            判定死子 {{ go.countingOffer.deadStones?.length ?? 0 }} 颗（棋盘上半透明打叉），已计入对方
+          </p>
+          <div class="counting-modal-list">
+            <div v-for="roomPlayer in sortedPlayers" :key="roomPlayer.brief?.playerId || ''" class="counting-modal-item">
+              <span class="item-name">{{ nicknameOf(roomPlayer.brief?.playerId) }}</span>
+              <span class="item-status" :class="isCountingWaiting(roomPlayer.brief?.playerId) ? 'is-waiting' : 'is-agreed'">
+                {{ isCountingWaiting(roomPlayer.brief?.playerId) ? '待确认' : '已同意' }}
+              </span>
+            </div>
+          </div>
+          <div v-if="go.needMyCountingConfirm" class="draw-actions">
+            <button class="btn success" @click="go.respondCounting(true)">同意结果</button>
+            <button class="btn danger" @click="go.respondCounting(false)">不同意，继续下</button>
+          </div>
+          <p v-else class="counting-modal-desc">{{ countingWaitingText }}</p>
+          <button class="btn counting-modal-btn" @click="countingModalHidden = true">收起，查看棋盘死子</button>
+        </div>
+      </div>
+
+      <!-- 有人不同意数子结果的提示弹窗 -->
+      <div v-if="go.countingRejectNotice && !go.finishData" class="modal-mask">
+        <div class="modal-card">
+          <h3>数子未通过</h3>
+          <p>{{ go.countingRejectNotice }}</p>
+          <div class="draw-actions">
+            <button class="btn primary" @click="go.dismissCountingReject()">知道了</button>
           </div>
         </div>
       </div>
@@ -157,7 +210,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import GoBoard from './GoBoard.vue'
 import GameDialog from '../GameDialog.vue'
 import NoticeDot from '../NoticeDot.vue'
@@ -165,29 +218,50 @@ import ChatPanel from '../ChatPanel.vue'
 import { proto } from '../../proto/game_proto'
 import { useGameStore } from '../../stores/gameStore'
 import { useGoStore } from '../../stores/goStore'
-import { estimateGoSituation } from '../../utils/goSituation'
 
 const BLACK = proto.GoPieceColor.GoBlack
 
 const store = useGameStore()
 const go = useGoStore()
 const showChat = ref(false)
-const showSituation = ref(false)
+// 数子结果弹窗被收起（查看棋盘死子），新的数子结果到达时重新弹出
+const countingModalHidden = ref(false)
+
+watch(() => !!go.countingOffer, (hasOffer) => {
+  if (hasOffer) {
+    countingModalHidden.value = false
+  }
+})
 
 // 棋盘上只要有棋子即可随时悔棋
 const canRequestUndo = computed(() => go.totalSteps > 0)
 
 function onBoardMove(x: number, y: number) {
-  showSituation.value = false
+  go.closeSituation()
   go.makeMove(x, y)
 }
 
-// 形势判断只在打开时计算，数子确认与终局阶段以服务端结果为准
+function toggleSituation() {
+  if (go.situationVisible) {
+    go.closeSituation()
+  } else {
+    go.requestSituation()
+  }
+}
+
+const situationBtnText = computed(() => {
+  if (go.situationLoading) {
+    return '分析中...'
+  }
+  return go.situationVisible ? '关闭形势' : '形势判断'
+})
+
+// 数子确认与终局阶段以服务端数子结果为准
 const situation = computed(() => {
-  if (!showSituation.value || go.roomFinished || go.countingOffer) {
+  if (!go.situationVisible || go.roomFinished || go.countingOffer) {
     return null
   }
-  return estimateGoSituation(go.board, go.boardSize)
+  return go.situationResult
 })
 
 // 以当前玩家视角计算的目数差（正数表示我方领先，负数表示我方落后）
@@ -229,7 +303,18 @@ const countingTitle = computed(() => {
   if (!requesterId) {
     return '双方连续虚着，请确认数子结果'
   }
-  return requesterId === store.myPlayerId ? '您申请了数子，等待对手确认' : '对手申请数子，请确认结果'
+  return requesterId === store.myPlayerId ? '您申请了数子，双方都同意后终局' : '对手申请数子，双方都同意后终局'
+})
+
+function isCountingWaiting(playerId?: string | null): boolean {
+  return !!playerId && !!go.countingOffer?.waitingPlayerIds?.includes(playerId)
+}
+
+const countingWaitingText = computed(() => {
+  const waitingNames = (go.countingOffer?.waitingPlayerIds ?? [])
+    .filter((playerId) => playerId !== store.myPlayerId)
+    .map((playerId) => go.roomPlayers.find((p) => p.brief?.playerId === playerId)?.brief?.nickname || '对手')
+  return waitingNames.length ? `您已同意，等待 ${waitingNames.join('、')} 确认...` : '您已同意，正在终局...'
 })
 
 const countingLeadText = computed(() => leadText(go.countingOffer?.blackScore ?? 0, go.countingOffer?.whiteScore ?? 0))
@@ -332,7 +417,7 @@ function onPass() {
 }
 
 function onRequestCounting() {
-  if (window.confirm('确认申请数子吗？系统将判定死子并按中国规则数子，对手同意后终局。')) {
+  if (window.confirm('确认申请数子吗？系统将判定死子并按中国规则数子，双方都同意结果后终局。')) {
     go.requestCounting()
   }
 }
@@ -564,6 +649,63 @@ function onResign() {
   display: flex;
   justify-content: center;
   gap: 10px;
+}
+.counting-modal-content {
+  width: 420px;
+}
+.counting-modal-title {
+  margin: 0 0 6px;
+  color: #f2d59b;
+}
+.counting-modal-desc {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.counting-modal-score {
+  margin: 10px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f4d386;
+}
+.counting-modal-lead {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.counting-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 14px;
+}
+.counting-modal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #0f172a;
+  border-radius: 8px;
+}
+.item-status {
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.item-status.is-agreed {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.16);
+}
+.item-status.is-waiting {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.16);
+}
+.counting-modal-btn {
+  width: 100%;
+  margin-top: 12px;
 }
 .settle-content {
   width: 460px;

@@ -120,6 +120,18 @@ message GoReplayPlayResp {
   repeated int32 deadStones = 5;   // 数子终局时判定的死子索引列表（y*boardSize+x）
 }
 
+// 形势判断（服务端 KataGo 分析当前局面的归属与死子，仅对局双方可用）
+message GoSituationReq {
+}
+message GoSituationResp {
+  ErrorCode code = 1;            // 错误码（GoSituationUnavailable 表示引擎暂不可用）
+  int32 step = 2;                // 分析对应的棋盘手数（客户端据此丢弃过期结果）
+  repeated sint32 ownership = 3; // 每个点的归属（1 黑、-1 白、0 未定），死子所在点归对方
+  repeated int32 deadStones = 4; // 判定为死子的棋子索引列表（y*boardSize+x）
+  int32 blackScore = 5;          // 黑方估算目数（10 倍定点数）
+  int32 whiteScore = 6;          // 白方估算目数（含贴目，10 倍定点数）
+}
+
 // 围棋匹配成功推送
 message GoMatchSuccessPush {
   int64 roomId = 1;        // 分配的对局房间 ID

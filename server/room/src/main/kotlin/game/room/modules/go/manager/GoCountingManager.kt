@@ -24,7 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /*
- 功能：围棋数子管理器：申请数子或双方连续虚着后异步用 KataGo 判定死子，按中国规则数子生成结果，待真人确认后终局（AI 自动同意），任一方拒绝则恢复对局。
+ 功能：围棋数子管理器：申请数子或双方连续虚着后异步用 KataGo 判定死子，按中国规则数子生成结果，全部真人（含申请人）确认后终局（AI 自动同意），任一方拒绝则恢复对局。
  */
 object GoCountingManager : IService {
     // 棋子所在点归属对方的程度超过该阈值即判为死子
@@ -109,7 +109,7 @@ object GoCountingManager : IService {
     }
 
     /*
-     功能：死子判定完成后按中国规则数子生成待确认结果；无真人需要确认（对手为 AI）时直接终局，否则推送给双方等待确认。
+     功能：死子判定完成后按中国规则数子生成待确认结果，推送给双方等待全部真人确认；房间内没有真人时直接终局。
      */
     fun handleGoRoomCountingReady(actor: GoRoomActor, request: GoRoomCountingReadyAsk): GoRoomCountingReadyAnswer {
         if (!actor.hasState()) {
@@ -124,7 +124,7 @@ object GoCountingManager : IService {
         val deadIndexList = request.deadStonesList.toList()
         val areaScore = state.board.countAreaScore(GoRoomGameManager.KOMI_TENTHS, deadIndexList.toSet())
         val waitingPlayerIdSet = state.playerId2RoomPlayerStateMap.values
-            .filter { !it.isAi && it.playerId != state.countingRequesterId }
+            .filter { !it.isAi }
             .map { it.playerId }
             .toMutableSet()
         val countingProposal = GoCountingProposal(
@@ -242,7 +242,7 @@ object GoCountingManager : IService {
     /*
      功能：棋子所在点被 KataGo 判定明显归属对方即为死子（ownership 为黑方视角，依赖 analysis.cfg 的 reportAnalysisWinratesAs = BLACK）。
      */
-    private fun collectDeadStones(cellSnapshot: IntArray, ownershipList: List<Double>): List<Int> {
+    fun collectDeadStones(cellSnapshot: IntArray, ownershipList: List<Double>): List<Int> {
         val deadIndexList = mutableListOf<Int>()
         for (index in cellSnapshot.indices) {
             val isDeadBlack = cellSnapshot[index] == GoPieceColor.GoBlack.number &&

@@ -24,6 +24,7 @@ import game.room.modules.go.manager.GoAiManager
 import game.room.modules.go.manager.GoCountingManager
 import game.room.modules.go.manager.GoRoomActorManager
 import game.room.modules.go.manager.GoRoomGameManager
+import game.room.modules.go.manager.GoSituationManager
 import game.rpc.proto.GoRoomAiActAnswer
 import game.rpc.proto.GoRoomAiActAsk
 import game.rpc.proto.GoRoomChatHistoryAnswer
@@ -58,6 +59,10 @@ import game.rpc.proto.GoRoomPlayerReconnectAnswer
 import game.rpc.proto.GoRoomPlayerReconnectAsk
 import game.rpc.proto.GoRoomResignAnswer
 import game.rpc.proto.GoRoomResignAsk
+import game.rpc.proto.GoRoomSituationAnswer
+import game.rpc.proto.GoRoomSituationAsk
+import game.rpc.proto.GoRoomSituationSnapshotAnswer
+import game.rpc.proto.GoRoomSituationSnapshotAsk
 
 /*
  功能：Room 节点围棋对局领域的唯一对外服务入口。
@@ -74,6 +79,9 @@ object GoRoomService : IService {
 
     private val goCountingManager: GoCountingManager
         get() = SingletonFactory.getInst(GoCountingManager::class.java)
+
+    private val goSituationManager: GoSituationManager
+        get() = SingletonFactory.getInst(GoSituationManager::class.java)
 
     /*
      功能：创建纯内存围棋对局房间。
@@ -164,6 +172,13 @@ object GoRoomService : IService {
      */
     suspend fun callGoRoomActorUndoRespond(request: GoRoomUndoRespondAsk): GoRoomUndoRespondAnswer {
         return goRoomActorManager.callGoRoomActorUndoRespond(request)
+    }
+
+    /*
+     功能：处理形势判断：从 GoRoomActor 读取棋盘快照后在 Actor 外查询 KataGo，返回归属、死子与估算目数。
+     */
+    suspend fun callGoRoomSituation(request: GoRoomSituationAsk): GoRoomSituationAnswer {
+        return goSituationManager.callGoSituation(request)
     }
 
     /*
@@ -297,6 +312,13 @@ object GoRoomService : IService {
      */
     fun handleGoRoomCountingReady(actor: GoRoomActor, request: GoRoomCountingReadyAsk): GoRoomCountingReadyAnswer {
         return goCountingManager.handleGoRoomCountingReady(actor, request)
+    }
+
+    /*
+     功能：形势判断前在 GoRoomActor 邮箱内校验棋手身份并复制棋盘快照。
+     */
+    fun handleGoRoomSituationSnapshot(actor: GoRoomActor, request: GoRoomSituationSnapshotAsk): GoRoomSituationSnapshotAnswer {
+        return goSituationManager.handleGoRoomSituationSnapshot(actor, request)
     }
 
     /*

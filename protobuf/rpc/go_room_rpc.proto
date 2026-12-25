@@ -41,6 +41,8 @@ service GoRoomRpcService {
   rpc GoUndo(GoRoomUndoAsk) returns (GoRoomUndoAnswer);
   // Game 请求回应悔棋申请
   rpc GoUndoRespond(GoRoomUndoRespondAsk) returns (GoRoomUndoRespondAnswer);
+  // Game 请求形势判断（Room 读取棋盘快照后在 Actor 外查询 KataGo）
+  rpc GoSituation(GoRoomSituationAsk) returns (GoRoomSituationAnswer);
 
   // ==================== 房间聊天 ====================
   // Game 请求读取围棋房间聊天历史
@@ -177,6 +179,15 @@ message GoRoomUndoRespondAsk {
 }
 message GoRoomUndoRespondAnswer {
   proto.GoUndoRespondResp response = 1; // Game 返回给客户端的业务响应
+}
+
+// 形势判断
+message GoRoomSituationAsk {
+  int64 playerId = 1; // 由 Game 会话确认的玩家 ID
+  int64 roomId = 2;   // 本次操作所属的房间 ID
+}
+message GoRoomSituationAnswer {
+  proto.GoSituationResp response = 1; // Game 返回给客户端的业务响应
 }
 
 // ==================== 房间聊天 ====================
