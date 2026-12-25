@@ -3,9 +3,20 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+if [ ! -f ./.env ]; then
+    echo "[ERROR] 缺少 .env，请复制 .env.example 为 .env 并填写配置"
+    exit 1
+fi
+
 set -a
 . ./.env
 set +a
+
+if grep -q 'replace-with-' ./.env; then
+    echo "[ERROR] .env 中仍有 replace-with-* 占位值，请先填写真实配置："
+    grep -n 'replace-with-' ./.env
+    exit 1
+fi
 
 waitUntil() {
     local displayName="$1"

@@ -68,7 +68,8 @@ if exist "%KATAGO_DIR%\models\*.bin.gz" (
     echo [WARN] %KATAGO_DIR%\models 下没有模型，云端围棋 AI 会退化为随机落子
 )
 copy /Y "%CLOUD_DIR%\docker-compose.yml" "%PACKAGE_DIR%\" >nul
-copy /Y "%CLOUD_DIR%\.env" "%PACKAGE_DIR%\" >nul
+rem 包内只放占位模板，真实配置在服务器上由 .env.example 复制后填写
+copy /Y "%CLOUD_DIR%\.env.example" "%PACKAGE_DIR%\.env" >nul
 copy /Y "%CLOUD_DIR%\setup.sh" "%PACKAGE_DIR%\" >nul
 copy /Y "%CLOUD_DIR%\start.sh" "%PACKAGE_DIR%\" >nul
 copy /Y "%CLOUD_DIR%\stop.sh" "%PACKAGE_DIR%\" >nul
@@ -82,13 +83,9 @@ if errorlevel 1 (
     exit /b 1
 )
 
-set "PUBLIC_IP="
-for /f "usebackq tokens=1,* delims==" %%A in ("%CLOUD_DIR%\.env") do (
-    if "%%A"=="RPC_CONFIG_PUBLIC_IP" set "PUBLIC_IP=%%B"
-)
-
 echo.
 echo 打包完成：%OUTPUT_DIR%\simplektactor-cloud.tar.gz
-echo 上传：scp "%OUTPUT_DIR%\simplektactor-cloud.tar.gz" ubuntu@%PUBLIC_IP%:~/
-echo 服务器：tar -xzf simplektactor-cloud.tar.gz ^&^& cd simplektactor ^&^& sudo bash setup.sh ^&^& bash start.sh
+echo 上传：scp "%OUTPUT_DIR%\simplektactor-cloud.tar.gz" 用户名@服务器IP:~/
+echo 服务器：tar -xzf simplektactor-cloud.tar.gz ^&^& cd simplektactor ^&^& vi .env ^&^& sudo bash setup.sh ^&^& bash start.sh
+echo 注意：包内 .env 为占位模板，需在服务器上填写 RPC_CONFIG_PUBLIC_IP 与 NACOS_AUTH_* 后再启动
 endlocal

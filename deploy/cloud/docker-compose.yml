@@ -30,8 +30,8 @@ services:
       - PREFER_HOST_MODE=hostname
       - MODE=standalone
       - NACOS_AUTH_IDENTITY_KEY=nacos
-      - NACOS_AUTH_IDENTITY_VALUE=nacos123abc#
-      - NACOS_AUTH_TOKEN=VGhpc0lzTXlDdXN0b21TZWNyZXRLZXkwMTIzNDU2Nzg=
+      - NACOS_AUTH_IDENTITY_VALUE=${NACOS_PASSWORD}
+      - NACOS_AUTH_TOKEN=${NACOS_AUTH_TOKEN}
       - JVM_XMS=256m
       - JVM_XMX=512m
       - JVM_XMN=128m
