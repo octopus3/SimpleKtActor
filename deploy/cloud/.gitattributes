@@ -1,0 +1,5 @@
+# 以下文件在 Linux 服务器上使用，Windows 检出时也必须保持 LF，否则 bash 报 $'\r' 错误
+*.sh text eol=lf
+*.conf text eol=lf
+*.yml text eol=lf
+.env text eol=lf

@@ -320,6 +320,11 @@ object KataGoEngineManager : IService {
             } else {
                 logger.warn { "未配置 KATAGO_HUMAN_MODEL 或文件不存在，AI 不模拟段位，直接按 KataGo 最佳着下棋" }
             }
+            val kataGoOverrideConfig = System.getenv("KATAGO_OVERRIDE_CONFIG").orEmpty()
+            if (kataGoOverrideConfig.isNotBlank()) {
+                commandList.add("-override-config")
+                commandList.add(kataGoOverrideConfig)
+            }
 
             try {
                 val workingDir = File(kataGoBin).absoluteFile.parentFile
