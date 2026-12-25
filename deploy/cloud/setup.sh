@@ -89,6 +89,10 @@ else
     fi
     rm -rf "$kataGoTmpDir"
 fi
+# 模型需要普通用户用 scp 上传，目录归还给执行 sudo 的登录用户
+if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ]; then
+    chown -R "$SUDO_USER":"$SUDO_USER" ./katago
+fi
 if ! ls ./katago/models/*.bin.gz >/dev/null 2>&1; then
     echo "      [WARN] ./katago/models 下没有模型文件，围棋 AI 会退化为随机落子"
 fi

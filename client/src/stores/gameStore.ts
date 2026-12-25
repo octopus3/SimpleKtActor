@@ -49,7 +49,7 @@ export const useGameStore = defineStore('game', () => {
     item.priceFen === 0 && (item.purchased ?? 0) < (item.dailyLimit ?? 0)))
   const connecting = ref(false)
   const portalUrl = ref('')
-  const lastLoginName = ref('player1')
+  const lastLoginName = ref('')
   const accountId = ref('')
   const sectors = ref<ProtoView<proto.ISectorInfo>[]>([])
   const player = ref<ProtoView<proto.IPlayerBrief> | null>(null)
