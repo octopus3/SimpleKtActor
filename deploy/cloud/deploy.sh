@@ -20,9 +20,9 @@ if [ ! -f "$cloudDir/.env" ]; then
     echo "      已从 .env.example 生成 .env，请先填写 replace-with-* 占位值后重新执行"
     exit 1
 fi
-if grep -q 'replace-with-' "$cloudDir/.env"; then
+if grep -v '^[[:space:]]*#' "$cloudDir/.env" | grep -q 'replace-with-'; then
     echo "[ERROR] .env 仍有占位值，请先填写："
-    grep -n 'replace-with-' "$cloudDir/.env"
+    grep -n 'replace-with-' "$cloudDir/.env" | grep -v '^[0-9]*:[[:space:]]*#'
     exit 1
 fi
 echo "      [OK] .env 已填写"

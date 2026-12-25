@@ -12,9 +12,9 @@ set -a
 . ./.env
 set +a
 
-if grep -q 'replace-with-' ./.env; then
+if grep -v '^[[:space:]]*#' ./.env | grep -q 'replace-with-'; then
     echo "[ERROR] .env 中仍有 replace-with-* 占位值，请先填写真实配置："
-    grep -n 'replace-with-' ./.env
+    grep -n 'replace-with-' ./.env | grep -v '^[0-9]*:[[:space:]]*#'
     exit 1
 fi
 
