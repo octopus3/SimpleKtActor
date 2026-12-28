@@ -3,9 +3,11 @@ import {
   PINBALL_DEFLECTORS,
   PINBALL_DEPLOYABLE,
   PINBALL_FIXED_OBSTACLES,
+  PINBALL_OBSTACLE_COLORS,
   PINBALL_OBSTACLE_INFO,
   PINBALL_PORTAL_EXIT,
   PINBALL_SLOTS,
+  pinballBallKey,
   pinballComboMultiplier,
   type PinballModifiers,
   type PinballObstacle,
@@ -26,6 +28,9 @@ export interface PinballEntity {
   alive: boolean
   portalCooldown: number
   obstacleId2CooldownMap: Map<string, number>
+  rescuesLeft: number
+  deflectorCooldown: number
+  trail: { x: number; y: number }[]
 }
 
 export interface PinballEffect {
@@ -34,6 +39,22 @@ export interface PinballEffect {
   text: string
   radius: number
   remaining: number
+  duration?: number
+  color?: string
+  obstacleId?: string
+  endX?: number
+  endY?: number
+}
+
+export interface PinballParticle {
+  x: number
+  y: number
+  vx: number
+  vy: number
+  size: number
+  color: string
+  remaining: number
+  duration: number
 }
 
 export interface PinballPlacementState {
@@ -64,7 +85,14 @@ export function buildPinballObstacles(placements: PinballPlacementState[]): Pinb
 export class PinballWorld {
   balls: PinballEntity[] = []
   effects: PinballEffect[] = []
+  particles: PinballParticle[] = []
+  elapsed = 0
+  screenShake = 0
+  rescueFlash = 0
+  bannerText = ''
+  bannerTime = 0
   inventory: PinballModifiers[]
+  selectedBallKey: string
   obstacles: PinballObstacle[]
   score = 0
   combo = 0
@@ -90,6 +118,7 @@ export class PinballWorld {
     this.inventory = inventory.map((ball) => ({ ...ball }))
     this.obstacles = buildPinballObstacles(placements)
     this.randomState = seed >>> 0
+    this.selectedBallKey = this.inventory.length ? pinballBallKey(this.inventory[0]) : ''
   }
 
   private random(): number {
@@ -106,16 +135,34 @@ export class PinballWorld {
     this.aimAngle = Math.max(config.minLaunchAngle, Math.min(config.maxLaunchAngle, angle))
   }
 
+  selectBall(key: string): boolean {
+    if (this.finished || !this.inventory.some((ball) => pinballBallKey(ball) === key)) {
+      return false
+    }
+    this.selectedBallKey = key
+    return true
+  }
+
   launch(): boolean {
     if (this.finished || this.inventory.length === 0 || this.launchCooldown > 0 || this.balls.length >= config.maxBalls) {
       return false
     }
-    const modifiers = this.inventory.shift()!
+    const index = this.inventory.findIndex((ball) => pinballBallKey(ball) === this.selectedBallKey)
+    if (index < 0) {
+      return false
+    }
+    const modifiers = this.inventory.splice(index, 1)[0]
+    // 当前类型用完后等待玩家重新选择，避免误发其他类型的球
+    if (!this.inventory.some((ball) => pinballBallKey(ball) === this.selectedBallKey)) {
+      this.selectedBallKey = ''
+    }
     const ball = this.createBall(config.launchX, config.launchY, modifiers)
     ball.vx = Math.cos(this.aimAngle) * config.launchSpeed
     ball.vy = Math.sin(this.aimAngle) * config.launchSpeed
     this.balls.push(ball)
     this.launchCooldown = config.launchInterval
+    this.burst(ball.x, ball.y, '#7dd3fc', 10, 180)
+    this.ring(ball.x, ball.y, 28, '#7dd3fc')
     return true
   }
 
@@ -127,7 +174,10 @@ export class PinballWorld {
       ball.vx += (this.random() - 0.5) * config.shakeImpulse
       ball.vy -= config.shakeImpulse * (0.7 + this.random() * 0.5)
       this.limitSpeed(ball)
+      this.burst(ball.x, ball.y, '#e0f2fe', 4, 150)
     }
+    this.screenShake = Math.max(this.screenShake, 5)
+    this.ring(config.width / 2, config.height / 2, 220, '#7dd3fc', 0.6)
     this.shakeCount--
     this.shakeCooldown = config.shakeCooldown
     return true
@@ -167,10 +217,24 @@ export class PinballWorld {
       alive: true,
       portalCooldown: 0,
       obstacleId2CooldownMap: new Map(),
+      rescuesLeft: config.rescueCount,
+      deflectorCooldown: 0,
+      trail: [],
     }
   }
 
   private step(dt: number): void {
+    this.elapsed += dt
+    this.screenShake = Math.max(0, this.screenShake - dt * 22)
+    this.rescueFlash = Math.max(0, this.rescueFlash - dt * 2.5)
+    this.bannerTime = Math.max(0, this.bannerTime - dt)
+    for (const particle of this.particles) {
+      particle.remaining -= dt
+      particle.vy += 180 * dt
+      particle.x += particle.vx * dt
+      particle.y += particle.vy * dt
+    }
+    this.particles = this.particles.filter((particle) => particle.remaining > 0)
     this.launchCooldown = Math.max(0, this.launchCooldown - dt)
     this.shakeCooldown = Math.max(0, this.shakeCooldown - dt)
     this.comboTime -= dt
@@ -191,6 +255,7 @@ export class PinballWorld {
 
     for (const ball of this.balls) {
       ball.portalCooldown = Math.max(0, ball.portalCooldown - dt)
+      ball.deflectorCooldown = Math.max(0, ball.deflectorCooldown - dt)
       for (const [obstacleId, cooldown] of ball.obstacleId2CooldownMap) {
         if (cooldown - dt <= 0) {
           ball.obstacleId2CooldownMap.delete(obstacleId)
@@ -216,6 +281,15 @@ export class PinballWorld {
       ball.x += ball.vx * dt
       ball.y += ball.vy * dt
       this.collideWalls(ball)
+    }
+    // 每两个物理步记录一次拖尾
+    if (Math.round(this.elapsed / dt) % 2 === 0) {
+      for (const ball of this.balls) {
+        ball.trail.push({ x: ball.x, y: ball.y })
+        if (ball.trail.length > 12) {
+          ball.trail.shift()
+        }
+      }
     }
 
     this.collideBalls()
@@ -256,8 +330,30 @@ export class PinballWorld {
       ball.y = ball.radius
       ball.vy = Math.abs(ball.vy)
     }
+    // 每个球有限次数的底部救援，耗尽后才会落入坑洞
+    if (ball.rescuesLeft > 0 && ball.vy > 0 && ball.y + ball.radius >= config.rescueY) {
+      ball.rescuesLeft--
+      ball.y = config.rescueY - ball.radius
+      const inward = (config.width / 2 - ball.x) / (config.width / 2)
+      ball.vx = inward * 180 + (this.random() - 0.5) * 260
+      ball.vy = -config.rescueSpeed * (0.9 + this.random() * 0.2)
+      this.rescueFlash = 1
+      this.ring(ball.x, config.rescueY, 65, '#22d3ee', 0.5)
+      this.burst(ball.x, config.rescueY, '#67e8f9', 16, 300)
+      this.pushEffect({
+        x: ball.x,
+        y: config.rescueY - 18,
+        text: ball.rescuesLeft > 0 ? `救援 ×${ball.rescuesLeft}` : '最后救援',
+        radius: 0,
+        remaining: 0.9,
+        duration: 0.9,
+        color: '#67e8f9',
+      })
+      return
+    }
     if (ball.y - ball.radius > config.height) {
       ball.alive = false
+      this.burst(ball.x, config.height - 12, '#94a3b8', 10, 160)
       return
     }
     for (const segment of PINBALL_DEFLECTORS) {
@@ -279,6 +375,15 @@ export class PinballWorld {
         if (normalSpeed < 0) {
           ball.vx -= 2 * normalSpeed * nx
           ball.vy -= 2 * normalSpeed * ny
+          if (ny < 0 && ball.deflectorCooldown <= 0) {
+            // 挡板主动把球弹回场地中央上方
+            const inward = ball.x < config.width / 2 ? 1 : -1
+            ball.vx = inward * (100 + this.random() * 180)
+            ball.vy = -Math.max(340, Math.min(430, Math.abs(ball.vy)))
+            ball.deflectorCooldown = 0.25
+            this.ring(closestX, closestY, 35, '#38bdf8', 0.35)
+            this.burst(closestX, closestY, '#38bdf8', 8, 200)
+          }
         }
       }
     }
@@ -350,6 +455,7 @@ export class PinballWorld {
         // 碰撞体主动向上补一点冲量，延长弹球停留时间
         ball.vx += nx * 100
         ball.vy += ny * 100 - 100
+        ball.vy -= 40
       }
     }
     if (ball.obstacleId2CooldownMap.has(obstacle.id)) {
@@ -394,6 +500,7 @@ export class PinballWorld {
         ball.vx = -speed * 0.35
         ball.vy = speed * Math.sqrt(1 - 0.35 * 0.35)
         ball.portalCooldown = config.portalCooldown
+        this.teleportEffect(ball, obstacle.x, obstacle.y, '#c084fc')
         break
       }
       case 'blackHole': {
@@ -402,8 +509,9 @@ export class PinballWorld {
           ball.x = whiteHole.x
           ball.y = whiteHole.y + whiteHole.radius + ball.radius
           ball.vx = (this.random() - 0.5) * 500
-          ball.vy = -180
+          ball.vy = -300
           ball.portalCooldown = config.portalCooldown
+          this.teleportEffect(ball, obstacle.x, obstacle.y, '#a78bfa')
         }
         break
       }
@@ -423,12 +531,82 @@ export class PinballWorld {
     )
     // 不限时回合可能持续很久，限制得分以避免超出服务端结算范围
     this.score = Math.min(1_000_000_000, this.score + points)
-    this.effects.push({ x: obstacle.x, y: obstacle.y - obstacle.radius, text: `+${points}`, radius: 0, remaining: 0.7 })
+    const color = PINBALL_OBSTACLE_COLORS[obstacle.kind]
+    this.pushEffect({
+      x: obstacle.x,
+      y: obstacle.y - obstacle.radius,
+      text: `+${points}`,
+      radius: obstacle.radius + 22,
+      remaining: 0.8,
+      duration: 0.8,
+      color,
+      obstacleId: obstacle.id,
+    })
+    this.burst(ball.x, ball.y, color, obstacle.kind === 'bumper' ? 7 : 11, 230)
+    if (this.combo === 10 || this.combo === 20 || this.combo === 30 || (this.combo >= 50 && this.combo % 25 === 0)) {
+      this.bannerText = `${this.combo} 连击！`
+      this.bannerTime = 1.2
+      this.screenShake = Math.max(this.screenShake, 3)
+    }
+  }
+
+  private pushEffect(effect: PinballEffect): void {
+    this.effects.push(effect)
+    if (this.effects.length > 100) {
+      this.effects.shift()
+    }
+  }
+
+  private ring(x: number, y: number, radius: number, color: string, duration = 0.4): void {
+    this.pushEffect({ x, y, text: '', radius, remaining: duration, duration, color })
+  }
+
+  // 纯视觉粒子使用独立随机数，不影响弹球物理
+  private burst(x: number, y: number, color: string, count: number, speed: number): void {
+    for (let index = 0; index < count; index++) {
+      const angle = Math.random() * Math.PI * 2
+      const velocity = speed * (0.35 + Math.random() * 0.65)
+      const duration = 0.3 + Math.random() * 0.4
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * velocity,
+        vy: Math.sin(angle) * velocity,
+        size: 1.5 + Math.random() * 2.5,
+        color,
+        remaining: duration,
+        duration,
+      })
+    }
+    if (this.particles.length > 500) {
+      this.particles.splice(0, this.particles.length - 500)
+    }
+  }
+
+  private teleportEffect(ball: PinballEntity, fromX: number, fromY: number, color: string): void {
+    ball.trail = []
+    this.pushEffect({
+      x: fromX,
+      y: fromY,
+      endX: ball.x,
+      endY: ball.y,
+      text: '',
+      radius: 40,
+      remaining: 0.45,
+      duration: 0.45,
+      color,
+    })
+    this.ring(ball.x, ball.y, 45, color)
+    this.burst(ball.x, ball.y, color, 12, 220)
   }
 
   private explode(bomb: PinballObstacle): void {
     this.bombId2CooldownMap.set(bomb.id, config.bombRespawnTime)
-    this.effects.push({ x: bomb.x, y: bomb.y, text: '', radius: config.bombRange, remaining: 0.35 })
+    this.ring(bomb.x, bomb.y, config.bombRange, '#fb923c', 0.55)
+    this.ring(bomb.x, bomb.y, config.bombRange * 0.65, '#fde047', 0.4)
+    this.burst(bomb.x, bomb.y, '#fb923c', 28, 420)
+    this.burst(bomb.x, bomb.y, '#fde047', 16, 280)
+    this.screenShake = Math.max(this.screenShake, 7)
     for (const ball of this.balls) {
       if (!ball.alive) {
         continue
@@ -442,7 +620,7 @@ export class PinballWorld {
         const strength = config.bombForce * (1 - (distance / config.bombRange) * 0.5)
         ball.vx += nx * strength
         // 爆炸向上推起弹球，避免直接把弹球打入底部坑洞
-        ball.vy = -Math.max(250, Math.abs(ny * strength))
+        ball.vy = -Math.max(320, Math.abs(ny * strength))
         this.limitSpeed(ball)
       }
     }
@@ -463,12 +641,18 @@ export class PinballWorld {
       return
     }
     parent.alive = false
+    this.ring(parent.x, parent.y, 48, '#4ade80', 0.45)
+    this.burst(parent.x, parent.y, '#4ade80', 14, 240)
     const speed = Math.max(280, Math.hypot(parent.vx, parent.vy))
     const baseAngle = Math.atan2(parent.vy, parent.vx)
     for (let index = 0; index < config.splitCount; index++) {
       const offset = (index - (config.splitCount - 1) / 2) * 0.7
-      const angle = baseAngle + offset
+      // 分裂后的子球尽量向上散开
+      const upwardAngle = -Math.PI / 2 + Math.cos(baseAngle) * 0.8
+      const angle = upwardAngle + offset
       const child = this.createBall(parent.x, parent.y, parent.modifiers)
+      // 分裂子球减少一次救援，避免大量分球长时间滞留
+      child.rescuesLeft = Math.max(0, parent.rescuesLeft - 1)
       child.parentId = parent.id
       child.splitDepth = parent.splitDepth + 1
       child.multiplier = parent.multiplier

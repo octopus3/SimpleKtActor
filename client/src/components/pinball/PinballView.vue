@@ -18,6 +18,28 @@
           <span>连击 {{ hud.combo }}（×{{ pinballComboMultiplier(hud.combo) }}）</span>
           <span>{{ hud.score >= (run?.targetScore ?? Infinity) && playing ? "已达标，可继续得分" : "不限时" }}</span>
         </div>
+        <div v-if="playing || canDeploy" class="field-ball-box">
+          <div class="ball-title">
+            {{ playing && hud.inventoryCount > 0 && !hud.selectedBall ? '该类型已用完，请选择下一种弹球' : '选择要发射的弹球' }}
+          </div>
+          <div class="ball-list">
+            <button
+              v-for="group in ballGroups"
+              :key="group.key"
+              type="button"
+              class="btn sm list-item"
+              :class="{ 'is-selected': activeBallKey === group.key }"
+              :aria-pressed="activeBallKey === group.key"
+              :disabled="group.count === 0 || roundExhausted"
+              :title="ballDescription(group.ball)"
+              @click="selectBall(group.key)"
+            >
+              <span class="item-icon" :style="{ background: ballColor(group.ball) }"></span>
+              {{ pinballBallLabel(group.ball) }} ×{{ group.count }}
+            </button>
+          </div>
+          <div v-if="activeBallGroup" class="ball-desc">{{ ballDescription(activeBallGroup.ball) }}</div>
+        </div>
         <canvas
           ref="canvasRef"
           class="field-canvas"
@@ -26,7 +48,7 @@
           @pointermove="onPointerMove"
           @pointerdown="onPointerDown"
         ></canvas>
-        <div class="field-desc">移动鼠标瞄准，点击场地发射；可连续发射多个弹球。准备阶段点击虚线槽位可部署机关。</div>
+        <div class="field-desc">先选择弹球类型，再移动鼠标瞄准并点击场地发射；可连续发射多个弹球。每个球可被底部护盾救回 {{ PINBALL_CONFIG.rescueCount }} 次，分裂出的小球比原球少一次救援（最少为 0 次）。准备阶段点击虚线槽位可部署机关。</div>
       </section>
 
       <aside class="content-panel">
@@ -83,10 +105,12 @@
 
               <template v-else-if="playing">
                 <div class="section-desc">
-                  下一个：{{ hud.nextBall }} · 待发射 {{ hud.inventoryCount }} · 场上 {{ hud.activeCount }} · 触发 {{ hud.triggerCount }} 次
+                  当前选择：{{ hud.selectedBall ? pinballBallLabel(hud.selectedBall) : '-' }} · 待发射 {{ hud.inventoryCount }} · 场上 {{ hud.activeCount }} · 触发 {{ hud.triggerCount }} 次
                 </div>
                 <div class="section-actions">
-                  <button class="btn primary" :disabled="hud.inventoryCount === 0" @click="launch">发射</button>
+                  <button class="btn primary" :disabled="!hud.selectedBall || roundExhausted" @click="launch">
+                    {{ hud.selectedBall ? `发射：${pinballBallLabel(hud.selectedBall)}` : '发射' }}
+                  </button>
                   <button
                     class="btn"
                     :disabled="hud.activeCount === 0 || hud.shakeCount <= 0 || hud.shakeCooldown > 0"
@@ -200,8 +224,10 @@ import {
   PINBALL_DEPLOYABLE,
   PINBALL_OBSTACLE_INFO,
   PINBALL_SLOTS,
+  pinballBallKey,
   pinballBallLabel,
   pinballComboMultiplier,
+  type PinballModifiers,
 } from '../../pinball/pinballConfig'
 
 const emit = defineEmits<{ close: [] }>()
@@ -225,7 +251,8 @@ const hud = reactive({
   triggerCount: 0,
   shakeCount: 0,
   shakeCooldown: 0,
-  nextBall: '-',
+  selectedBall: null as PinballModifiers | null,
+  ballCounts: {} as Record<string, number>,
 })
 
 // 物理世界不放入响应式数据，避免逐帧追踪
@@ -252,6 +279,76 @@ const canDeploy = computed(() =>
 const availableSlots = computed(() => PINBALL_SLOTS.slice(0, run.value?.slotCount ?? 2))
 const targetReached = computed(() => !!run.value && playing.value && hud.score >= run.value.targetScore)
 const roundExhausted = computed(() => playing.value && hud.exhausted)
+const preferredBallKey = ref('')
+const activeBallKey = computed(() => {
+  if (playing.value) {
+    return hud.selectedBall ? pinballBallKey(hud.selectedBall) : ''
+  }
+  const balls = run.value?.balls ?? []
+  if (balls.some((ball) => pinballBallKey(ball) === preferredBallKey.value)) {
+    return preferredBallKey.value
+  }
+  return balls.length ? pinballBallKey(balls[0]) : ''
+})
+const ballGroups = computed(() => {
+  const key2GroupMap = new Map<string, { key: string; ball: PinballModifiers; count: number }>()
+  for (const ball of run.value?.balls ?? []) {
+    const key = pinballBallKey(ball)
+    const group = key2GroupMap.get(key)
+    if (group) {
+      if (!playing.value) {
+        group.count++
+      }
+    } else {
+      key2GroupMap.set(key, {
+        key,
+        ball,
+        count: playing.value ? (hud.ballCounts[key] ?? 0) : 1,
+      })
+    }
+  }
+  return [...key2GroupMap.values()]
+})
+const activeBallGroup = computed(() => ballGroups.value.find((group) => group.key === activeBallKey.value))
+
+function ballDescription(ball: PinballModifiers): string {
+  const descriptions: string[] = []
+  if (ball.split) {
+    descriptions.push('碰到得分碰撞体时分裂')
+  }
+  if (ball.giant) {
+    descriptions.push('体积更大、质量更高')
+  }
+  if (ball.rainbow) {
+    descriptions.push('初始得分 ×2')
+  }
+  return descriptions.length ? descriptions.join('，') : '普通弹球，碰撞机关获得分数'
+}
+
+function ballColor(ball: PinballModifiers): string {
+  if (ball.rainbow) {
+    return 'linear-gradient(135deg, #f472b6, #fde047, #4ade80, #60a5fa)'
+  }
+  if (ball.giant) {
+    return '#fdba74'
+  }
+  if (ball.split) {
+    return '#86efac'
+  }
+  return '#bae6fd'
+}
+
+function selectBall(key: string): void {
+  if (playing.value && world) {
+    if (world.selectBall(key)) {
+      preferredBallKey.value = key
+      syncHud()
+    }
+  } else if (canDeploy.value) {
+    preferredBallKey.value = key
+  }
+}
+
 const ownedObstacles = computed(() => [...new Set(run.value?.obstacles ?? [])])
 const previewObstacles = computed(() => buildPinballObstacles(run.value?.placements ?? []))
 
@@ -297,7 +394,8 @@ function syncHud(): void {
     hud.triggerCount = 0
     hud.shakeCount = 0
     hud.shakeCooldown = 0
-    hud.nextBall = '-'
+    hud.selectedBall = null
+    hud.ballCounts = {}
     return
   }
   hud.score = world.score
@@ -308,7 +406,14 @@ function syncHud(): void {
   hud.triggerCount = world.triggerCount
   hud.shakeCount = world.shakeCount
   hud.shakeCooldown = world.shakeCooldown
-  hud.nextBall = world.inventory.length ? pinballBallLabel(world.inventory[0]) : '-'
+  const currentWorld = world
+  hud.selectedBall = currentWorld.inventory.find((ball) => pinballBallKey(ball) === currentWorld.selectedBallKey) ?? null
+  const key2CountMap: Record<string, number> = {}
+  for (const ball of currentWorld.inventory) {
+    const key = pinballBallKey(ball)
+    key2CountMap[key] = (key2CountMap[key] ?? 0) + 1
+  }
+  hud.ballCounts = key2CountMap
 }
 
 function clearWorld(): void {
@@ -328,11 +433,13 @@ function beginRound(): void {
   if (!currentRun || !canDeploy.value || pinball.pending) {
     return
   }
+  const initialBallKey = activeBallKey.value
   world = new PinballWorld(
     currentRun.balls,
     currentRun.placements,
     currentRun.seed + currentRun.round,
   )
+  world.selectBall(initialBallKey)
   playing.value = true
   previousTime = performance.now()
   syncHud()
@@ -363,6 +470,10 @@ function addDeploymentSlot(): void {
 }
 
 function launch(): void {
+  if (world && !world.finished && world.inventory.length > 0 && !world.selectedBallKey) {
+    gameStore.showToast('请先选择要发射的弹球类型', true)
+    return
+  }
   world?.launch()
   syncHud()
 }
@@ -559,6 +670,44 @@ onBeforeUnmount(() => {
     margin-bottom: 8px;
     font-size: 14px;
   }
+  .field-ball-box {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 8px;
+  }
+  .ball-title {
+    margin-bottom: 6px;
+    color: #e2e8f0;
+    font-size: 13px;
+  }
+  .ball-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .list-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    &.is-selected {
+      background: #2563eb;
+      outline: 1px solid #93c5fd;
+    }
+  }
+  .item-icon {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .ball-desc {
+    margin-top: 6px;
+    color: #cbd5e1;
+    font-size: 12px;
+  }
   .field-canvas {
     display: block;
     width: 100%;
@@ -697,6 +846,44 @@ onBeforeUnmount(() => {
     gap: 5px;
     margin-bottom: 6px;
     font-size: 13px;
+  }
+  .field-ball-box {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 8px;
+  }
+  .ball-title {
+    margin-bottom: 6px;
+    color: #e2e8f0;
+    font-size: 13px;
+  }
+  .ball-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .list-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    &.is-selected {
+      background: #2563eb;
+      outline: 1px solid #93c5fd;
+    }
+  }
+  .item-icon {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .ball-desc {
+    margin-top: 6px;
+    color: #cbd5e1;
+    font-size: 12px;
   }
   .field-canvas {
     display: block;

@@ -20,7 +20,7 @@ export const PINBALL_CONFIG = {
   height: 640,
   fixedStep: 1 / 120,
   maxFrameTime: 0.1,
-  gravity: 260,
+  gravity: 210,
   launchX: 240,
   launchY: 570,
   launchSpeed: 620,
@@ -38,7 +38,10 @@ export const PINBALL_CONFIG = {
   maxSpeed: 850,
   triggerCooldown: 0.35,
   portalCooldown: 0.8,
-  comboResetTime: 3,
+  comboResetTime: 4.5,
+  rescueCount: 2,
+  rescueY: 600,
+  rescueSpeed: 560,
   shakeCount: 3,
   shakeCooldown: 3,
   shakeImpulse: 330,
@@ -71,6 +74,9 @@ export const PINBALL_FIXED_OBSTACLES: PinballObstacle[] = [
   { id: 'bomb', kind: 'bomb', x: 240, y: 355, radius: 21, solid: true },
   { id: 'bumper-bottom-left', kind: 'bumper', x: 145, y: 455, radius: 20, solid: true },
   { id: 'bumper-bottom-right', kind: 'bumper', x: 335, y: 455, radius: 20, solid: true },
+  { id: 'bumper-middle', kind: 'bumper', x: 240, y: 270, radius: 16, solid: true },
+  { id: 'bumper-lower-left', kind: 'bumper', x: 190, y: 505, radius: 15, solid: true },
+  { id: 'bumper-lower-right', kind: 'bumper', x: 290, y: 505, radius: 15, solid: true },
 ]
 
 export const PINBALL_PORTAL_EXIT = { x: 405, y: 120, radius: 22 }
@@ -87,9 +93,20 @@ export const PINBALL_SLOTS = [
 
 // 底部两侧的斜挡板，把部分弹球反弹回场地
 export const PINBALL_DEFLECTORS = [
-  { x1: 0, y1: 510, x2: 105, y2: 550 },
-  { x1: 480, y1: 510, x2: 375, y2: 550 },
+  { x1: 0, y1: 512, x2: 130, y2: 549 },
+  { x1: 480, y1: 512, x2: 350, y2: 549 },
 ]
+
+export const PINBALL_OBSTACLE_COLORS: Record<PinballObstacleKind, string> = {
+  bumper: '#38bdf8',
+  splitter: '#4ade80',
+  speed: '#facc15',
+  portal: '#c084fc',
+  bomb: '#fb7185',
+  blackHole: '#a78bfa',
+  whiteHole: '#e0f2fe',
+  multiplier: '#fbbf24',
+}
 
 // 与服务端 PinballObstacleType 枚举值一致
 export const PINBALL_DEPLOYABLE: Record<number, PinballObstacleKind> = {
@@ -112,6 +129,10 @@ export function pinballComboMultiplier(combo: number): number {
     return 1.5
   }
   return 1
+}
+
+export function pinballBallKey(modifiers: PinballModifiers): string {
+  return `${modifiers.split ? 1 : 0}${modifiers.giant ? 1 : 0}${modifiers.rainbow ? 1 : 0}`
 }
 
 export function pinballBallLabel(modifiers: PinballModifiers): string {
