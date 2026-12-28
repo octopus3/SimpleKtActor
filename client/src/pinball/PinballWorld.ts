@@ -3,17 +3,21 @@ import {
   PINBALL_BRICK_COLORS,
   PINBALL_CONFIG as config,
   PINBALL_DEFLECTORS,
-  PINBALL_DEPLOYABLE,
   PINBALL_FIXED_OBSTACLES,
   PINBALL_OBSTACLE_COLORS,
   PINBALL_OBSTACLE_INFO,
+  PINBALL_OWNED_KINDS,
   PINBALL_PLACE_RULE as placeRule,
   PINBALL_PORTAL_EXIT,
   pinballBallKey,
+  pinballBrickScale,
+  pinballBumperColor,
+  pinballBumperScore,
   pinballComboMultiplier,
   pinballStageKind,
   type PinballModifiers,
   type PinballObstacle,
+  type PinballObstacleKind,
   type PinballStageKind,
 } from './pinballConfig'
 
@@ -60,12 +64,6 @@ export interface PinballParticle {
   color: string
   remaining: number
   duration: number
-}
-
-export interface PinballPlacementState {
-  obstacle: number
-  x: number
-  y: number
 }
 
 export interface PinballBrick {
@@ -191,14 +189,14 @@ export function buildPinballBricks(round: number, wave: number, seed: number): P
   return buildBrickGridFallback(round, wave)
 }
 
-// 传送出口不参与碰撞，但摆放和生成地形时都要避开
+// 传送出口不参与碰撞，但生成机关时要避开
 const PORTAL_EXIT_BLOCKER: PinballObstacle = { ...PINBALL_PORTAL_EXIT, id: 'portal-exit', kind: 'portal', solid: false }
 
 function overlapsObstacle(obstacles: PinballObstacle[], x: number, y: number, radius: number): boolean {
   return obstacles.some((obstacle) => Math.hypot(obstacle.x - x, obstacle.y - y) < obstacle.radius + radius + 10)
 }
 
-/** 生成场地自带机关：同一种子与关卡结果固定，不包含玩家摆放的机关。 */
+/** 生成场地自带机关：同一种子与关卡结果固定，不包含玩家拥有的机关。 */
 export function buildPinballTerrain(seed: number, round: number): PinballObstacle[] {
   const nextRandom = createLayoutRandom(seed + round * 53)
   const obstacles: PinballObstacle[] = []
@@ -231,54 +229,74 @@ export function buildPinballTerrain(seed: number, round: number): PinballObstacl
   return obstacles
 }
 
-/** 校验机关摆放位置，可以摆放时返回空字符串，否则返回原因。 */
-export function checkPinballPlacement(
-  x: number,
-  y: number,
-  others: PinballPlacementState[],
-  terrain: PinballObstacle[],
-): string {
-  if (y > placeRule.maxY) {
-    return '坑洞附近不能摆放'
-  }
-  if (x < placeRule.minX || x > placeRule.maxX || y < placeRule.minY) {
-    return '离场地边缘太近'
-  }
-  const isTooClose = (target: { x: number; y: number }, radius: number): boolean =>
-    Math.hypot(target.x - x, target.y - y) < radius + placeRule.radius + placeRule.gap
-  if (others.some((other) => isTooClose(other, placeRule.radius))
-    || [...terrain, PORTAL_EXIT_BLOCKER].some((obstacle) => isTooClose(obstacle, obstacle.radius))
-  ) {
-    return '离其他机关太近'
-  }
-  return ''
+function isSpotFree(x: number, y: number, obstacles: PinballObstacle[]): boolean {
+  return [...obstacles, PORTAL_EXIT_BLOCKER].every((obstacle) =>
+    Math.hypot(obstacle.x - x, obstacle.y - y) >= obstacle.radius + placeRule.radius + placeRule.gap)
 }
 
-/** 上一关保留的机关可能与本关地形冲突，冲突的机关不生效，等待玩家重新摆放。 */
-export function isPlacementBlocked(placement: PinballPlacementState, terrain: PinballObstacle[]): boolean {
-  return checkPinballPlacement(placement.x, placement.y, [], terrain) !== ''
+// 先随机选点；场地较满时改为从随机起点扫描网格，确保还有空位就能放下
+function findObstacleSpot(obstacles: PinballObstacle[], nextRandom: () => number): { x: number; y: number } | null {
+  const width = placeRule.maxX - placeRule.minX
+  const height = placeRule.maxY - placeRule.minY
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const x = Math.round(placeRule.minX + nextRandom() * width)
+    const y = Math.round(placeRule.minY + nextRandom() * height)
+    if (isSpotFree(x, y, obstacles)) {
+      return { x, y }
+    }
+  }
+  const step = 5
+  const cols = Math.floor(width / step) + 1
+  const total = cols * (Math.floor(height / step) + 1)
+  const offset = Math.floor(nextRandom() * total)
+  for (let index = 0; index < total; index++) {
+    const cell = (offset + index) % total
+    const x = placeRule.minX + (cell % cols) * step
+    const y = placeRule.minY + Math.floor(cell / cols) * step
+    if (isSpotFree(x, y, obstacles)) {
+      return { x, y }
+    }
+  }
+  return null
 }
 
-export function buildPinballObstacles(placements: PinballPlacementState[], seed: number, round: number): PinballObstacle[] {
-  const terrain = buildPinballTerrain(seed, round)
-  const obstacles = [...terrain]
-  placements.forEach((placement, index) => {
-    const kind = PINBALL_DEPLOYABLE[placement.obstacle]
-    if (kind && !isPlacementBlocked(placement, terrain)) {
+// 超过上限时优先保留倍率、分裂等特殊机关，减少普通碰撞体
+function limitOwnedObstacles(ownedObstacles: number[], maxCount: number): PinballObstacleKind[] {
+  const kinds = ownedObstacles.map((obstacle) => PINBALL_OWNED_KINDS[obstacle]).filter((kind) => !!kind)
+  while (kinds.length > maxCount) {
+    kinds.splice(Math.max(0, kinds.indexOf('bumper')), 1)
+  }
+  return kinds
+}
+
+/** 按种子与关卡自动摆放玩家拥有的机关；依次摆放，新增机关不会改变已有机关的位置。 */
+export function buildPinballObstacles(
+  ownedObstacles: number[],
+  maxCount: number,
+  seed: number,
+  round: number,
+  bumperLevel: number,
+): PinballObstacle[] {
+  const nextRandom = createLayoutRandom(seed + round * 113)
+  const obstacles = buildPinballTerrain(seed, round)
+  limitOwnedObstacles(ownedObstacles, maxCount).forEach((kind, index) => {
+    const spot = findObstacleSpot(obstacles, nextRandom)
+    if (spot) {
+      const isBumper = kind === 'bumper'
       obstacles.push({
-        id: `placed-${index}`,
+        id: `owned-${index}`,
         kind,
-        x: placement.x,
-        y: placement.y,
+        ...spot,
         radius: placeRule.radius,
-        solid: kind === 'bumper',
+        solid: isBumper,
+        level: isBumper ? bumperLevel : undefined,
       })
     }
   })
   return obstacles
 }
 
-export function buildBrickTerrain(seed: number, round: number): PinballObstacle[] {
+export function buildBrickTerrain(seed: number, round: number, bumperLevel: number): PinballObstacle[] {
   const nextRandom = createLayoutRandom(seed + round * 71)
   const obstacles: PinballObstacle[] = []
   const count = 2 + Math.floor(nextRandom() * 3)
@@ -295,6 +313,7 @@ export function buildBrickTerrain(seed: number, round: number): PinballObstacle[
           y,
           radius: 16 + Math.floor(nextRandom() * 6),
           solid: kind === 'bumper',
+          level: kind === 'bumper' ? bumperLevel : undefined,
         })
         break
       }
@@ -367,20 +386,21 @@ export class PinballWorld {
   private targetScore: number
   private round: number
   private seed: number
+  private brickScale: number
 
   constructor(
     inventory: PinballModifiers[],
-    placements: PinballPlacementState[],
+    obstacles: PinballObstacle[],
     seed: number,
     targetScore: number,
     round: number,
     totalRounds = 10,
+    bumperLevel = 1,
   ) {
+    this.brickScale = pinballBrickScale(bumperLevel)
     this.inventory = inventory.map((ball) => ({ ...ball }))
     this.stageKind = pinballStageKind(round, totalRounds)
-    this.obstacles = this.stageKind === 'brick'
-      ? buildBrickTerrain(seed, round)
-      : buildPinballObstacles(placements, seed, round)
+    this.obstacles = obstacles
     this.deflectors = this.stageKind === 'brick' ? [] : buildPinballDeflectors(seed, round)
     this.randomState = seed >>> 0
     this.selectedBallKey = this.inventory.length ? pinballBallKey(this.inventory[0]) : ''
@@ -688,7 +708,7 @@ export class PinballWorld {
       this.combo++
       this.comboTime = config.comboResetTime
       this.triggerCount++
-      const points = Math.round(brick.score * ball.multiplier * pinballComboMultiplier(this.combo))
+      const points = Math.round(brick.score * this.brickScale * ball.multiplier * pinballComboMultiplier(this.combo))
       this.score = Math.min(1_000_000_000, this.score + points)
       this.grantBonusBalls()
       this.pushEffect({
@@ -939,13 +959,15 @@ export class PinballWorld {
   private addScore(ball: PinballEntity, obstacle: PinballObstacle): void {
     this.combo++
     this.comboTime = config.comboResetTime
+    const isBumper = obstacle.kind === 'bumper'
+    const baseScore = isBumper ? pinballBumperScore(obstacle.level) : PINBALL_OBSTACLE_INFO[obstacle.kind].score
     const points = Math.round(
-      PINBALL_OBSTACLE_INFO[obstacle.kind].score * ball.multiplier * pinballComboMultiplier(this.combo),
+      baseScore * ball.multiplier * pinballComboMultiplier(this.combo),
     )
     // 不限时回合可能持续很久，限制得分以避免超出服务端结算范围
     this.score = Math.min(1_000_000_000, this.score + points)
     this.grantBonusBalls()
-    const color = PINBALL_OBSTACLE_COLORS[obstacle.kind]
+    const color = isBumper ? pinballBumperColor(obstacle.level).main : PINBALL_OBSTACLE_COLORS[obstacle.kind]
     this.pushEffect({
       x: obstacle.x,
       y: obstacle.y - obstacle.radius,
@@ -956,7 +978,7 @@ export class PinballWorld {
       color,
       obstacleId: obstacle.id,
     })
-    this.burst(ball.x, ball.y, color, obstacle.kind === 'bumper' ? 7 : 11, 230)
+    this.burst(ball.x, ball.y, color, isBumper ? 7 : 11, 230)
     if (this.combo === 10 || this.combo === 20 || this.combo === 30 || (this.combo >= 50 && this.combo % 25 === 0)) {
       this.bannerText = `${this.combo} 连击！`
       this.bannerTime = 1.2

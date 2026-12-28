@@ -49342,7 +49342,8 @@ export namespace proto {
         PinballRewardGiant = 3,
         PinballRewardRainbow = 4,
         PinballRewardMultiplier = 5,
-        PinballRewardSplitter = 6
+        PinballRewardSplitter = 6,
+        PinballRewardUpgradeBumper = 7
     }
 
     /** PinballObstacleType enum. */
@@ -49623,6 +49624,9 @@ export namespace proto {
 
         /** PinballRun maxSlotCount */
         maxSlotCount?: (number|null);
+
+        /** PinballRun bumperLevel */
+        bumperLevel?: (number|null);
     }
 
     /** Represents a PinballRun. */
@@ -49675,6 +49679,9 @@ export namespace proto {
 
         /** PinballRun maxSlotCount. */
         public maxSlotCount: number;
+
+        /** PinballRun bumperLevel. */
+        public bumperLevel: number;
 
         /**
          * Creates a new PinballRun instance using the specified properties.

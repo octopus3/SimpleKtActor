@@ -42,6 +42,7 @@ object PinballManager : IService {
     const val WIN_BONUS_BEANS = 20
     const val DAILY_BEAN_LIMIT = 200
     const val MAX_SLOT_COUNT = 14
+    private const val MAX_BUMPER_LEVEL = 5
 
     // 以下摆放限制需与客户端 pinballConfig.ts 的 PINBALL_PLACE_RULE 保持一致
     private const val PLACE_MIN_X = 50
@@ -178,14 +179,17 @@ object PinballManager : IService {
             return ErrorCode.ErrOk
         }
         val clearedRun = scoredRun.copy(clearedRounds = scoredRun.clearedRounds + 1)
-        val rewardChoiceList = listOf(
+        val rewardPoolList = mutableListOf(
             PinballRewardType.PinballRewardExtraBalls,
             PinballRewardType.PinballRewardSplit,
             PinballRewardType.PinballRewardGiant,
             PinballRewardType.PinballRewardRainbow,
-            PinballRewardType.PinballRewardMultiplier,
-            PinballRewardType.PinballRewardSplitter,
-        ).shuffled().take(REWARD_CHOICE_COUNT).map { it.number }
+        )
+        // 碰撞体满级后不再提供升级选项
+        if (runData.bumperLevel < MAX_BUMPER_LEVEL) {
+            rewardPoolList.add(PinballRewardType.PinballRewardUpgradeBumper)
+        }
+        val rewardChoiceList = rewardPoolList.shuffled().take(REWARD_CHOICE_COUNT).map { it.number }
         updateData(
             player,
             pinballData.copy(
@@ -199,7 +203,7 @@ object PinballManager : IService {
     }
 
     /*
-     功能：校验玩家选择的回合奖励，加入本局弹球或机关并进入下一回合。
+     功能：校验玩家选择的回合奖励，增加本局弹球或升级碰撞体并进入下一回合。
      */
     fun handlePinballReward(player: Player, request: PinballRewardReq): ErrorCode {
         val pinballData = player.dbPlayer.pinballData
@@ -229,6 +233,10 @@ object PinballManager : IService {
             PinballRewardType.PinballRewardRainbow -> {
                 nextRun.copy(balls = nextRun.balls + PinballBallData(rainbow = true))
             }
+            PinballRewardType.PinballRewardUpgradeBumper -> {
+                nextRun.copy(bumperLevel = (nextRun.bumperLevel + 1).coerceAtMost(MAX_BUMPER_LEVEL))
+            }
+            // 倍率、分裂机关暂不发放，保留处理以兼容更新前已生成的奖励选项
             PinballRewardType.PinballRewardMultiplier -> {
                 addObstacle(nextRun, PinballObstacleType.PinballObstacleMultiplier.number)
             }

@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import { proto } from '../proto/game_proto'
 import { errorCodeText } from '../net/errorText'
 import { useGameStore } from './gameStore'
-import type { PinballPlacementState } from '../pinball/PinballWorld'
 
 export interface PinballRunState {
   runId: string
@@ -12,13 +11,12 @@ export interface PinballRunState {
   round: number
   totalRounds: number
   targetScore: number
-  slotCount: number
   maxSlotCount: number
+  bumperLevel: number
   bestRoundScore: number
   balls: { split: boolean; giant: boolean; rainbow: boolean }[]
   rewardChoices: number[]
   obstacles: number[]
-  placements: PinballPlacementState[]
   seed: number
 }
 
@@ -87,30 +85,6 @@ export const usePinballStore = defineStore('pinball', () => {
     return send(proto.MsgId.MsgPinballStartReq, proto.PinballStartReq.encode({}).finish())
   }
 
-  function deploy(placements: PinballPlacementState[]): boolean {
-    const run = profile.value?.run
-    if (!run) {
-      return false
-    }
-    const request = proto.PinballDeployReq.fromObject({ runId: run.runId, version: run.version, placements })
-    if (!send(proto.MsgId.MsgPinballDeployReq, proto.PinballDeployReq.encode(request).finish())) {
-      return false
-    }
-    // 先显示新布局避免拖动后闪回，服务端回包会带上最终存档覆盖
-    run.placements = placements
-    return true
-  }
-
-  // 后续接入广告时，在观看广告成功后调用此请求
-  function addSlot(obstacle: number): boolean {
-    const run = profile.value?.run
-    if (!run) {
-      return false
-    }
-    const request = proto.PinballAddSlotReq.fromObject({ runId: run.runId, version: run.version, obstacle })
-    return send(proto.MsgId.MsgPinballAddSlotReq, proto.PinballAddSlotReq.encode(request).finish())
-  }
-
   function settleRound(score: number): void {
     const run = profile.value?.run
     if (!run) {
@@ -160,8 +134,8 @@ export const usePinballStore = defineStore('pinball', () => {
             round: run.round ?? 1,
             totalRounds: run.totalRounds ?? 0,
             targetScore: run.targetScore ?? 0,
-            slotCount: run.slotCount ?? 0,
             maxSlotCount: run.maxSlotCount ?? 0,
+            bumperLevel: Math.max(1, run.bumperLevel ?? 1),
             bestRoundScore: Number(run.bestRoundScore ?? 0),
             balls: (run.balls ?? []).map((ball) => ({
               split: !!ball.split,
@@ -170,11 +144,6 @@ export const usePinballStore = defineStore('pinball', () => {
             })),
             rewardChoices: [...(run.rewardChoices ?? [])],
             obstacles: [...(run.obstacles ?? [])],
-            placements: (run.placements ?? []).map((placement) => ({
-              obstacle: placement.obstacle ?? 0,
-              x: placement.x ?? 0,
-              y: placement.y ?? 0,
-            })),
             seed: run.seed ?? 0,
           }
         : null,
@@ -208,12 +177,6 @@ export const usePinballStore = defineStore('pinball', () => {
         break
       case proto.MsgId.MsgPinballStartResp:
         response = proto.PinballStartResp.decode(body)
-        break
-      case proto.MsgId.MsgPinballDeployResp:
-        response = proto.PinballDeployResp.decode(body)
-        break
-      case proto.MsgId.MsgPinballAddSlotResp:
-        response = proto.PinballAddSlotResp.decode(body)
         break
       case proto.MsgId.MsgPinballRoundSettleResp:
         response = proto.PinballRoundSettleResp.decode(body)
@@ -255,8 +218,6 @@ export const usePinballStore = defineStore('pinball', () => {
     unsettledRound,
     loadInfo,
     startRun,
-    deploy,
-    addSlot,
     settleRound,
     retrySettle,
     chooseReward,

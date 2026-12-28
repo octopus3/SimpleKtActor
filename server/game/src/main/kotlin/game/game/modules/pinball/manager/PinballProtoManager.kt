@@ -37,6 +37,7 @@ object PinballProtoManager : IService {
                     .setTargetScore(PinballManager.targetScore(runData.round))
                     .setSlotCount(runData.slotCount)
                     .setMaxSlotCount(PinballManager.MAX_SLOT_COUNT)
+                    .setBumperLevel(runData.bumperLevel)
                     .setBestRoundScore(runData.bestRoundScore)
                     .addAllBalls(
                         runData.balls.map {

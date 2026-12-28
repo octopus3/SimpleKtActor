@@ -268036,6 +268036,7 @@ export const proto = $root.proto = (() => {
                 case 4:
                 case 5:
                 case 6:
+                case 7:
                     break;
                 }
             return null;
@@ -268104,6 +268105,10 @@ export const proto = $root.proto = (() => {
             case "PinballRewardSplitter":
             case 6:
                 message.reward = 6;
+                break;
+            case "PinballRewardUpgradeBumper":
+            case 7:
+                message.reward = 7;
                 break;
             }
             return message;
@@ -272601,6 +272606,7 @@ export const proto = $root.proto = (() => {
      * @property {number} PinballRewardRainbow=4 PinballRewardRainbow value
      * @property {number} PinballRewardMultiplier=5 PinballRewardMultiplier value
      * @property {number} PinballRewardSplitter=6 PinballRewardSplitter value
+     * @property {number} PinballRewardUpgradeBumper=7 PinballRewardUpgradeBumper value
      */
     proto.PinballRewardType = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -272611,6 +272617,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[4] = "PinballRewardRainbow"] = 4;
         values[valuesById[5] = "PinballRewardMultiplier"] = 5;
         values[valuesById[6] = "PinballRewardSplitter"] = 6;
+        values[valuesById[7] = "PinballRewardUpgradeBumper"] = 7;
         return values;
     })();
 
@@ -273277,6 +273284,7 @@ export const proto = $root.proto = (() => {
          * @property {number|null} [seed] PinballRun seed
          * @property {number|null} [slotCount] PinballRun slotCount
          * @property {number|null} [maxSlotCount] PinballRun maxSlotCount
+         * @property {number|null} [bumperLevel] PinballRun bumperLevel
          */
 
         /**
@@ -273411,6 +273419,14 @@ export const proto = $root.proto = (() => {
         PinballRun.prototype.maxSlotCount = 0;
 
         /**
+         * PinballRun bumperLevel.
+         * @member {number} bumperLevel
+         * @memberof proto.PinballRun
+         * @instance
+         */
+        PinballRun.prototype.bumperLevel = 0;
+
+        /**
          * Creates a new PinballRun instance using the specified properties.
          * @function create
          * @memberof proto.PinballRun
@@ -273476,6 +273492,8 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 14, wireType 0 =*/112).int32(message.slotCount);
             if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
                 writer.uint32(/* id 15, wireType 0 =*/120).int32(message.maxSlotCount);
+            if (message.bumperLevel != null && Object.hasOwnProperty.call(message, "bumperLevel"))
+                writer.uint32(/* id 16, wireType 0 =*/128).int32(message.bumperLevel);
             return writer;
         };
 
@@ -273612,6 +273630,10 @@ export const proto = $root.proto = (() => {
                         message.maxSlotCount = reader.int32();
                         break;
                     }
+                case 16: {
+                        message.bumperLevel = reader.int32();
+                        break;
+                    }
                 default:
                     reader.skipType(tag & 7, long);
                     break;
@@ -273706,6 +273728,7 @@ export const proto = $root.proto = (() => {
                     case 4:
                     case 5:
                     case 6:
+                    case 7:
                         break;
                     }
             }
@@ -273741,6 +273764,9 @@ export const proto = $root.proto = (() => {
             if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
                 if (!$util.isInteger(message.maxSlotCount))
                     return "maxSlotCount: integer expected";
+            if (message.bumperLevel != null && Object.hasOwnProperty.call(message, "bumperLevel"))
+                if (!$util.isInteger(message.bumperLevel))
+                    return "bumperLevel: integer expected";
             return null;
         };
 
@@ -273857,6 +273883,10 @@ export const proto = $root.proto = (() => {
                     case 6:
                         message.rewardChoices[i] = 6;
                         break;
+                    case "PinballRewardUpgradeBumper":
+                    case 7:
+                        message.rewardChoices[i] = 7;
+                        break;
                     }
             }
             if (object.obstacles) {
@@ -273904,6 +273934,8 @@ export const proto = $root.proto = (() => {
                 message.slotCount = object.slotCount | 0;
             if (object.maxSlotCount != null)
                 message.maxSlotCount = object.maxSlotCount | 0;
+            if (object.bumperLevel != null)
+                message.bumperLevel = object.bumperLevel | 0;
             return message;
         };
 
@@ -273949,6 +273981,7 @@ export const proto = $root.proto = (() => {
                 object.seed = 0;
                 object.slotCount = 0;
                 object.maxSlotCount = 0;
+                object.bumperLevel = 0;
             }
             if (message.runId != null && Object.hasOwnProperty.call(message, "runId"))
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
@@ -274000,6 +274033,8 @@ export const proto = $root.proto = (() => {
                 object.slotCount = message.slotCount;
             if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
                 object.maxSlotCount = message.maxSlotCount;
+            if (message.bumperLevel != null && Object.hasOwnProperty.call(message, "bumperLevel"))
+                object.bumperLevel = message.bumperLevel;
             return object;
         };
 

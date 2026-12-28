@@ -2,16 +2,14 @@ import {
   PINBALL_CONFIG as config,
   PINBALL_OBSTACLE_COLORS,
   PINBALL_OBSTACLE_INFO,
-  PINBALL_PLACE_RULE as placeRule,
   PINBALL_PORTAL_EXIT,
   pinballBallKey,
+  pinballBumperColor,
   pinballComboMultiplier,
   type PinballObstacle,
-  type PinballObstacleKind,
   type PinballStageKind,
 } from './pinballConfig'
 import {
-  buildBrickTerrain,
   buildPinballBricks,
   buildPinballDeflectors,
   type PinballBrick,
@@ -58,66 +56,11 @@ function glow(context: CanvasRenderingContext2D, x: number, y: number, radius: n
   context.globalAlpha = previousAlpha
 }
 
-/** 部署阶段的虚影：跟随指针的待摆放机关，或与本关地形冲突的机关。 */
-export interface PinballGhost {
-  kind: PinballObstacleKind
-  x: number
-  y: number
-  // 不能摆放的原因，空字符串表示可以摆放
-  reason: string
-  // 是否跟随指针，跟随指针时显示间距范围
-  following: boolean
-}
-
-function drawForbiddenZone(context: CanvasRenderingContext2D): void {
-  const top = placeRule.maxY + placeRule.radius
-  context.save()
-  context.fillStyle = 'rgba(239, 68, 68, 0.14)'
-  context.fillRect(0, top, config.width, config.height - top)
-  context.strokeStyle = 'rgba(248, 113, 113, 0.8)'
-  context.lineWidth = 2
-  context.setLineDash([8, 6])
-  context.beginPath()
-  context.moveTo(0, top)
-  context.lineTo(config.width, top)
-  context.stroke()
-  label(context, '坑洞附近不可摆放', config.width / 2, top + 16, '#fca5a5')
-  context.restore()
-}
-
-function drawGhost(context: CanvasRenderingContext2D, ghost: PinballGhost): void {
-  const color = ghost.reason ? '#ef4444' : PINBALL_OBSTACLE_COLORS[ghost.kind]
-  context.save()
-  context.strokeStyle = color
-  context.fillStyle = color
-  context.lineWidth = 2
-  if (ghost.following) {
-    context.globalAlpha = 0.5
-    context.setLineDash([4, 5])
-    circle(context, ghost.x, ghost.y, placeRule.radius + placeRule.gap)
-    context.stroke()
-    context.setLineDash([])
-  }
-  context.globalAlpha = 0.45
-  circle(context, ghost.x, ghost.y, placeRule.radius)
-  context.fill()
-  context.globalAlpha = 0.9
-  context.stroke()
-  label(context, PINBALL_OBSTACLE_INFO[ghost.kind].label, ghost.x, ghost.y)
-  if (ghost.reason) {
-    const textX = Math.max(60, Math.min(config.width - 60, ghost.x))
-    label(context, ghost.reason, textX, Math.max(12, ghost.y - placeRule.radius - 12), '#fca5a5')
-  }
-  context.restore()
-}
-
 /** 使用程序绘制的几何图形、粒子和光效渲染弹球场地。 */
 export function renderPinball(
   context: CanvasRenderingContext2D,
   obstacles: PinballObstacle[],
   world: PinballWorld | null,
-  editable: boolean,
-  ghosts: PinballGhost[],
   previewStageKind: PinballStageKind = 'pinball',
   previewRound = 1,
   previewSeed = 1,
@@ -130,9 +73,6 @@ export function renderPinball(
   )
   const deflectors: PinballDeflector[] = world?.deflectors ?? (
     stageKind === 'pinball' ? buildPinballDeflectors(previewSeed, previewRound) : []
-  )
-  const previewObstacles = world?.obstacles ?? (
-    stageKind === 'brick' ? buildBrickTerrain(previewSeed, previewRound) : obstacles
   )
   context.save()
   context.fillStyle = '#0b1026'
@@ -250,10 +190,10 @@ export function renderPinball(
     context.globalAlpha = 1
   }
 
-  for (const obstacle of previewObstacles) {
+  for (const obstacle of obstacles) {
     if (obstacle.kind === 'blackHole') {
       context.strokeStyle = '#a78bfa'
-      context.globalAlpha = editable ? 0.4 : 0.16
+      context.globalAlpha = world ? 0.16 : 0.4
       context.setLineDash([3, 5])
       circle(context, obstacle.x, obstacle.y, config.blackHoleRange)
       context.stroke()
@@ -278,9 +218,11 @@ export function renderPinball(
     }
   }
 
-  for (const obstacle of previewObstacles) {
+  for (const obstacle of obstacles) {
     const disabled = world?.bombId2CooldownMap.has(obstacle.id) ?? false
-    const color = PINBALL_OBSTACLE_COLORS[obstacle.kind]
+    const isBumper = obstacle.kind === 'bumper'
+    const bumperColor = pinballBumperColor(obstacle.level)
+    const color = isBumper ? bumperColor.main : PINBALL_OBSTACLE_COLORS[obstacle.kind]
     const hit = obstacleId2HitMap.get(obstacle.id) ?? 0
     const radius = obstacle.radius * (1 + hit * 0.22)
     context.globalAlpha = disabled ? 0.3 : 1
@@ -295,13 +237,14 @@ export function renderPinball(
       )
       fill.addColorStop(0, '#ffffff')
       fill.addColorStop(0.35, color)
-      fill.addColorStop(1, obstacle.kind === 'bomb' ? '#9f1239' : '#0369a1')
+      fill.addColorStop(1, isBumper ? bumperColor.edge : '#9f1239')
       context.fillStyle = fill
       circle(context, obstacle.x, obstacle.y, radius)
       context.fill()
       context.stroke()
-      label(context, PINBALL_OBSTACLE_INFO[obstacle.kind].label, obstacle.x, obstacle.y,
-        obstacle.kind === 'bomb' ? '#ffffff' : '#082f49')
+      // 升级后的碰撞体显示等级
+      const text = isBumper && (obstacle.level ?? 1) > 1 ? `Lv${obstacle.level}` : PINBALL_OBSTACLE_INFO[obstacle.kind].label
+      label(context, text, obstacle.x, obstacle.y, isBumper ? '#082f49' : '#ffffff')
     } else {
       context.fillStyle = obstacle.kind === 'blackHole' ? '#020617' : '#1e1b4b'
       circle(context, obstacle.x, obstacle.y, radius)
@@ -317,13 +260,6 @@ export function renderPinball(
       label(context, PINBALL_OBSTACLE_INFO[obstacle.kind].label, obstacle.x, obstacle.y, color)
     }
     context.globalAlpha = 1
-  }
-
-  if (editable) {
-    drawForbiddenZone(context)
-    for (const ghost of ghosts) {
-      drawGhost(context, ghost)
-    }
   }
 
   const angle = world?.aimAngle ?? -Math.PI / 2

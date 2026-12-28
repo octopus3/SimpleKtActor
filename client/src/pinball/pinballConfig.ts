@@ -14,6 +14,8 @@ export interface PinballObstacle {
   y: number
   radius: number
   solid: boolean
+  // 得分碰撞体等级，其他机关没有等级
+  level?: number
 }
 
 export const PINBALL_CONFIG = {
@@ -61,6 +63,10 @@ export const PINBALL_CONFIG = {
   maxBonusBalls: 12,
   blackHoleRange: 115,
   blackHoleForce: 900,
+  // 得分碰撞体每升一级增加的基础得分
+  bumperUpgradeScore: 5,
+  // 碰撞体每升一级，砖块得分提高的比例
+  brickUpgradeRatio: 0.15,
   bombRange: 120,
   bombForce: 380,
   bombRespawnTime: 3,
@@ -77,7 +83,7 @@ export const PINBALL_OBSTACLE_INFO: Record<PinballObstacleKind, { label: string;
   multiplier: { label: '倍', score: 25, desc: '提高弹球得分倍率' },
 }
 
-// 场地自带的特殊机关；得分碰撞体全部由玩家自行摆放
+// 场地自带的特殊机关；玩家拥有的机关按种子自动摆放
 export const PINBALL_FIXED_OBSTACLES: PinballObstacle[] = [
   { id: 'white-hole', kind: 'whiteHole', x: 240, y: 65, radius: 20, solid: false },
   { id: 'portal-in', kind: 'portal', x: 65, y: 175, radius: 22, solid: false },
@@ -89,7 +95,7 @@ export const PINBALL_FIXED_OBSTACLES: PinballObstacle[] = [
 
 export const PINBALL_PORTAL_EXIT = { x: 405, y: 120, radius: 22 }
 
-// 玩家摆放机关的限制（坐标为机关中心），需与服务端 PinballManager 保持一致
+// 自动摆放机关的范围与间距（坐标为机关中心），底部坑洞附近不摆放
 export const PINBALL_PLACE_RULE = {
   minX: 50,
   maxX: 430,
@@ -138,8 +144,30 @@ export const PINBALL_OBSTACLE_COLORS: Record<PinballObstacleKind, string> = {
   multiplier: '#fbbf24',
 }
 
+// 得分碰撞体各等级的主色与边缘色
+export const PINBALL_BUMPER_COLORS = [
+  { main: '#38bdf8', edge: '#0369a1' },
+  { main: '#2dd4bf', edge: '#0f766e' },
+  { main: '#a3e635', edge: '#4d7c0f' },
+  { main: '#fbbf24', edge: '#b45309' },
+  { main: '#e879f9', edge: '#a21caf' },
+]
+
+export function pinballBumperColor(level = 1): { main: string; edge: string } {
+  return PINBALL_BUMPER_COLORS[Math.max(1, Math.min(level, PINBALL_BUMPER_COLORS.length)) - 1]
+}
+
+export function pinballBumperScore(level = 1): number {
+  return PINBALL_OBSTACLE_INFO.bumper.score + (level - 1) * PINBALL_CONFIG.bumperUpgradeScore
+}
+
+/** 碰撞体等级对应的砖块得分倍率，避免升级在打砖块关没有收益。 */
+export function pinballBrickScale(level = 1): number {
+  return 1 + (level - 1) * PINBALL_CONFIG.brickUpgradeRatio
+}
+
 // 与服务端 PinballObstacleType 枚举值一致
-export const PINBALL_DEPLOYABLE: Record<number, PinballObstacleKind> = {
+export const PINBALL_OWNED_KINDS: Record<number, PinballObstacleKind> = {
   1: 'bumper',
   2: 'multiplier',
   3: 'splitter',

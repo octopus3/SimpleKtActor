@@ -89,13 +89,14 @@ enum PinballPhase {
 
 // 弹球回合奖励类型
 enum PinballRewardType {
-  PinballRewardNone = 0;       // 无奖励
-  PinballRewardExtraBalls = 1; // 增加 2 个普通球
-  PinballRewardSplit = 2;      // 增加 1 个分裂球
-  PinballRewardGiant = 3;      // 增加 1 个巨型球
-  PinballRewardRainbow = 4;    // 增加 1 个彩球
-  PinballRewardMultiplier = 5; // 获得可部署的倍率机关
-  PinballRewardSplitter = 6;   // 获得可部署的分裂机关
+  PinballRewardNone = 0;          // 无奖励
+  PinballRewardExtraBalls = 1;    // 增加 2 个普通球
+  PinballRewardSplit = 2;         // 增加 1 个分裂球
+  PinballRewardGiant = 3;         // 增加 1 个巨型球
+  PinballRewardRainbow = 4;       // 增加 1 个彩球
+  PinballRewardMultiplier = 5;    // 增加 1 个倍率机关（暂不发放）
+  PinballRewardSplitter = 6;      // 增加 1 个分裂机关（暂不发放）
+  PinballRewardUpgradeBumper = 7; // 全部得分碰撞体提升 1 级
 }
 
 // 可部署弹球机关类型
@@ -148,6 +149,7 @@ message PinballRun {
   int32 seed = 13;                               // 服务端生成的随机种子
   int32 slotCount = 14;                          // 当前可部署的机关数量
   int32 maxSlotCount = 15;                       // 可部署机关数量上限
+  int32 bumperLevel = 16;                        // 得分碰撞体等级（从 1 开始）
 }
 
 // 已结束的弹球对局记录

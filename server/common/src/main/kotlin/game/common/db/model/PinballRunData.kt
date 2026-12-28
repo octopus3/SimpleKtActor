@@ -20,5 +20,6 @@ data class PinballRunData(
     val placements: List<PinballPlacementData> = emptyList(),
     val seed: Int = 0,
     val slotCount: Int = 0,
+    val bumperLevel: Int = 1,
     @Contextual val startedAt: Instant,
 )
