@@ -50253,7 +50253,8 @@ export namespace proto {
         RankSlgPower = 3,
         RankSlgKill = 4,
         RankSlgGuildPower = 5,
-        RankSlgKvkScore = 6
+        RankSlgKvkScore = 6,
+        RankPinball = 7
     }
 
     /** Properties of a RankEntry. */

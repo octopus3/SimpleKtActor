@@ -19,7 +19,7 @@ object PinballProtoManager : IService {
      */
     fun toProfile(pinballData: PinballPlayerData): PinballProfile {
         val profileBuilder = PinballProfile.newBuilder()
-            .setHighestScore(pinballData.highestRoundScore)
+            .setHighestScore(pinballData.topRoundScore())
             .setTotalGames(pinballData.totalGames)
             .setWinGames(pinballData.winGames)
             .setBeansPerRound(PinballManager.BEANS_PER_ROUND)

@@ -95,11 +95,15 @@ object PinballService : IService {
      功能：处理弹球回合结算请求。
      */
     suspend fun handlePinballRoundSettle(player: Player, request: PinballRoundSettleReq) {
-        saveAndReply(player, pinballManager.handlePinballRoundSettle(player, request)) { code ->
+        val settleCode = pinballManager.handlePinballRoundSettle(player, request)
+        saveAndReply(player, settleCode) { code ->
             PinballRoundSettleResp.newBuilder()
                 .setCode(code)
                 .setProfile(pinballProtoManager.toProfile(player.dbPlayer.pinballData))
                 .build()
+        }
+        if (settleCode == ErrorCode.ErrOk) {
+            syncRank(player)
         }
     }
 
@@ -119,11 +123,26 @@ object PinballService : IService {
      功能：处理放弃弹球对局请求。
      */
     suspend fun handlePinballAbandon(player: Player, request: PinballAbandonReq) {
-        saveAndReply(player, pinballManager.handlePinballAbandon(player, request)) { code ->
+        val abandonCode = pinballManager.handlePinballAbandon(player, request)
+        saveAndReply(player, abandonCode) { code ->
             PinballAbandonResp.newBuilder()
                 .setCode(code)
                 .setProfile(pinballProtoManager.toProfile(player.dbPlayer.pinballData))
                 .build()
+        }
+        if (abandonCode == ErrorCode.ErrOk) {
+            syncRank(player)
+        }
+    }
+
+    // 同步弹球榜与豆子榜；榜单写入失败不影响结算结果，下次结算或登录时会重新同步
+    private suspend fun syncRank(player: Player) {
+        try {
+            rankService.syncPlayerRank(player.dbPlayer)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            logger.error(failure) { "弹球排行榜同步失败: playerId=${player.playerId}" }
         }
     }
 
@@ -140,7 +159,6 @@ object PinballService : IService {
         if (code == ErrorCode.ErrOk && player.dbPlayer.pinballData.run == null && latestRecord != null && latestRecord.rewardBeans > 0) {
             playerService.postPlayerInfoSync(player)
             playerService.postCenterUpdatePlayerBrief(player.dbPlayer, online = true)
-            rankService.syncPlayerRank(player.dbPlayer)
         }
         playerService.postToClient(player, buildResponse(code))
     }

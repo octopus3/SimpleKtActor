@@ -5,6 +5,7 @@ import game.common.modules.rank.RankRedisService
 import game.common.modules.rank.config.RankConfigModule
 import game.common.modules.rank.model.RankPlayerMeta
 import game.common.mongo.Db
+import game.common.redis.RedisKeyEnum
 import game.common.service.IService
 import game.common.service.SingletonFactory
 import game.game.modules.player.PlayerService
@@ -31,7 +32,7 @@ object RankService : IService {
     }
 
     /*
-     功能：按排行榜配置表同步玩家最新数据至 Redis 各榜单 ZSet 与元数据 Hash。
+     功能：同步玩家最新数据至 Redis 各榜单 ZSet（配置表榜单与弹球榜）及元数据 Hash。
      */
     suspend fun syncPlayerRank(player: DbPlayer) {
         val nowMillis = rankRedisService.currentRankTimeMillis()
@@ -39,6 +40,10 @@ object RankService : IService {
             val rankValue = extractPlayerRankValue(rankConfig.rankId, player) ?: continue
             val actualKey = resolveRedisKey(rankConfig.rankId, rankConfig.redisKey, player.sectorId)
             rankRedisService.updateRankScore(actualKey, player._id, rankValue, nowMillis)
+        }
+        val pinballScore = extractPlayerRankValue(RankType.RankPinball.number, player)
+        if (pinballScore != null) {
+            rankRedisService.updateRankScore(RedisKeyEnum.PINBALL_RANK.key, player._id, pinballScore, nowMillis)
         }
         rankRedisService.updateRankPlayerMeta(
             RankPlayerMeta(
@@ -61,15 +66,25 @@ object RankService : IService {
         rankType: RankType,
         topN: Int,
     ): RankListResp {
+        // 弹球榜不走配置表，查询条数沿用默认榜单的限制
+        val isPinballRank = rankType == RankType.RankPinball
         val rankConfig = RankConfigModule.getRankConfig(rankType.number) ?: RankConfigModule.defaultRankConfig
-        val rankTypeToQuery = RankType.forNumber(rankConfig.rankId) ?: RankType.RankScore
+        val rankTypeToQuery = if (isPinballRank) {
+            rankType
+        } else {
+            RankType.forNumber(rankConfig.rankId) ?: RankType.RankScore
+        }
         val entryLimit = if (topN <= 0) {
             rankConfig.defaultLimit
         } else {
             topN.coerceIn(1, rankConfig.maxLimit)
         }
 
-        val actualKey = resolveRedisKey(rankTypeToQuery.number, rankConfig.redisKey, player.sectorId)
+        val actualKey = if (isPinballRank) {
+            RedisKeyEnum.PINBALL_RANK.key
+        } else {
+            resolveRedisKey(rankTypeToQuery.number, rankConfig.redisKey, player.sectorId)
+        }
         val rankedEntries = rankRedisService.getTopRank(actualKey, entryLimit)
         val rankedPlayerIds = rankedEntries.map { it.playerId }
         val playerId2RankPlayerMetaMap = rankRedisService.getRankMetas(rankedPlayerIds)
@@ -127,6 +142,8 @@ object RankService : IService {
             RankType.RankBeans.number -> player.beans
             RankType.RankSlgPower.number -> player.slgData.totalPower
             RankType.RankSlgKill.number -> player.slgData.totalKills
+            // 没有弹球得分的玩家不进入弹球榜
+            RankType.RankPinball.number -> player.pinballData.topRoundScore().takeIf { it > 0L }
             else -> null
         }
     }

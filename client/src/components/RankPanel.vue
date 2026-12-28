@@ -37,6 +37,13 @@
         >
           跨服KvK榜
         </button>
+        <button
+          class="btn"
+          :class="{ primary: store.rankType === proto.RankType.RankPinball }"
+          @click="store.requestRankList(proto.RankType.RankPinball)"
+        >
+          弹球榜
+        </button>
       </div>
       <div class="my-rank">
         我的排名：<strong>{{ store.myRank > 0 ? `第 ${store.myRank} 名` : '未上榜' }}</strong> ·
@@ -81,6 +88,7 @@ const metric = computed(() => {
   if (store.rankType === proto.RankType.RankSlgPower) return 'SLG战力'
   if (store.rankType === proto.RankType.RankSlgKill) return '击杀数'
   if (store.rankType === proto.RankType.RankSlgKvkScore) return 'KvK积分'
+  if (store.rankType === proto.RankType.RankPinball) return '单关最高分'
   return '积分'
 })
 
@@ -104,6 +112,7 @@ function rankMedalClass(rank?: number | null): string {
 }
 .switch-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .my-rank {

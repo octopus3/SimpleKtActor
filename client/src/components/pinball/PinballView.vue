@@ -187,6 +187,25 @@
           </template>
 
           <div class="panel-section">
+            <h3 class="section-title">弹球排行榜（单关最高分）</h3>
+            <div class="section-rank-list">
+              <div
+                v-for="entry in rankEntries"
+                :key="entry.playerId || ''"
+                class="rank-item"
+                :class="{ 'is-self': entry.playerId === gameStore.myPlayerId }"
+              >
+                <span class="item-order">#{{ entry.rank }}</span>
+                <span class="item-name">{{ entry.nickname }}</span>
+                <span class="item-score">{{ entry.score }}</span>
+              </div>
+              <div v-if="rankEntries.length === 0" class="section-desc">暂无排行数据</div>
+            </div>
+            <div class="section-desc">我的排名：{{ myRankText }}。每过一关或对局结束时更新。</div>
+            <button class="btn sm" @click="pinball.loadRank()">刷新排行榜</button>
+          </div>
+
+          <div class="panel-section">
             <h3 class="section-title">机关说明</h3>
             <div class="section-legend">
               <span v-for="(info, kind) in PINBALL_OBSTACLE_INFO" :key="kind" class="legend-item">
@@ -238,6 +257,12 @@ const pinball = usePinballStore()
 const { profile } = storeToRefs(pinball)
 const run = computed(() => profile.value?.run ?? null)
 const latestRecord = computed(() => profile.value?.records[0] ?? null)
+// gameStore 的榜单数据由各排行榜共用，只在当前是弹球榜时显示
+const isPinballRank = computed(() => gameStore.rankType === proto.RankType.RankPinball)
+const rankEntries = computed(() => (isPinballRank.value ? gameStore.rankEntries : []))
+const myRankText = computed(() =>
+  isPinballRank.value && gameStore.myRank > 0 ? `第 ${gameStore.myRank} 名` : '未上榜',
+)
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
 const showResult = ref(false)
@@ -701,6 +726,7 @@ onMounted(() => {
   if (!pinball.pending) {
     pinball.loadInfo()
   }
+  pinball.loadRank()
   animationId = requestAnimationFrame(frame)
 })
 
@@ -863,6 +889,37 @@ onBeforeUnmount(() => {
     padding: 3px 8px;
     border: 1px solid #64748b;
     border-radius: 6px;
+  }
+  .section-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    &.is-self {
+      background: #1d4ed8;
+    }
+  }
+  .item-order {
+    width: 32px;
+    color: #fbbf24;
+  }
+  .item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .item-score {
+    font-weight: 600;
   }
   .section-legend {
     display: grid;
@@ -1039,6 +1096,37 @@ onBeforeUnmount(() => {
     padding: 2px 6px;
     border: 1px solid #64748b;
     border-radius: 6px;
+  }
+  .section-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .rank-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    &.is-self {
+      background: #1d4ed8;
+    }
+  }
+  .item-order {
+    width: 32px;
+    color: #fbbf24;
+  }
+  .item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .item-score {
+    font-weight: 600;
   }
   .section-legend {
     display: grid;

@@ -40,6 +40,7 @@ export interface PinballProfileState {
 }
 
 const REQUEST_TIMEOUT_MS = 8000
+const PINBALL_RANK_TOP_N = 10
 
 export const usePinballStore = defineStore('pinball', () => {
   const gameStore = useGameStore()
@@ -160,6 +161,15 @@ export const usePinballStore = defineStore('pinball', () => {
     }
   }
 
+  // 榜单数据存放在 gameStore，与大厅排行榜共用
+  function loadRank(): void {
+    try {
+      gameStore.requestRankList(proto.RankType.RankPinball, PINBALL_RANK_TOP_N)
+    } catch {
+      // 断线时由弹球存档请求统一提示，榜单可稍后手动刷新
+    }
+  }
+
   function reset(): void {
     clearTimeoutTimer()
     profile.value = null
@@ -209,6 +219,10 @@ export const usePinballStore = defineStore('pinball', () => {
         unsettledRound.value = null
       }
     }
+    // 得分结算后服务端会更新榜单
+    if (msgId === proto.MsgId.MsgPinballRoundSettleResp && code === proto.ErrorCode.ErrOk) {
+      loadRank()
+    }
   })
 
   return {
@@ -217,6 +231,7 @@ export const usePinballStore = defineStore('pinball', () => {
     error,
     unsettledRound,
     loadInfo,
+    loadRank,
     startRun,
     settleRound,
     retrySettle,

@@ -275099,6 +275099,7 @@ export const proto = $root.proto = (() => {
                 case 4:
                 case 5:
                 case 6:
+                case 7:
                     break;
                 }
             return null;
@@ -275158,6 +275159,10 @@ export const proto = $root.proto = (() => {
             case "RankSlgKvkScore":
             case 6:
                 message.rankType = 6;
+                break;
+            case "RankPinball":
+            case 7:
+                message.rankType = 7;
                 break;
             }
             return message;
@@ -275657,6 +275662,7 @@ export const proto = $root.proto = (() => {
                 case 4:
                 case 5:
                 case 6:
+                case 7:
                     break;
                 }
             if (message.entries != null && Object.hasOwnProperty.call(message, "entries")) {
@@ -276522,6 +276528,10 @@ export const proto = $root.proto = (() => {
             case 6:
                 message.rankType = 6;
                 break;
+            case "RankPinball":
+            case 7:
+                message.rankType = 7;
+                break;
             }
             if (object.entries) {
                 if (!Array.isArray(object.entries))
@@ -276637,6 +276647,7 @@ export const proto = $root.proto = (() => {
      * @property {number} RankSlgKill=4 RankSlgKill value
      * @property {number} RankSlgGuildPower=5 RankSlgGuildPower value
      * @property {number} RankSlgKvkScore=6 RankSlgKvkScore value
+     * @property {number} RankPinball=7 RankPinball value
      */
     proto.RankType = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -276647,6 +276658,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[4] = "RankSlgKill"] = 4;
         values[valuesById[5] = "RankSlgGuildPower"] = 5;
         values[valuesById[6] = "RankSlgKvkScore"] = 6;
+        values[valuesById[7] = "RankPinball"] = 7;
         return values;
     })();
 

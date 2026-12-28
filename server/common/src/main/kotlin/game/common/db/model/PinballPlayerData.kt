@@ -15,4 +15,9 @@ data class PinballPlayerData(
     val records: List<PinballRecordData> = emptyList(),
     @Contextual val rewardDay: LocalDate? = null,
     val dailyRewardBeans: Int = 0,
-)
+) {
+    /** 历史单关最高分，包含未结束对局中已结算的回合。 */
+    fun topRoundScore(): Long {
+        return maxOf(highestRoundScore, run?.bestRoundScore ?: 0L)
+    }
+}

@@ -7,7 +7,7 @@ import game.game.modules.rank.RankService
 import game.proto.RankListReq
 
 /*
- 功能：接收查询积分榜或豆子榜的请求。
+ 功能：接收按类型查询排行榜的请求。
  */
 class MsgRankListHandler : AbsPlayerRequestHandler<Player, RankListReq>() {
     private val rankService: RankService

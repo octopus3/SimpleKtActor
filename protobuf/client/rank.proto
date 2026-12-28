@@ -31,6 +31,7 @@ enum RankType {
   RankSlgKill = 4;       // 本服 SLG 累计击杀榜
   RankSlgGuildPower = 5; // 本服 SLG 联盟总战力榜
   RankSlgKvkScore = 6;   // 跨服 KvK 个人积分榜
+  RankPinball = 7;       // 弹球单关最高分榜
 }
 
 // 排行榜单条记录

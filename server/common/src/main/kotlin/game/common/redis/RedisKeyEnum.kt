@@ -46,6 +46,11 @@ enum class RedisKeyEnum(
      * SLG 跨服 KvK 个人积分榜
      */
     SLG_KVK_SCORE_RANK("game:rank:slg:kvk_score"),
+
+    /**
+     * 弹球单关最高分榜
+     */
+    PINBALL_RANK("game:rank:pinball"),
     ;
 
     fun buildKey(vararg parts: String): String {
