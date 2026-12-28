@@ -86,7 +86,7 @@
               <span>单关最高 {{ latestRecord.score }} 分，获得 {{ latestRecord.rewardBeans }} 欢乐豆</span>
             </div>
             <div class="section-desc">
-              共 {{ campaignRoundCount }} 关，其中第 3、6、8、10 关为打砖块，其余为弹球机关。通关后进入无尽模式，目标分数按 {{ endlessRatioText }} 倍递增。每回合达到目标分数后可选择一项强化。每通过一回合累计 {{ profile.beansPerRound }} 欢乐豆，
+              共 {{ campaignRoundCount }} 关，其中第 3、6、8、10 关为打砖块，其余为弹球机关。打砖块关的目标分数低于弹球关。通关后进入无尽模式，两类关卡的目标分数各自按每关 {{ endlessRatioText }} 倍递增。每回合达到目标分数后可选择一项强化。每通过一回合累计 {{ profile.beansPerRound }} 欢乐豆，
               通关额外 {{ profile.winBonusBeans }} 欢乐豆，对局结束时发放，每日上限 {{ profile.dailyBeanLimit }}。
             </div>
             <button class="btn primary" :disabled="pinball.pending" @click="startRun">开始新对局</button>
@@ -314,7 +314,7 @@ const hud = reactive({
   nextBonusScore: 0,
 })
 const campaignRoundCount = 10
-const endlessRatioText = '1.25'
+const endlessRatioText = '1.1'
 const AUTO_CONTINUE_STORAGE_KEY = 'pinball-auto-continue'
 const autoContinueBall = ref(localStorage.getItem(AUTO_CONTINUE_STORAGE_KEY) !== '0')
 

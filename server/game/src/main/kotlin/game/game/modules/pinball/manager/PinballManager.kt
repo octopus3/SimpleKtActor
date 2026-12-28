@@ -28,8 +28,16 @@ import kotlin.random.Random
  功能：弹球单人对局管理器，在 PlayerActor 邮箱内维护回合、奖励、机关部署与最终结算。
  */
 object PinballManager : IService {
-    val ROUND_TARGET_LIST = listOf(2500, 4000, 6000, 8500, 11000, 14000, 17500, 21500, 26000, 32000)
-    const val ENDLESS_TARGET_RATIO = 1.25
+    // 第 3、6、8、10 关为打砖块，砖块数量有限、得分上限较低，目标单独设定，因此整体不是逐关递增
+    val ROUND_TARGET_LIST = listOf(20000, 32000, 25000, 55000, 75000, 50000, 100000, 60000, 130000, 75000)
+
+    // 无尽模式每关递增比例，需与客户端 PinballView.vue 的 endlessRatioText 保持一致
+    const val ENDLESS_TARGET_RATIO = 1.1
+    private const val ENDLESS_PINBALL_BASE_TARGET = 130000
+    private const val ENDLESS_BRICK_BASE_TARGET = 75000
+
+    // 无尽模式每隔几关出现一次打砖块，需与客户端 pinballConfig.ts 的 pinballStageKind 保持一致
+    private const val ENDLESS_BRICK_INTERVAL = 3
     const val BEANS_PER_ROUND = 10
     const val WIN_BONUS_BEANS = 20
     const val DAILY_BEAN_LIMIT = 200
@@ -253,7 +261,7 @@ object PinballManager : IService {
     }
 
     /*
-     功能：按关卡返回目标分数；超过 10 关后进入无尽模式，目标按固定比例递增。
+     功能：按关卡返回目标分数；超过 10 关后进入无尽模式，弹球关与打砖块关各自以基础目标按固定比例递增。
      */
     fun targetScore(round: Int): Int {
         if (round <= 0) {
@@ -262,8 +270,14 @@ object PinballManager : IService {
         if (round <= ROUND_TARGET_LIST.size) {
             return ROUND_TARGET_LIST[round - 1]
         }
-        var score = ROUND_TARGET_LIST.last().toDouble()
-        repeat(round - ROUND_TARGET_LIST.size) {
+        val endlessRound = round - ROUND_TARGET_LIST.size
+        val baseTarget = if (endlessRound % ENDLESS_BRICK_INTERVAL == 0) {
+            ENDLESS_BRICK_BASE_TARGET
+        } else {
+            ENDLESS_PINBALL_BASE_TARGET
+        }
+        var score = baseTarget.toDouble()
+        repeat(endlessRound) {
             score *= ENDLESS_TARGET_RATIO
         }
         return score.toInt().coerceAtMost(MAX_ROUND_SCORE)
