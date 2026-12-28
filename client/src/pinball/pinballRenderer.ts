@@ -27,6 +27,7 @@ export function renderPinball(
   obstacles: PinballObstacle[],
   world: PinballWorld | null,
   editable: boolean,
+  slotCount: number,
 ): void {
   context.fillStyle = '#1e293b'
   context.fillRect(0, 0, config.width, config.height)
@@ -53,7 +54,7 @@ export function renderPinball(
   }
   context.lineWidth = 2
 
-  PINBALL_SLOTS.forEach((slot, index) => {
+  PINBALL_SLOTS.slice(0, slotCount).forEach((slot, index) => {
     context.setLineDash([4, 4])
     context.strokeStyle = editable ? '#f8fafc' : '#64748b'
     circle(context, slot.x, slot.y, 29)

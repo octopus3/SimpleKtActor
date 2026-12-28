@@ -14,6 +14,7 @@ import game.game.modules.player.model.Player
 import game.proto.ErrorCode
 import game.proto.GameType
 import game.proto.PinballAbandonReq
+import game.proto.PinballAddSlotReq
 import game.proto.PinballDeployReq
 import game.proto.PinballEndReason
 import game.proto.PinballObstacleType
@@ -28,12 +29,11 @@ import kotlin.random.Random
  */
 object PinballManager : IService {
     val ROUND_TARGET_LIST = listOf(1800, 3000, 4200)
-    const val ROUND_SECONDS = 45
     const val BEANS_PER_ROUND = 10
     const val WIN_BONUS_BEANS = 20
     const val DAILY_BEAN_LIMIT = 100
-    private const val SLOT_COUNT = 2
-    private const val MAX_ROUND_SCORE = 100_000
+    const val MAX_SLOT_COUNT = 6
+    private const val MAX_ROUND_SCORE = 1_000_000_000
     private const val MAX_RECORD_COUNT = 5
     private const val REWARD_CHOICE_COUNT = 3
 
@@ -85,7 +85,7 @@ object PinballManager : IService {
         val placementList = request.placementsList.map {
             PinballPlacementData(slot = it.slot, obstacle = it.obstacleValue)
         }
-        if (placementList.any { it.slot !in 0 until SLOT_COUNT } ||
+        if (placementList.any { it.slot !in 0 until runData.slotCount } ||
             placementList.map { it.slot }.toSet().size != placementList.size
         ) {
             return ErrorCode.ErrInvalidParam
@@ -99,6 +99,38 @@ object PinballManager : IService {
         updateData(
             player,
             pinballData.copy(run = runData.copy(version = runData.version + 1, placements = placementList)),
+        )
+        return ErrorCode.ErrOk
+    }
+
+    /*
+     功能：准备阶段新增一个部署槽位，并在新槽位放置玩家选择的机关；后续可在此处接入广告奖励校验。
+     */
+    fun handlePinballAddSlot(player: Player, request: PinballAddSlotReq): ErrorCode {
+        val pinballData = player.dbPlayer.pinballData
+        val runData = findRun(pinballData, request.runId, request.version) ?: return ErrorCode.PinballStateConflict
+        if (runData.phase != PinballPhase.PinballPhaseReady.number) {
+            return ErrorCode.PinballStateConflict
+        }
+        val allowedObstacleSet = setOf(
+            PinballObstacleType.PinballObstacleBumper.number,
+            PinballObstacleType.PinballObstacleMultiplier.number,
+            PinballObstacleType.PinballObstacleSplitter.number,
+        )
+        if (request.obstacleValue !in allowedObstacleSet || runData.slotCount >= MAX_SLOT_COUNT) {
+            return ErrorCode.ErrInvalidParam
+        }
+        val newSlot = runData.slotCount
+        updateData(
+            player,
+            pinballData.copy(
+                run = runData.copy(
+                    version = runData.version + 1,
+                    slotCount = newSlot + 1,
+                    obstacles = runData.obstacles + request.obstacleValue,
+                    placements = runData.placements + PinballPlacementData(slot = newSlot, obstacle = request.obstacleValue),
+                ),
+            ),
         )
         return ErrorCode.ErrOk
     }
@@ -215,7 +247,7 @@ object PinballManager : IService {
     // 获得机关时优先放入空槽位，没有空槽位则留在本局库存中
     private fun addObstacle(runData: PinballRunData, obstacle: Int): PinballRunData {
         val usedSlotSet = runData.placements.map { it.slot }.toSet()
-        val emptySlot = (0 until SLOT_COUNT).firstOrNull { it !in usedSlotSet }
+        val emptySlot = (0 until runData.slotCount).firstOrNull { it !in usedSlotSet }
         val placementList = if (emptySlot == null) {
             runData.placements
         } else {

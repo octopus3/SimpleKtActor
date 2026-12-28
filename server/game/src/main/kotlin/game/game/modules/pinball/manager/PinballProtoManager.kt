@@ -35,7 +35,8 @@ object PinballProtoManager : IService {
                     .setRound(runData.round)
                     .setTotalRounds(PinballManager.ROUND_TARGET_LIST.size)
                     .setTargetScore(PinballManager.ROUND_TARGET_LIST[runData.round - 1])
-                    .setRoundSeconds(PinballManager.ROUND_SECONDS)
+                    .setSlotCount(runData.slotCount)
+                    .setMaxSlotCount(PinballManager.MAX_SLOT_COUNT)
                     .setTotalScore(runData.totalScore)
                     .addAllBalls(
                         runData.balls.map {

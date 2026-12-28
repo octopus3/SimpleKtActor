@@ -11,6 +11,8 @@ import game.game.modules.rank.RankService
 import game.proto.ErrorCode
 import game.proto.PinballAbandonReq
 import game.proto.PinballAbandonResp
+import game.proto.PinballAddSlotReq
+import game.proto.PinballAddSlotResp
 import game.proto.PinballDeployReq
 import game.proto.PinballDeployResp
 import game.proto.PinballInfoResp
@@ -71,6 +73,18 @@ object PinballService : IService {
     suspend fun handlePinballDeploy(player: Player, request: PinballDeployReq) {
         saveAndReply(player, pinballManager.handlePinballDeploy(player, request)) { code ->
             PinballDeployResp.newBuilder()
+                .setCode(code)
+                .setProfile(pinballProtoManager.toProfile(player.dbPlayer.pinballData))
+                .build()
+        }
+    }
+
+    /*
+     功能：处理弹球新增部署槽位请求。
+     */
+    suspend fun handlePinballAddSlot(player: Player, request: PinballAddSlotReq) {
+        saveAndReply(player, pinballManager.handlePinballAddSlot(player, request)) { code ->
+            PinballAddSlotResp.newBuilder()
                 .setCode(code)
                 .setProfile(pinballProtoManager.toProfile(player.dbPlayer.pinballData))
                 .build()

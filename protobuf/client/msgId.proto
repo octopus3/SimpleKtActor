@@ -507,4 +507,6 @@ enum MsgId {
   MsgPinballRewardResp = 2410;      // 弹球选择奖励响应
   MsgPinballAbandonReq = 2411;      // 弹球放弃对局请求
   MsgPinballAbandonResp = 2412;     // 弹球放弃对局响应
+  MsgPinballAddSlotReq = 2413;      // 弹球新增部署槽位请求
+  MsgPinballAddSlotResp = 2414;     // 弹球新增部署槽位响应
 }

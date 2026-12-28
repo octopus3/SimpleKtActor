@@ -35,7 +35,6 @@ export const PINBALL_CONFIG = {
   splitCount: 2,
   maxSplitDepth: 2,
   maxBalls: 50,
-  ballLifetime: 12,
   maxSpeed: 850,
   triggerCooldown: 0.35,
   portalCooldown: 0.8,
@@ -79,6 +78,11 @@ export const PINBALL_PORTAL_EXIT = { x: 405, y: 120, radius: 22 }
 export const PINBALL_SLOTS = [
   { x: 335, y: 155 },
   { x: 65, y: 465 },
+  // 以下槽位通过「新增部署位置」依次解锁
+  { x: 140, y: 110 },
+  { x: 420, y: 245 },
+  { x: 160, y: 350 },
+  { x: 420, y: 455 },
 ]
 
 // 底部两侧的斜挡板，把部分弹球反弹回场地

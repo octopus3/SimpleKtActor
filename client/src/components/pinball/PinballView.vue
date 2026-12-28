@@ -16,7 +16,7 @@
           <span>回合 {{ run ? `${run.round} / ${run.totalRounds}` : '-' }}</span>
           <span>得分 {{ hud.score }} / {{ run?.targetScore ?? '-' }}</span>
           <span>连击 {{ hud.combo }}（×{{ pinballComboMultiplier(hud.combo) }}）</span>
-          <span>剩余 {{ Math.ceil(hud.remainingTime) }} 秒</span>
+          <span>{{ hud.score >= (run?.targetScore ?? Infinity) && playing ? "已达标，可继续得分" : "不限时" }}</span>
         </div>
         <canvas
           ref="canvasRef"
@@ -94,7 +94,17 @@
                   >
                     摇晃（{{ hud.shakeCount }}）{{ hud.shakeCooldown > 0 ? ` ${Math.ceil(hud.shakeCooldown)}秒` : '' }}
                   </button>
-                  <button class="btn warn" @click="endRound">结束回合</button>
+                  <button
+                    v-if="targetReached"
+                    class="btn primary"
+                    :disabled="pinball.pending"
+                    @click="endRound"
+                  >
+                    {{ run.round >= run.totalRounds ? '完成挑战' : '进入下一回合' }}
+                  </button>
+                </div>
+                <div v-if="targetReached" class="section-desc">
+                  {{ roundExhausted ? '本回合弹球已用完，请确认进入下一步。' : '已达到目标分数，可以继续得分，也可以现在结束本回合。' }}
                 </div>
               </template>
 
@@ -123,10 +133,30 @@
                   移除机关
                 </button>
               </div>
-              <div v-for="(_, index) in PINBALL_SLOTS" :key="index" class="section-slot">
+              <div v-for="(_, index) in availableSlots" :key="index" class="section-slot">
                 <span>槽位 {{ index + 1 }}：{{ slotText(index) }}</span>
                 <button class="btn sm" :disabled="pinball.pending" @click="applySlot(index)">应用到此槽位</button>
               </div>
+              <div class="section-desc">新增部署位置时，会同时获得并放置所选机关。</div>
+              <div class="section-actions">
+                <button
+                  v-for="obstacle in addableObstacles"
+                  :key="obstacle"
+                  class="btn sm"
+                  :class="{ 'is-selected': newSlotObstacle === obstacle }"
+                  :disabled="run.slotCount >= run.maxSlotCount"
+                  @click="newSlotObstacle = obstacle"
+                >
+                  {{ obstacleName(obstacle) }}
+                </button>
+              </div>
+              <button
+                class="btn primary"
+                :disabled="pinball.pending || run.slotCount >= run.maxSlotCount"
+                @click="addDeploymentSlot"
+              >
+                {{ run.slotCount >= run.maxSlotCount ? '部署位置已达上限' : `新增部署位置（${run.slotCount} / ${run.maxSlotCount}）` }}
+              </button>
             </div>
 
             <div class="panel-section">
@@ -184,10 +214,12 @@ const canvasRef = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
 const showResult = ref(false)
 const selectedObstacle = ref(1)
+const newSlotObstacle = ref(1)
+const addableObstacles = [1, 2, 3]
 const hud = reactive({
   score: 0,
   combo: 0,
-  remainingTime: 0,
+  exhausted: false,
   inventoryCount: 0,
   activeCount: 0,
   triggerCount: 0,
@@ -217,6 +249,9 @@ const canDeploy = computed(() =>
   !playing.value &&
   !pinball.unsettledRound,
 )
+const availableSlots = computed(() => PINBALL_SLOTS.slice(0, run.value?.slotCount ?? 2))
+const targetReached = computed(() => !!run.value && playing.value && hud.score >= run.value.targetScore)
+const roundExhausted = computed(() => playing.value && hud.exhausted)
 const ownedObstacles = computed(() => [...new Set(run.value?.obstacles ?? [])])
 const previewObstacles = computed(() => buildPinballObstacles(run.value?.placements ?? []))
 
@@ -256,7 +291,7 @@ function syncHud(): void {
   if (!world) {
     hud.score = 0
     hud.combo = 0
-    hud.remainingTime = run.value?.roundSeconds ?? 0
+    hud.exhausted = false
     hud.inventoryCount = 0
     hud.activeCount = 0
     hud.triggerCount = 0
@@ -267,7 +302,7 @@ function syncHud(): void {
   }
   hud.score = world.score
   hud.combo = world.combo
-  hud.remainingTime = world.remainingTime
+  hud.exhausted = world.finished
   hud.inventoryCount = world.inventory.length
   hud.activeCount = world.balls.length
   hud.triggerCount = world.triggerCount
@@ -296,7 +331,6 @@ function beginRound(): void {
   world = new PinballWorld(
     currentRun.balls,
     currentRun.placements,
-    currentRun.roundSeconds,
     currentRun.seed + currentRun.round,
   )
   playing.value = true
@@ -314,10 +348,18 @@ function submitRound(): void {
 }
 
 function endRound(): void {
-  if (world) {
+  if (world && run.value && !pinball.pending && world.score >= run.value.targetScore) {
     world.finish()
     submitRound()
   }
+}
+
+function addDeploymentSlot(): void {
+  if (!canDeploy.value || !run.value || pinball.pending || run.value.slotCount >= run.value.maxSlotCount) {
+    return
+  }
+  // 后续对接广告：观看广告完成后，再请求服务端新增部署位置
+  pinball.addSlot(newSlotObstacle.value)
 }
 
 function launch(): void {
@@ -332,7 +374,7 @@ function shake(): void {
 
 function applySlot(slot: number): void {
   const currentRun = run.value
-  if (!currentRun || !canDeploy.value || pinball.pending) {
+  if (!currentRun || !canDeploy.value || pinball.pending || slot < 0 || slot >= currentRun.slotCount) {
     return
   }
   const placements = currentRun.placements.filter((placement) => placement.slot !== slot).map((placement) => ({ ...placement }))
@@ -385,7 +427,7 @@ function onPointerDown(event: PointerEvent): void {
     return
   }
   if (canDeploy.value) {
-    const slot = PINBALL_SLOTS.findIndex((candidate) => Math.hypot(candidate.x - point.x, candidate.y - point.y) <= 32)
+    const slot = availableSlots.value.findIndex((candidate) => Math.hypot(candidate.x - point.x, candidate.y - point.y) <= 32)
     if (slot >= 0) {
       applySlot(slot)
     }
@@ -421,7 +463,8 @@ function frame(now: number): void {
   previousTime = now
   if (world && playing.value) {
     world.update(delta)
-    if (world.finished) {
+    // 已达标时保留结果，等待玩家主动进入下一回合；未达标且弹球用尽则结算失败
+    if (world.finished && run.value && world.score < run.value.targetScore) {
       submitRound()
     }
   }
@@ -432,7 +475,7 @@ function frame(now: number): void {
   }
   const context = canvasRef.value?.getContext('2d')
   if (context) {
-    renderPinball(context, world?.obstacles ?? previewObstacles.value, world, canDeploy.value)
+    renderPinball(context, world?.obstacles ?? previewObstacles.value, world, canDeploy.value, availableSlots.value.length)
   }
   animationId = requestAnimationFrame(frame)
 }

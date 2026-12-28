@@ -23,7 +23,6 @@ export interface PinballEntity {
   multiplier: number
   modifiers: PinballModifiers
   splitDepth: number
-  remainingLifetime: number
   alive: boolean
   portalCooldown: number
   obstacleId2CooldownMap: Map<string, number>
@@ -70,7 +69,6 @@ export class PinballWorld {
   score = 0
   combo = 0
   triggerCount = 0
-  remainingTime: number
   shakeCount: number = config.shakeCount
   shakeCooldown = 0
   finished = false
@@ -87,12 +85,10 @@ export class PinballWorld {
   constructor(
     inventory: PinballModifiers[],
     placements: PinballPlacementState[],
-    roundSeconds: number,
     seed: number,
   ) {
     this.inventory = inventory.map((ball) => ({ ...ball }))
     this.obstacles = buildPinballObstacles(placements)
-    this.remainingTime = roundSeconds
     this.randomState = seed >>> 0
   }
 
@@ -168,7 +164,6 @@ export class PinballWorld {
       multiplier: modifiers.rainbow ? config.rainbowMultiplier : 1,
       modifiers: { ...modifiers },
       splitDepth: 0,
-      remainingLifetime: Math.min(config.ballLifetime, this.remainingTime),
       alive: true,
       portalCooldown: 0,
       obstacleId2CooldownMap: new Map(),
@@ -176,11 +171,6 @@ export class PinballWorld {
   }
 
   private step(dt: number): void {
-    this.remainingTime = Math.max(0, this.remainingTime - dt)
-    if (this.remainingTime <= 0) {
-      this.finish()
-      return
-    }
     this.launchCooldown = Math.max(0, this.launchCooldown - dt)
     this.shakeCooldown = Math.max(0, this.shakeCooldown - dt)
     this.comboTime -= dt
@@ -200,7 +190,6 @@ export class PinballWorld {
     this.effects = this.effects.filter((effect) => effect.remaining > 0)
 
     for (const ball of this.balls) {
-      ball.remainingLifetime -= dt
       ball.portalCooldown = Math.max(0, ball.portalCooldown - dt)
       for (const [obstacleId, cooldown] of ball.obstacleId2CooldownMap) {
         if (cooldown - dt <= 0) {
@@ -208,10 +197,6 @@ export class PinballWorld {
         } else {
           ball.obstacleId2CooldownMap.set(obstacleId, cooldown - dt)
         }
-      }
-      if (ball.remainingLifetime <= 0) {
-        ball.alive = false
-        continue
       }
       ball.vy += config.gravity * dt
       for (const obstacle of this.obstacles) {
@@ -436,7 +421,8 @@ export class PinballWorld {
     const points = Math.round(
       PINBALL_OBSTACLE_INFO[obstacle.kind].score * ball.multiplier * pinballComboMultiplier(this.combo),
     )
-    this.score += points
+    // 不限时回合可能持续很久，限制得分以避免超出服务端结算范围
+    this.score = Math.min(1_000_000_000, this.score + points)
     this.effects.push({ x: obstacle.x, y: obstacle.y - obstacle.radius, text: `+${points}`, radius: 0, remaining: 0.7 })
   }
 
@@ -486,7 +472,6 @@ export class PinballWorld {
       child.parentId = parent.id
       child.splitDepth = parent.splitDepth + 1
       child.multiplier = parent.multiplier
-      child.remainingLifetime = Math.min(parent.remainingLifetime, this.remainingTime)
       child.portalCooldown = parent.portalCooldown
       child.obstacleId2CooldownMap = new Map(parent.obstacleId2CooldownMap)
       child.vx = Math.cos(angle) * speed

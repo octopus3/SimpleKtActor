@@ -67,6 +67,17 @@ message PinballAbandonResp {
   PinballProfile profile = 2; // 玩家弹球资料与存档
 }
 
+// 准备阶段新增部署槽位，并在新槽位放置一个机关
+message PinballAddSlotReq {
+  int64 runId = 1;                  // 对局 ID
+  int32 version = 2;                // 客户端持有的存档版本
+  PinballObstacleType obstacle = 3; // 新增并放置的机关类型
+}
+message PinballAddSlotResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
 //////////下面是一些结构//////////
 
 // 弹球对局阶段
@@ -124,13 +135,16 @@ message PinballRun {
   int32 round = 4;                               // 当前回合编号（从 1 开始）
   int32 totalRounds = 5;                         // 总回合数
   int32 targetScore = 6;                         // 当前回合目标分数
-  int32 roundSeconds = 7;                        // 当前回合时长（秒）
+  reserved 7;
+  reserved "roundSeconds";
   int64 totalScore = 8;                          // 本局累计分数
   repeated PinballBall balls = 9;                // 每回合可发射的弹球
   repeated PinballRewardType rewardChoices = 10; // 服务端生成的待选奖励
   repeated PinballObstacleType obstacles = 11;   // 本局拥有的可部署机关
   repeated PinballPlacement placements = 12;     // 当前机关部署
   int32 seed = 13;                               // 服务端生成的随机种子
+  int32 slotCount = 14;                          // 已解锁的部署槽位数量
+  int32 maxSlotCount = 15;                       // 部署槽位数量上限
 }
 
 // 已结束的弹球对局记录

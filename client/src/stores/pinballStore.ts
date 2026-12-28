@@ -12,7 +12,8 @@ export interface PinballRunState {
   round: number
   totalRounds: number
   targetScore: number
-  roundSeconds: number
+  slotCount: number
+  maxSlotCount: number
   totalScore: number
   balls: { split: boolean; giant: boolean; rainbow: boolean }[]
   rewardChoices: number[]
@@ -95,6 +96,16 @@ export const usePinballStore = defineStore('pinball', () => {
     return send(proto.MsgId.MsgPinballDeployReq, proto.PinballDeployReq.encode(request).finish())
   }
 
+  // 后续接入广告时，在观看广告成功后调用此请求
+  function addSlot(obstacle: number): boolean {
+    const run = profile.value?.run
+    if (!run) {
+      return false
+    }
+    const request = proto.PinballAddSlotReq.fromObject({ runId: run.runId, version: run.version, obstacle })
+    return send(proto.MsgId.MsgPinballAddSlotReq, proto.PinballAddSlotReq.encode(request).finish())
+  }
+
   function settleRound(score: number): void {
     const run = profile.value?.run
     if (!run) {
@@ -144,7 +155,8 @@ export const usePinballStore = defineStore('pinball', () => {
             round: run.round ?? 1,
             totalRounds: run.totalRounds ?? 0,
             targetScore: run.targetScore ?? 0,
-            roundSeconds: run.roundSeconds ?? 0,
+            slotCount: run.slotCount || 2,
+            maxSlotCount: run.maxSlotCount || 2,
             totalScore: Number(run.totalScore ?? 0),
             balls: (run.balls ?? []).map((ball) => ({
               split: !!ball.split,
@@ -194,6 +206,9 @@ export const usePinballStore = defineStore('pinball', () => {
       case proto.MsgId.MsgPinballDeployResp:
         response = proto.PinballDeployResp.decode(body)
         break
+      case proto.MsgId.MsgPinballAddSlotResp:
+        response = proto.PinballAddSlotResp.decode(body)
+        break
       case proto.MsgId.MsgPinballRoundSettleResp:
         response = proto.PinballRoundSettleResp.decode(body)
         break
@@ -235,6 +250,7 @@ export const usePinballStore = defineStore('pinball', () => {
     loadInfo,
     startRun,
     deploy,
+    addSlot,
     settleRound,
     retrySettle,
     chooseReward,

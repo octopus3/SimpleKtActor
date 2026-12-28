@@ -8599,7 +8599,9 @@ export namespace proto {
         MsgPinballRewardReq = 2409,
         MsgPinballRewardResp = 2410,
         MsgPinballAbandonReq = 2411,
-        MsgPinballAbandonResp = 2412
+        MsgPinballAbandonResp = 2412,
+        MsgPinballAddSlotReq = 2413,
+        MsgPinballAddSlotResp = 2414
     }
 
     /** Properties of a DdzTierListReq. */
@@ -49113,6 +49115,218 @@ export namespace proto {
         public static getTypeUrl(typeUrlPrefix?: string): string;
     }
 
+    /** Properties of a PinballAddSlotReq. */
+    interface IPinballAddSlotReq {
+
+        /** PinballAddSlotReq runId */
+        runId?: (number|Long|null);
+
+        /** PinballAddSlotReq version */
+        version?: (number|null);
+
+        /** PinballAddSlotReq obstacle */
+        obstacle?: (proto.PinballObstacleType|null);
+    }
+
+    /** Represents a PinballAddSlotReq. */
+    class PinballAddSlotReq implements IPinballAddSlotReq {
+
+        /**
+         * Constructs a new PinballAddSlotReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballAddSlotReq);
+
+        /** PinballAddSlotReq runId. */
+        public runId: (number|Long);
+
+        /** PinballAddSlotReq version. */
+        public version: number;
+
+        /** PinballAddSlotReq obstacle. */
+        public obstacle: proto.PinballObstacleType;
+
+        /**
+         * Creates a new PinballAddSlotReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballAddSlotReq instance
+         */
+        public static create(properties?: proto.IPinballAddSlotReq): proto.PinballAddSlotReq;
+
+        /**
+         * Encodes the specified PinballAddSlotReq message. Does not implicitly {@link proto.PinballAddSlotReq.verify|verify} messages.
+         * @param message PinballAddSlotReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballAddSlotReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballAddSlotReq message, length delimited. Does not implicitly {@link proto.PinballAddSlotReq.verify|verify} messages.
+         * @param message PinballAddSlotReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballAddSlotReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballAddSlotReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballAddSlotReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballAddSlotReq;
+
+        /**
+         * Decodes a PinballAddSlotReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballAddSlotReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballAddSlotReq;
+
+        /**
+         * Verifies a PinballAddSlotReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballAddSlotReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballAddSlotReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballAddSlotReq;
+
+        /**
+         * Creates a plain object from a PinballAddSlotReq message. Also converts values to other types if specified.
+         * @param message PinballAddSlotReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballAddSlotReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballAddSlotReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballAddSlotReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballAddSlotResp. */
+    interface IPinballAddSlotResp {
+
+        /** PinballAddSlotResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballAddSlotResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballAddSlotResp. */
+    class PinballAddSlotResp implements IPinballAddSlotResp {
+
+        /**
+         * Constructs a new PinballAddSlotResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballAddSlotResp);
+
+        /** PinballAddSlotResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballAddSlotResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballAddSlotResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballAddSlotResp instance
+         */
+        public static create(properties?: proto.IPinballAddSlotResp): proto.PinballAddSlotResp;
+
+        /**
+         * Encodes the specified PinballAddSlotResp message. Does not implicitly {@link proto.PinballAddSlotResp.verify|verify} messages.
+         * @param message PinballAddSlotResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballAddSlotResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballAddSlotResp message, length delimited. Does not implicitly {@link proto.PinballAddSlotResp.verify|verify} messages.
+         * @param message PinballAddSlotResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballAddSlotResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballAddSlotResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballAddSlotResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballAddSlotResp;
+
+        /**
+         * Decodes a PinballAddSlotResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballAddSlotResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballAddSlotResp;
+
+        /**
+         * Verifies a PinballAddSlotResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballAddSlotResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballAddSlotResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballAddSlotResp;
+
+        /**
+         * Creates a plain object from a PinballAddSlotResp message. Also converts values to other types if specified.
+         * @param message PinballAddSlotResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballAddSlotResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballAddSlotResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballAddSlotResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
     /** PinballPhase enum. */
     enum PinballPhase {
         PinballPhaseNone = 0,
@@ -49380,9 +49594,6 @@ export namespace proto {
         /** PinballRun targetScore */
         targetScore?: (number|null);
 
-        /** PinballRun roundSeconds */
-        roundSeconds?: (number|null);
-
         /** PinballRun totalScore */
         totalScore?: (number|Long|null);
 
@@ -49400,6 +49611,12 @@ export namespace proto {
 
         /** PinballRun seed */
         seed?: (number|null);
+
+        /** PinballRun slotCount */
+        slotCount?: (number|null);
+
+        /** PinballRun maxSlotCount */
+        maxSlotCount?: (number|null);
     }
 
     /** Represents a PinballRun. */
@@ -49429,9 +49646,6 @@ export namespace proto {
         /** PinballRun targetScore. */
         public targetScore: number;
 
-        /** PinballRun roundSeconds. */
-        public roundSeconds: number;
-
         /** PinballRun totalScore. */
         public totalScore: (number|Long);
 
@@ -49449,6 +49663,12 @@ export namespace proto {
 
         /** PinballRun seed. */
         public seed: number;
+
+        /** PinballRun slotCount. */
+        public slotCount: number;
+
+        /** PinballRun maxSlotCount. */
+        public maxSlotCount: number;
 
         /**
          * Creates a new PinballRun instance using the specified properties.

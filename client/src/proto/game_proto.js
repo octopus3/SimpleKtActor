@@ -36296,6 +36296,8 @@ export const proto = $root.proto = (() => {
                 case 2410:
                 case 2411:
                 case 2412:
+                case 2413:
+                case 2414:
                     break;
                 }
             if (message.body != null && Object.hasOwnProperty.call(message, "body"))
@@ -38072,6 +38074,14 @@ export const proto = $root.proto = (() => {
             case "MsgPinballAbandonResp":
             case 2412:
                 message.msgId = 2412;
+                break;
+            case "MsgPinballAddSlotReq":
+            case 2413:
+                message.msgId = 2413;
+                break;
+            case "MsgPinballAddSlotResp":
+            case 2414:
+                message.msgId = 2414;
                 break;
             }
             if (object.body != null)
@@ -42451,6 +42461,8 @@ export const proto = $root.proto = (() => {
      * @property {number} MsgPinballRewardResp=2410 MsgPinballRewardResp value
      * @property {number} MsgPinballAbandonReq=2411 MsgPinballAbandonReq value
      * @property {number} MsgPinballAbandonResp=2412 MsgPinballAbandonResp value
+     * @property {number} MsgPinballAddSlotReq=2413 MsgPinballAddSlotReq value
+     * @property {number} MsgPinballAddSlotResp=2414 MsgPinballAddSlotResp value
      */
     proto.MsgId = (function() {
         const valuesById = {}, values = Object.create(valuesById);
@@ -42890,6 +42902,8 @@ export const proto = $root.proto = (() => {
         values[valuesById[2410] = "MsgPinballRewardResp"] = 2410;
         values[valuesById[2411] = "MsgPinballAbandonReq"] = 2411;
         values[valuesById[2412] = "MsgPinballAbandonResp"] = 2412;
+        values[valuesById[2413] = "MsgPinballAddSlotReq"] = 2413;
+        values[valuesById[2414] = "MsgPinballAddSlotResp"] = 2414;
         return values;
     })();
 
@@ -270966,6 +270980,1600 @@ export const proto = $root.proto = (() => {
         return PinballAbandonResp;
     })();
 
+    proto.PinballAddSlotReq = (function() {
+
+        /**
+         * Properties of a PinballAddSlotReq.
+         * @memberof proto
+         * @interface IPinballAddSlotReq
+         * @property {number|Long|null} [runId] PinballAddSlotReq runId
+         * @property {number|null} [version] PinballAddSlotReq version
+         * @property {proto.PinballObstacleType|null} [obstacle] PinballAddSlotReq obstacle
+         */
+
+        /**
+         * Constructs a new PinballAddSlotReq.
+         * @memberof proto
+         * @classdesc Represents a PinballAddSlotReq.
+         * @implements IPinballAddSlotReq
+         * @constructor
+         * @param {proto.IPinballAddSlotReq=} [properties] Properties to set
+         */
+        function PinballAddSlotReq(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PinballAddSlotReq runId.
+         * @member {number|Long} runId
+         * @memberof proto.PinballAddSlotReq
+         * @instance
+         */
+        PinballAddSlotReq.prototype.runId = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+
+        /**
+         * PinballAddSlotReq version.
+         * @member {number} version
+         * @memberof proto.PinballAddSlotReq
+         * @instance
+         */
+        PinballAddSlotReq.prototype.version = 0;
+
+        /**
+         * PinballAddSlotReq obstacle.
+         * @member {proto.PinballObstacleType} obstacle
+         * @memberof proto.PinballAddSlotReq
+         * @instance
+         */
+        PinballAddSlotReq.prototype.obstacle = 0;
+
+        /**
+         * Creates a new PinballAddSlotReq instance using the specified properties.
+         * @function create
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {proto.IPinballAddSlotReq=} [properties] Properties to set
+         * @returns {proto.PinballAddSlotReq} PinballAddSlotReq instance
+         */
+        PinballAddSlotReq.create = function create(properties) {
+            return new PinballAddSlotReq(properties);
+        };
+
+        /**
+         * Encodes the specified PinballAddSlotReq message. Does not implicitly {@link proto.PinballAddSlotReq.verify|verify} messages.
+         * @function encode
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {proto.IPinballAddSlotReq} message PinballAddSlotReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PinballAddSlotReq.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.runId != null && Object.hasOwnProperty.call(message, "runId"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int64(message.runId);
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                writer.uint32(/* id 2, wireType 0 =*/16).int32(message.version);
+            if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.obstacle);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PinballAddSlotReq message, length delimited. Does not implicitly {@link proto.PinballAddSlotReq.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {proto.IPinballAddSlotReq} message PinballAddSlotReq message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PinballAddSlotReq.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a PinballAddSlotReq message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.PinballAddSlotReq} PinballAddSlotReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PinballAddSlotReq.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.PinballAddSlotReq();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.runId = reader.int64();
+                        break;
+                    }
+                case 2: {
+                        message.version = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.obstacle = reader.int32();
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PinballAddSlotReq message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.PinballAddSlotReq} PinballAddSlotReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PinballAddSlotReq.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PinballAddSlotReq message.
+         * @function verify
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PinballAddSlotReq.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.runId != null && Object.hasOwnProperty.call(message, "runId"))
+                if (!$util.isInteger(message.runId) && !(message.runId && $util.isInteger(message.runId.low) && $util.isInteger(message.runId.high)))
+                    return "runId: integer|Long expected";
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                if (!$util.isInteger(message.version))
+                    return "version: integer expected";
+            if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
+                switch (message.obstacle) {
+                default:
+                    return "obstacle: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                    break;
+                }
+            return null;
+        };
+
+        /**
+         * Creates a PinballAddSlotReq message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.PinballAddSlotReq} PinballAddSlotReq
+         */
+        PinballAddSlotReq.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.PinballAddSlotReq)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.PinballAddSlotReq: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.PinballAddSlotReq();
+            if (object.runId != null)
+                if ($util.Long)
+                    message.runId = $util.Long.fromValue(object.runId, false);
+                else if (typeof object.runId === "string")
+                    message.runId = parseInt(object.runId, 10);
+                else if (typeof object.runId === "number")
+                    message.runId = object.runId;
+                else if (typeof object.runId === "object")
+                    message.runId = new $util.LongBits(object.runId.low >>> 0, object.runId.high >>> 0).toNumber();
+            if (object.version != null)
+                message.version = object.version | 0;
+            switch (object.obstacle) {
+            default:
+                if (typeof object.obstacle === "number") {
+                    message.obstacle = object.obstacle;
+                    break;
+                }
+                break;
+            case "PinballObstacleNone":
+            case 0:
+                message.obstacle = 0;
+                break;
+            case "PinballObstacleBumper":
+            case 1:
+                message.obstacle = 1;
+                break;
+            case "PinballObstacleMultiplier":
+            case 2:
+                message.obstacle = 2;
+                break;
+            case "PinballObstacleSplitter":
+            case 3:
+                message.obstacle = 3;
+                break;
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PinballAddSlotReq message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {proto.PinballAddSlotReq} message PinballAddSlotReq
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PinballAddSlotReq.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                if ($util.Long) {
+                    let long = new $util.Long(0, 0, false);
+                    object.runId = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                } else
+                    object.runId = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                object.version = 0;
+                object.obstacle = options.enums === String ? "PinballObstacleNone" : 0;
+            }
+            if (message.runId != null && Object.hasOwnProperty.call(message, "runId"))
+                if (typeof BigInt !== "undefined" && options.longs === BigInt)
+                    object.runId = typeof message.runId === "number" ? BigInt(message.runId) : $util.Long.fromBits(message.runId.low >>> 0, message.runId.high >>> 0, false).toBigInt();
+                else if (typeof message.runId === "number")
+                    object.runId = options.longs === String ? String(message.runId) : message.runId;
+                else
+                    object.runId = options.longs === String ? $util.Long.prototype.toString.call(message.runId) : options.longs === Number ? new $util.LongBits(message.runId.low >>> 0, message.runId.high >>> 0).toNumber() : message.runId;
+            if (message.version != null && Object.hasOwnProperty.call(message, "version"))
+                object.version = message.version;
+            if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
+                object.obstacle = options.enums === String ? $root.proto.PinballObstacleType[message.obstacle] === undefined ? message.obstacle : $root.proto.PinballObstacleType[message.obstacle] : message.obstacle;
+            return object;
+        };
+
+        /**
+         * Converts this PinballAddSlotReq to JSON.
+         * @function toJSON
+         * @memberof proto.PinballAddSlotReq
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PinballAddSlotReq.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PinballAddSlotReq
+         * @function getTypeUrl
+         * @memberof proto.PinballAddSlotReq
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PinballAddSlotReq.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PinballAddSlotReq";
+        };
+
+        return PinballAddSlotReq;
+    })();
+
+    proto.PinballAddSlotResp = (function() {
+
+        /**
+         * Properties of a PinballAddSlotResp.
+         * @memberof proto
+         * @interface IPinballAddSlotResp
+         * @property {proto.ErrorCode|null} [code] PinballAddSlotResp code
+         * @property {proto.IPinballProfile|null} [profile] PinballAddSlotResp profile
+         */
+
+        /**
+         * Constructs a new PinballAddSlotResp.
+         * @memberof proto
+         * @classdesc Represents a PinballAddSlotResp.
+         * @implements IPinballAddSlotResp
+         * @constructor
+         * @param {proto.IPinballAddSlotResp=} [properties] Properties to set
+         */
+        function PinballAddSlotResp(properties) {
+            if (properties)
+                for (let keys = Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        }
+
+        /**
+         * PinballAddSlotResp code.
+         * @member {proto.ErrorCode} code
+         * @memberof proto.PinballAddSlotResp
+         * @instance
+         */
+        PinballAddSlotResp.prototype.code = 0;
+
+        /**
+         * PinballAddSlotResp profile.
+         * @member {proto.IPinballProfile|null|undefined} profile
+         * @memberof proto.PinballAddSlotResp
+         * @instance
+         */
+        PinballAddSlotResp.prototype.profile = null;
+
+        /**
+         * Creates a new PinballAddSlotResp instance using the specified properties.
+         * @function create
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {proto.IPinballAddSlotResp=} [properties] Properties to set
+         * @returns {proto.PinballAddSlotResp} PinballAddSlotResp instance
+         */
+        PinballAddSlotResp.create = function create(properties) {
+            return new PinballAddSlotResp(properties);
+        };
+
+        /**
+         * Encodes the specified PinballAddSlotResp message. Does not implicitly {@link proto.PinballAddSlotResp.verify|verify} messages.
+         * @function encode
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {proto.IPinballAddSlotResp} message PinballAddSlotResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PinballAddSlotResp.encode = function encode(message, writer, q) {
+            if (!writer)
+                writer = $Writer.create();
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.code);
+            if (message.profile != null && Object.hasOwnProperty.call(message, "profile"))
+                $root.proto.PinballProfile.encode(message.profile, writer.uint32(/* id 2, wireType 2 =*/18).fork(), q + 1).ldelim();
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PinballAddSlotResp message, length delimited. Does not implicitly {@link proto.PinballAddSlotResp.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {proto.IPinballAddSlotResp} message PinballAddSlotResp message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PinballAddSlotResp.encodeDelimited = function encodeDelimited(message, writer) {
+            return this.encode(message, writer && writer.len ? writer.fork() : writer).ldelim();
+        };
+
+        /**
+         * Decodes a PinballAddSlotResp message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.PinballAddSlotResp} PinballAddSlotResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PinballAddSlotResp.decode = function decode(reader, length, error, long) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (long === undefined)
+                long = 0;
+            if (long > $Reader.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let end, message;
+            if (length === undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = new $root.proto.PinballAddSlotResp();
+            while (reader.pos < end) {
+                let tag = reader.uint32();
+                if (tag === error)
+                    break;
+                switch (tag >>> 3) {
+                case 1: {
+                        message.code = reader.int32();
+                        break;
+                    }
+                case 2: {
+                        message.profile = $root.proto.PinballProfile.decode(reader, reader.uint32(), undefined, long + 1);
+                        break;
+                    }
+                default:
+                    reader.skipType(tag & 7, long);
+                    break;
+                }
+            }
+            if (length !== undefined) {
+                if (reader.pos !== end)
+                    throw RangeError("index out of range");
+                reader.len = length;
+            }
+            return message;
+        };
+
+        /**
+         * Decodes a PinballAddSlotResp message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.PinballAddSlotResp} PinballAddSlotResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PinballAddSlotResp.decodeDelimited = function decodeDelimited(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.uint32());
+        };
+
+        /**
+         * Verifies a PinballAddSlotResp message.
+         * @function verify
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PinballAddSlotResp.verify = function verify(message, long) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                return "maximum nesting depth exceeded";
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                switch (message.code) {
+                default:
+                    return "code: enum value expected";
+                case 0:
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 100:
+                case 101:
+                case 102:
+                case 200:
+                case 201:
+                case 202:
+                case 203:
+                case 300:
+                case 301:
+                case 302:
+                case 303:
+                case 304:
+                case 305:
+                case 306:
+                case 400:
+                case 401:
+                case 402:
+                case 403:
+                case 404:
+                case 500:
+                case 501:
+                case 502:
+                case 503:
+                case 504:
+                case 505:
+                case 506:
+                case 507:
+                case 508:
+                case 509:
+                case 600:
+                case 601:
+                case 602:
+                case 603:
+                case 604:
+                case 605:
+                case 606:
+                case 607:
+                case 608:
+                case 609:
+                case 800:
+                case 801:
+                case 900:
+                case 10001:
+                case 10002:
+                case 1100:
+                case 1101:
+                case 1102:
+                case 1103:
+                case 1104:
+                case 1105:
+                case 1106:
+                case 1107:
+                case 1200:
+                case 1201:
+                case 1202:
+                case 1203:
+                case 1204:
+                case 1205:
+                case 1206:
+                case 1207:
+                case 1208:
+                case 1209:
+                case 1300:
+                case 1301:
+                case 1302:
+                case 1303:
+                case 1304:
+                case 1305:
+                case 1306:
+                case 1307:
+                case 1308:
+                case 1309:
+                case 1310:
+                case 1311:
+                case 1400:
+                case 1401:
+                case 1500:
+                case 1501:
+                case 1502:
+                case 1503:
+                case 1504:
+                case 1505:
+                case 1506:
+                case 1507:
+                case 1508:
+                case 1509:
+                case 1510:
+                case 1511:
+                case 1512:
+                case 1600:
+                case 1601:
+                case 1602:
+                case 1603:
+                case 1604:
+                case 1605:
+                case 1606:
+                case 1607:
+                case 1608:
+                case 1609:
+                case 1610:
+                case 1611:
+                case 1612:
+                case 1613:
+                case 1614:
+                case 1615:
+                case 1700:
+                case 1701:
+                case 1702:
+                case 1703:
+                case 1704:
+                case 1705:
+                case 1706:
+                case 1707:
+                case 1800:
+                case 1801:
+                case 1802:
+                case 1803:
+                case 1804:
+                case 1805:
+                case 1806:
+                case 1900:
+                case 1901:
+                case 1902:
+                case 1903:
+                case 2000:
+                case 2001:
+                case 2002:
+                case 2003:
+                case 2004:
+                case 2005:
+                case 2006:
+                case 2007:
+                case 2008:
+                case 2009:
+                case 2010:
+                case 2011:
+                case 2012:
+                case 2013:
+                case 2014:
+                case 2100:
+                case 2101:
+                case 2102:
+                case 2103:
+                case 2104:
+                case 2105:
+                case 2106:
+                case 2107:
+                case 2108:
+                case 2109:
+                case 2110:
+                case 2111:
+                case 2112:
+                case 2113:
+                case 2200:
+                case 2201:
+                case 2202:
+                case 2203:
+                case 2204:
+                case 2205:
+                case 2206:
+                case 2207:
+                case 2208:
+                case 2209:
+                case 2210:
+                case 2211:
+                case 2212:
+                case 2213:
+                case 2214:
+                case 2215:
+                case 2300:
+                case 2301:
+                case 2302:
+                case 2303:
+                case 2304:
+                case 2305:
+                case 2306:
+                case 2307:
+                case 2308:
+                case 2309:
+                case 2310:
+                case 2311:
+                case 2312:
+                case 2313:
+                case 2314:
+                case 2315:
+                case 2316:
+                case 2317:
+                case 2318:
+                case 2319:
+                case 2400:
+                case 2401:
+                    break;
+                }
+            if (message.profile != null && Object.hasOwnProperty.call(message, "profile")) {
+                let error = $root.proto.PinballProfile.verify(message.profile, long + 1);
+                if (error)
+                    return "profile." + error;
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PinballAddSlotResp message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.PinballAddSlotResp} PinballAddSlotResp
+         */
+        PinballAddSlotResp.fromObject = function fromObject(object, long) {
+            if (object instanceof $root.proto.PinballAddSlotResp)
+                return object;
+            if (!$util.isObject(object))
+                throw TypeError(".proto.PinballAddSlotResp: object expected");
+            if (long === undefined)
+                long = 0;
+            if (long > $util.recursionLimit)
+                throw Error("maximum nesting depth exceeded");
+            let message = new $root.proto.PinballAddSlotResp();
+            switch (object.code) {
+            default:
+                if (typeof object.code === "number") {
+                    message.code = object.code;
+                    break;
+                }
+                break;
+            case "ErrOk":
+            case 0:
+                message.code = 0;
+                break;
+            case "ErrUnknown":
+            case 1:
+                message.code = 1;
+                break;
+            case "ErrInvalidParam":
+            case 2:
+                message.code = 2;
+                break;
+            case "ErrNotLoggedIn":
+            case 3:
+                message.code = 3;
+                break;
+            case "ErrServerBusy":
+            case 4:
+                message.code = 4;
+                break;
+            case "LoginAlreadyLogin":
+            case 100:
+                message.code = 100;
+                break;
+            case "LoginInvalidAccount":
+            case 101:
+                message.code = 101;
+                break;
+            case "LoginSectorNotFound":
+            case 102:
+                message.code = 102;
+                break;
+            case "BeanNotEnough":
+            case 200:
+                message.code = 200;
+                break;
+            case "MatchAlreadyInQueue":
+            case 201:
+                message.code = 201;
+                break;
+            case "MatchNotInQueue":
+            case 202:
+                message.code = 202;
+                break;
+            case "MatchAlreadyInRoom":
+            case 203:
+                message.code = 203;
+                break;
+            case "GomokuRoomNotFound":
+            case 300:
+                message.code = 300;
+                break;
+            case "GomokuNotYourTurn":
+            case 301:
+                message.code = 301;
+                break;
+            case "GomokuCellOccupied":
+            case 302:
+                message.code = 302;
+                break;
+            case "GomokuOutOfBounds":
+            case 303:
+                message.code = 303;
+                break;
+            case "GomokuAlreadyFinished":
+            case 304:
+                message.code = 304;
+                break;
+            case "GomokuDrawAlreadyPending":
+            case 305:
+                message.code = 305;
+                break;
+            case "GomokuDrawNoPending":
+            case 306:
+                message.code = 306;
+                break;
+            case "ChatEmptyContent":
+            case 400:
+                message.code = 400;
+                break;
+            case "ChatTooLong":
+            case 401:
+                message.code = 401;
+                break;
+            case "ChatNoGuild":
+            case 402:
+                message.code = 402;
+                break;
+            case "ChatNotInRoom":
+            case 403:
+                message.code = 403;
+                break;
+            case "ChatNotFriend":
+            case 404:
+                message.code = 404;
+                break;
+            case "FriendSelf":
+            case 500:
+                message.code = 500;
+                break;
+            case "FriendNotFound":
+            case 501:
+                message.code = 501;
+                break;
+            case "FriendAlready":
+            case 502:
+                message.code = 502;
+                break;
+            case "FriendApplyExists":
+            case 503:
+                message.code = 503;
+                break;
+            case "FriendApplyNotFound":
+            case 504:
+                message.code = 504;
+                break;
+            case "FriendNotFriend":
+            case 505:
+                message.code = 505;
+                break;
+            case "FriendGiftSendLimit":
+            case 506:
+                message.code = 506;
+                break;
+            case "FriendGiftClaimLimit":
+            case 507:
+                message.code = 507;
+                break;
+            case "FriendGiftAlreadySentToday":
+            case 508:
+                message.code = 508;
+                break;
+            case "FriendGiftNothingToClaim":
+            case 509:
+                message.code = 509;
+                break;
+            case "GuildAlreadyIn":
+            case 600:
+                message.code = 600;
+                break;
+            case "GuildNotIn":
+            case 601:
+                message.code = 601;
+                break;
+            case "GuildNotFound":
+            case 602:
+                message.code = 602;
+                break;
+            case "GuildNameExists":
+            case 603:
+                message.code = 603;
+                break;
+            case "GuildNameInvalid":
+            case 604:
+                message.code = 604;
+                break;
+            case "GuildFull":
+            case 605:
+                message.code = 605;
+                break;
+            case "GuildNoPermission":
+            case 606:
+                message.code = 606;
+                break;
+            case "GuildApplyNotFound":
+            case 607:
+                message.code = 607;
+                break;
+            case "GuildTargetNotMember":
+            case 608:
+                message.code = 608;
+                break;
+            case "GuildLeaderCannotLeave":
+            case 609:
+                message.code = 609;
+                break;
+            case "ShopDailyLimit":
+            case 800:
+                message.code = 800;
+                break;
+            case "ShopOfferChanged":
+            case 801:
+                message.code = 801;
+                break;
+            case "GomokuReplayUnavailable":
+            case 900:
+                message.code = 900;
+                break;
+            case "TaskPeriodExpired":
+            case 10001:
+                message.code = 10001;
+                break;
+            case "TaskRewardUnavailable":
+            case 10002:
+                message.code = 10002;
+                break;
+            case "AuctionScoreOutOfRange":
+            case 1100:
+                message.code = 1100;
+                break;
+            case "AuctionScoreNotEnough":
+            case 1101:
+                message.code = 1101;
+                break;
+            case "AuctionListingLimitReached":
+            case 1102:
+                message.code = 1102;
+                break;
+            case "AuctionItemNotFound":
+            case 1103:
+                message.code = 1103;
+                break;
+            case "AuctionBuySelf":
+            case 1104:
+                message.code = 1104;
+                break;
+            case "AuctionNotOwner":
+            case 1105:
+                message.code = 1105;
+                break;
+            case "AuctionBusyInGame":
+            case 1106:
+                message.code = 1106;
+                break;
+            case "AuctionPriceMismatch":
+            case 1107:
+                message.code = 1107;
+                break;
+            case "DdzTierNotFound":
+            case 1200:
+                message.code = 1200;
+                break;
+            case "DdzBeansOverTierLimit":
+            case 1201:
+                message.code = 1201;
+                break;
+            case "DdzRoomNotFound":
+            case 1202:
+                message.code = 1202;
+                break;
+            case "DdzInvalidPhase":
+            case 1203:
+                message.code = 1203;
+                break;
+            case "DdzNotYourTurn":
+            case 1204:
+                message.code = 1204;
+                break;
+            case "DdzInvalidBid":
+            case 1205:
+                message.code = 1205;
+                break;
+            case "DdzInvalidCards":
+            case 1206:
+                message.code = 1206;
+                break;
+            case "DdzCannotBeatLast":
+            case 1207:
+                message.code = 1207;
+                break;
+            case "DdzCannotPass":
+            case 1208:
+                message.code = 1208;
+                break;
+            case "DdzReplayUnavailable":
+            case 1209:
+                message.code = 1209;
+                break;
+            case "MjTierNotFound":
+            case 1300:
+                message.code = 1300;
+                break;
+            case "MjBeansOverTierLimit":
+            case 1301:
+                message.code = 1301;
+                break;
+            case "MjRoomNotFound":
+            case 1302:
+                message.code = 1302;
+                break;
+            case "MjInvalidPhase":
+            case 1303:
+                message.code = 1303;
+                break;
+            case "MjNotYourTurn":
+            case 1304:
+                message.code = 1304;
+                break;
+            case "MjTileNotInHand":
+            case 1305:
+                message.code = 1305;
+                break;
+            case "MjCannotChi":
+            case 1306:
+                message.code = 1306;
+                break;
+            case "MjCannotPeng":
+            case 1307:
+                message.code = 1307;
+                break;
+            case "MjCannotGang":
+            case 1308:
+                message.code = 1308;
+                break;
+            case "MjCannotHu":
+            case 1309:
+                message.code = 1309;
+                break;
+            case "MjCannotPass":
+            case 1310:
+                message.code = 1310;
+                break;
+            case "MjReplayUnavailable":
+            case 1311:
+                message.code = 1311;
+                break;
+            case "ActivityNotFound":
+            case 1400:
+                message.code = 1400;
+                break;
+            case "ActivityRewardUnavailable":
+            case 1401:
+                message.code = 1401;
+                break;
+            case "FishTierNotFound":
+            case 1500:
+                message.code = 1500;
+                break;
+            case "FishRoomNotFound":
+            case 1501:
+                message.code = 1501;
+                break;
+            case "FishRoomFull":
+            case 1502:
+                message.code = 1502;
+                break;
+            case "FishSeatOccupied":
+            case 1503:
+                message.code = 1503;
+                break;
+            case "FishSeatInvalid":
+            case 1504:
+                message.code = 1504;
+                break;
+            case "FishNotSeated":
+            case 1505:
+                message.code = 1505;
+                break;
+            case "FishAlreadySeated":
+            case 1506:
+                message.code = 1506;
+                break;
+            case "FishCannonNotAllowed":
+            case 1507:
+                message.code = 1507;
+                break;
+            case "FishBulletNotEnough":
+            case 1508:
+                message.code = 1508;
+                break;
+            case "FishFireTooFast":
+            case 1509:
+                message.code = 1509;
+                break;
+            case "FishTooManyBullets":
+            case 1510:
+                message.code = 1510;
+                break;
+            case "FishShopPackNotFound":
+            case 1511:
+                message.code = 1511;
+                break;
+            case "FishNoEmptySeat":
+            case 1512:
+                message.code = 1512;
+                break;
+            case "MobaRoomNotFound":
+            case 1600:
+                message.code = 1600;
+                break;
+            case "MobaCustomLobbyNotFound":
+            case 1601:
+                message.code = 1601;
+                break;
+            case "MobaCustomLobbyFull":
+            case 1602:
+                message.code = 1602;
+                break;
+            case "MobaNotLobbyOwner":
+            case 1603:
+                message.code = 1603;
+                break;
+            case "MobaSeatOccupied":
+            case 1604:
+                message.code = 1604;
+                break;
+            case "MobaTargetBusy":
+            case 1605:
+                message.code = 1605;
+                break;
+            case "MobaTargetOffline":
+            case 1606:
+                message.code = 1606;
+                break;
+            case "MobaInvalidPhase":
+            case 1607:
+                message.code = 1607;
+                break;
+            case "MobaHeroNotFound":
+            case 1608:
+                message.code = 1608;
+                break;
+            case "MobaHeroAlreadyPicked":
+            case 1609:
+                message.code = 1609;
+                break;
+            case "MobaHeroAlreadyLocked":
+            case 1610:
+                message.code = 1610;
+                break;
+            case "MobaSurrenderTooEarly":
+            case 1611:
+                message.code = 1611;
+                break;
+            case "MobaSurrenderInCooldown":
+            case 1612:
+                message.code = 1612;
+                break;
+            case "MobaSurrenderAlreadyPending":
+            case 1613:
+                message.code = 1613;
+                break;
+            case "MobaFrameInputTooFrequent":
+            case 1614:
+                message.code = 1614;
+                break;
+            case "MobaReplayUnavailable":
+            case 1615:
+                message.code = 1615;
+                break;
+            case "BallTierNotFound":
+            case 1700:
+                message.code = 1700;
+                break;
+            case "BallRoomNotFound":
+            case 1701:
+                message.code = 1701;
+                break;
+            case "BallPlayerDead":
+            case 1702:
+                message.code = 1702;
+                break;
+            case "BallSplitCooldown":
+            case 1703:
+                message.code = 1703;
+                break;
+            case "BallSplitMassNotEnough":
+            case 1704:
+                message.code = 1704;
+                break;
+            case "BallSplitCellLimit":
+            case 1705:
+                message.code = 1705;
+                break;
+            case "BallEjectCooldown":
+            case 1706:
+                message.code = 1706;
+                break;
+            case "BallEjectMassNotEnough":
+            case 1707:
+                message.code = 1707;
+                break;
+            case "MailNotFound":
+            case 1800:
+                message.code = 1800;
+                break;
+            case "MailAlreadyClaimed":
+            case 1801:
+                message.code = 1801;
+                break;
+            case "MailNoReward":
+            case 1802:
+                message.code = 1802;
+                break;
+            case "MailLockedCannotDelete":
+            case 1803:
+                message.code = 1803;
+                break;
+            case "MailUnclaimedCannotDelete":
+            case 1804:
+                message.code = 1804;
+                break;
+            case "MailExpired":
+            case 1805:
+                message.code = 1805;
+                break;
+            case "MailClaimBusy":
+            case 1806:
+                message.code = 1806;
+                break;
+            case "ItemNotFound":
+            case 1900:
+                message.code = 1900;
+                break;
+            case "ItemNotEnough":
+            case 1901:
+                message.code = 1901;
+                break;
+            case "ItemNotUsable":
+            case 1902:
+                message.code = 1902;
+                break;
+            case "ItemBallBoostAlreadyActive":
+            case 1903:
+                message.code = 1903;
+                break;
+            case "SlgResourceNotEnough":
+            case 2000:
+                message.code = 2000;
+                break;
+            case "SlgBuildQueueBusy":
+            case 2001:
+                message.code = 2001;
+                break;
+            case "SlgBuildMaxLevel":
+            case 2002:
+                message.code = 2002;
+                break;
+            case "SlgBuildPreCondNotMet":
+            case 2003:
+                message.code = 2003;
+                break;
+            case "SlgTechQueueBusy":
+            case 2004:
+                message.code = 2004;
+                break;
+            case "SlgTechMaxLevel":
+            case 2005:
+                message.code = 2005;
+                break;
+            case "SlgTechPreCondNotMet":
+            case 2006:
+                message.code = 2006;
+                break;
+            case "SlgTrainQueueBusy":
+            case 2007:
+                message.code = 2007;
+                break;
+            case "SlgUnitNotUnlocked":
+            case 2008:
+                message.code = 2008;
+                break;
+            case "SlgHealQueueBusy":
+            case 2009:
+                message.code = 2009;
+                break;
+            case "SlgNoWoundedTroops":
+            case 2010:
+                message.code = 2010;
+                break;
+            case "SlgHeroNotFound":
+            case 2011:
+                message.code = 2011;
+                break;
+            case "SlgHeroDeployed":
+            case 2012:
+                message.code = 2012;
+                break;
+            case "SlgQueueNotFound":
+            case 2013:
+                message.code = 2013;
+                break;
+            case "SlgSpeedupItemInvalid":
+            case 2014:
+                message.code = 2014;
+                break;
+            case "SlgMapNodeUnavailable":
+            case 2100:
+                message.code = 2100;
+                break;
+            case "SlgMarchQueueFull":
+            case 2101:
+                message.code = 2101;
+                break;
+            case "SlgTroopNotEnough":
+            case 2102:
+                message.code = 2102;
+                break;
+            case "SlgStaminaNotEnough":
+            case 2103:
+                message.code = 2103;
+                break;
+            case "SlgHeroRequired":
+            case 2104:
+                message.code = 2104;
+                break;
+            case "SlgTargetInvalid":
+            case 2105:
+                message.code = 2105;
+                break;
+            case "SlgTargetShielded":
+            case 2106:
+                message.code = 2106;
+                break;
+            case "SlgTargetAlly":
+            case 2107:
+                message.code = 2107;
+                break;
+            case "SlgTileBlocked":
+            case 2108:
+                message.code = 2108;
+                break;
+            case "SlgPathNotFound":
+            case 2109:
+                message.code = 2109;
+                break;
+            case "SlgTroopNotFound":
+            case 2110:
+                message.code = 2110;
+                break;
+            case "SlgTroopCannotCommand":
+            case 2111:
+                message.code = 2111;
+                break;
+            case "SlgRelocateItemNotEnough":
+            case 2112:
+                message.code = 2112;
+                break;
+            case "SlgRelocateHasMarch":
+            case 2113:
+                message.code = 2113;
+                break;
+            case "SlgGuildRequired":
+            case 2200:
+                message.code = 2200;
+                break;
+            case "SlgGuildHelpNothing":
+            case 2201:
+                message.code = 2201;
+                break;
+            case "SlgRallyNotFound":
+            case 2202:
+                message.code = 2202;
+                break;
+            case "SlgRallyFull":
+            case 2203:
+                message.code = 2203;
+                break;
+            case "SlgMigrateBusy":
+            case 2204:
+                message.code = 2204;
+                break;
+            case "SlgMigrateSameSector":
+            case 2205:
+                message.code = 2205;
+                break;
+            case "SlgMigrateTargetClosed":
+            case 2206:
+                message.code = 2206;
+                break;
+            case "SlgMigrateInKvk":
+            case 2207:
+                message.code = 2207;
+                break;
+            case "SlgMigrateHasGuild":
+            case 2208:
+                message.code = 2208;
+                break;
+            case "SlgMigrateHasMarch":
+            case 2209:
+                message.code = 2209;
+                break;
+            case "SlgMigrateCooldown":
+            case 2210:
+                message.code = 2210;
+                break;
+            case "SlgMigrateItemNotEnough":
+            case 2211:
+                message.code = 2211;
+                break;
+            case "SlgKvkNotFighting":
+            case 2212:
+                message.code = 2212;
+                break;
+            case "SlgKvkAlreadyIn":
+            case 2213:
+                message.code = 2213;
+                break;
+            case "SlgKvkNotIn":
+            case 2214:
+                message.code = 2214;
+                break;
+            case "SlgKvkItemNotEnough":
+            case 2215:
+                message.code = 2215;
+                break;
+            case "GoAlreadyMatching":
+            case 2300:
+                message.code = 2300;
+                break;
+            case "GoNotMatching":
+            case 2301:
+                message.code = 2301;
+                break;
+            case "GoAlreadyInRoom":
+            case 2302:
+                message.code = 2302;
+                break;
+            case "GoRoomNotFound":
+            case 2303:
+                message.code = 2303;
+                break;
+            case "GoNotYourTurn":
+            case 2304:
+                message.code = 2304;
+                break;
+            case "GoPosInvalid":
+            case 2305:
+                message.code = 2305;
+                break;
+            case "GoPosOccupied":
+            case 2306:
+                message.code = 2306;
+                break;
+            case "GoSuicideForbidden":
+            case 2307:
+                message.code = 2307;
+                break;
+            case "GoKoForbidden":
+            case 2308:
+                message.code = 2308;
+                break;
+            case "GoGameAlreadyFinished":
+            case 2309:
+                message.code = 2309;
+                break;
+            case "GoDrawAlreadyPending":
+            case 2310:
+                message.code = 2310;
+                break;
+            case "GoDrawNoPending":
+            case 2311:
+                message.code = 2311;
+                break;
+            case "GoCountingPending":
+            case 2312:
+                message.code = 2312;
+                break;
+            case "GoCountingNoPending":
+            case 2313:
+                message.code = 2313;
+                break;
+            case "GoCountingTooEarly":
+            case 2314:
+                message.code = 2314;
+                break;
+            case "GoUndoUnavailable":
+            case 2315:
+                message.code = 2315;
+                break;
+            case "GoUndoAlreadyPending":
+            case 2316:
+                message.code = 2316;
+                break;
+            case "GoUndoNoPending":
+            case 2317:
+                message.code = 2317;
+                break;
+            case "GoReplayUnavailable":
+            case 2318:
+                message.code = 2318;
+                break;
+            case "GoSituationUnavailable":
+            case 2319:
+                message.code = 2319;
+                break;
+            case "PinballStateConflict":
+            case 2400:
+                message.code = 2400;
+                break;
+            case "PinballUnavailable":
+            case 2401:
+                message.code = 2401;
+                break;
+            }
+            if (object.profile != null) {
+                if (!$util.isObject(object.profile))
+                    throw TypeError(".proto.PinballAddSlotResp.profile: object expected");
+                message.profile = $root.proto.PinballProfile.fromObject(object.profile, long + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PinballAddSlotResp message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {proto.PinballAddSlotResp} message PinballAddSlotResp
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PinballAddSlotResp.toObject = function toObject(message, options, q) {
+            if (!options)
+                options = {};
+            if (q === undefined)
+                q = 0;
+            if (q > $util.recursionLimit)
+                throw Error("max depth exceeded");
+            let object = {};
+            if (options.defaults) {
+                object.code = options.enums === String ? "ErrOk" : 0;
+                object.profile = null;
+            }
+            if (message.code != null && Object.hasOwnProperty.call(message, "code"))
+                object.code = options.enums === String ? $root.proto.ErrorCode[message.code] === undefined ? message.code : $root.proto.ErrorCode[message.code] : message.code;
+            if (message.profile != null && Object.hasOwnProperty.call(message, "profile"))
+                object.profile = $root.proto.PinballProfile.toObject(message.profile, options, q + 1);
+            return object;
+        };
+
+        /**
+         * Converts this PinballAddSlotResp to JSON.
+         * @function toJSON
+         * @memberof proto.PinballAddSlotResp
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PinballAddSlotResp.prototype.toJSON = function toJSON() {
+            return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the default type url for PinballAddSlotResp
+         * @function getTypeUrl
+         * @memberof proto.PinballAddSlotResp
+         * @static
+         * @param {string} [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns {string} The default type url
+         */
+        PinballAddSlotResp.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+            if (typeUrlPrefix === undefined) {
+                typeUrlPrefix = "type.googleapis.com";
+            }
+            return typeUrlPrefix + "/proto.PinballAddSlotResp";
+        };
+
+        return PinballAddSlotResp;
+    })();
+
     /**
      * PinballPhase enum.
      * @name proto.PinballPhase
@@ -271638,13 +273246,14 @@ export const proto = $root.proto = (() => {
          * @property {number|null} [round] PinballRun round
          * @property {number|null} [totalRounds] PinballRun totalRounds
          * @property {number|null} [targetScore] PinballRun targetScore
-         * @property {number|null} [roundSeconds] PinballRun roundSeconds
          * @property {number|Long|null} [totalScore] PinballRun totalScore
          * @property {Array.<proto.IPinballBall>|null} [balls] PinballRun balls
          * @property {Array.<proto.PinballRewardType>|null} [rewardChoices] PinballRun rewardChoices
          * @property {Array.<proto.PinballObstacleType>|null} [obstacles] PinballRun obstacles
          * @property {Array.<proto.IPinballPlacement>|null} [placements] PinballRun placements
          * @property {number|null} [seed] PinballRun seed
+         * @property {number|null} [slotCount] PinballRun slotCount
+         * @property {number|null} [maxSlotCount] PinballRun maxSlotCount
          */
 
         /**
@@ -271715,14 +273324,6 @@ export const proto = $root.proto = (() => {
         PinballRun.prototype.targetScore = 0;
 
         /**
-         * PinballRun roundSeconds.
-         * @member {number} roundSeconds
-         * @memberof proto.PinballRun
-         * @instance
-         */
-        PinballRun.prototype.roundSeconds = 0;
-
-        /**
          * PinballRun totalScore.
          * @member {number|Long} totalScore
          * @memberof proto.PinballRun
@@ -271771,6 +273372,22 @@ export const proto = $root.proto = (() => {
         PinballRun.prototype.seed = 0;
 
         /**
+         * PinballRun slotCount.
+         * @member {number} slotCount
+         * @memberof proto.PinballRun
+         * @instance
+         */
+        PinballRun.prototype.slotCount = 0;
+
+        /**
+         * PinballRun maxSlotCount.
+         * @member {number} maxSlotCount
+         * @memberof proto.PinballRun
+         * @instance
+         */
+        PinballRun.prototype.maxSlotCount = 0;
+
+        /**
          * Creates a new PinballRun instance using the specified properties.
          * @function create
          * @memberof proto.PinballRun
@@ -271810,8 +273427,6 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 5, wireType 0 =*/40).int32(message.totalRounds);
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 writer.uint32(/* id 6, wireType 0 =*/48).int32(message.targetScore);
-            if (message.roundSeconds != null && Object.hasOwnProperty.call(message, "roundSeconds"))
-                writer.uint32(/* id 7, wireType 0 =*/56).int32(message.roundSeconds);
             if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
                 writer.uint32(/* id 8, wireType 0 =*/64).int64(message.totalScore);
             if (message.balls != null && message.balls.length)
@@ -271834,6 +273449,10 @@ export const proto = $root.proto = (() => {
                     $root.proto.PinballPlacement.encode(message.placements[i], writer.uint32(/* id 12, wireType 2 =*/98).fork(), q + 1).ldelim();
             if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
                 writer.uint32(/* id 13, wireType 0 =*/104).int32(message.seed);
+            if (message.slotCount != null && Object.hasOwnProperty.call(message, "slotCount"))
+                writer.uint32(/* id 14, wireType 0 =*/112).int32(message.slotCount);
+            if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
+                writer.uint32(/* id 15, wireType 0 =*/120).int32(message.maxSlotCount);
             return writer;
         };
 
@@ -271908,10 +273527,6 @@ export const proto = $root.proto = (() => {
                         message.targetScore = reader.int32();
                         break;
                     }
-                case 7: {
-                        message.roundSeconds = reader.int32();
-                        break;
-                    }
                 case 8: {
                         message.totalScore = reader.int64();
                         break;
@@ -271964,6 +273579,14 @@ export const proto = $root.proto = (() => {
                     }
                 case 13: {
                         message.seed = reader.int32();
+                        break;
+                    }
+                case 14: {
+                        message.slotCount = reader.int32();
+                        break;
+                    }
+                case 15: {
+                        message.maxSlotCount = reader.int32();
                         break;
                     }
                 default:
@@ -272034,9 +273657,6 @@ export const proto = $root.proto = (() => {
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 if (!$util.isInteger(message.targetScore))
                     return "targetScore: integer expected";
-            if (message.roundSeconds != null && Object.hasOwnProperty.call(message, "roundSeconds"))
-                if (!$util.isInteger(message.roundSeconds))
-                    return "roundSeconds: integer expected";
             if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
                 if (!$util.isInteger(message.totalScore) && !(message.totalScore && $util.isInteger(message.totalScore.low) && $util.isInteger(message.totalScore.high)))
                     return "totalScore: integer|Long expected";
@@ -272092,6 +273712,12 @@ export const proto = $root.proto = (() => {
             if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
                 if (!$util.isInteger(message.seed))
                     return "seed: integer expected";
+            if (message.slotCount != null && Object.hasOwnProperty.call(message, "slotCount"))
+                if (!$util.isInteger(message.slotCount))
+                    return "slotCount: integer expected";
+            if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
+                if (!$util.isInteger(message.maxSlotCount))
+                    return "maxSlotCount: integer expected";
             return null;
         };
 
@@ -272150,8 +273776,6 @@ export const proto = $root.proto = (() => {
                 message.totalRounds = object.totalRounds | 0;
             if (object.targetScore != null)
                 message.targetScore = object.targetScore | 0;
-            if (object.roundSeconds != null)
-                message.roundSeconds = object.roundSeconds | 0;
             if (object.totalScore != null)
                 if ($util.Long)
                     message.totalScore = $util.Long.fromValue(object.totalScore, false);
@@ -272253,6 +273877,10 @@ export const proto = $root.proto = (() => {
             }
             if (object.seed != null)
                 message.seed = object.seed | 0;
+            if (object.slotCount != null)
+                message.slotCount = object.slotCount | 0;
+            if (object.maxSlotCount != null)
+                message.maxSlotCount = object.maxSlotCount | 0;
             return message;
         };
 
@@ -272290,13 +273918,14 @@ export const proto = $root.proto = (() => {
                 object.round = 0;
                 object.totalRounds = 0;
                 object.targetScore = 0;
-                object.roundSeconds = 0;
                 if ($util.Long) {
                     let long = new $util.Long(0, 0, false);
                     object.totalScore = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
                 } else
                     object.totalScore = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
                 object.seed = 0;
+                object.slotCount = 0;
+                object.maxSlotCount = 0;
             }
             if (message.runId != null && Object.hasOwnProperty.call(message, "runId"))
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
@@ -272315,8 +273944,6 @@ export const proto = $root.proto = (() => {
                 object.totalRounds = message.totalRounds;
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 object.targetScore = message.targetScore;
-            if (message.roundSeconds != null && Object.hasOwnProperty.call(message, "roundSeconds"))
-                object.roundSeconds = message.roundSeconds;
             if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
                     object.totalScore = typeof message.totalScore === "number" ? BigInt(message.totalScore) : $util.Long.fromBits(message.totalScore.low >>> 0, message.totalScore.high >>> 0, false).toBigInt();
@@ -272346,6 +273973,10 @@ export const proto = $root.proto = (() => {
             }
             if (message.seed != null && Object.hasOwnProperty.call(message, "seed"))
                 object.seed = message.seed;
+            if (message.slotCount != null && Object.hasOwnProperty.call(message, "slotCount"))
+                object.slotCount = message.slotCount;
+            if (message.maxSlotCount != null && Object.hasOwnProperty.call(message, "maxSlotCount"))
+                object.maxSlotCount = message.maxSlotCount;
             return object;
         };
 
