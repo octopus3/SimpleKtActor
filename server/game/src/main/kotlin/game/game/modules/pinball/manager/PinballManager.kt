@@ -28,10 +28,11 @@ import kotlin.random.Random
  功能：弹球单人对局管理器，在 PlayerActor 邮箱内维护回合、奖励、机关部署与最终结算。
  */
 object PinballManager : IService {
-    val ROUND_TARGET_LIST = listOf(1800, 3000, 4200)
+    val ROUND_TARGET_LIST = listOf(2500, 4000, 6000, 8500, 11000, 14000, 17500, 21500, 26000, 32000)
+    const val ENDLESS_TARGET_RATIO = 1.25
     const val BEANS_PER_ROUND = 10
     const val WIN_BONUS_BEANS = 20
-    const val DAILY_BEAN_LIMIT = 100
+    const val DAILY_BEAN_LIMIT = 200
     const val MAX_SLOT_COUNT = 6
     private const val MAX_ROUND_SCORE = 1_000_000_000
     private const val MAX_RECORD_COUNT = 5
@@ -136,7 +137,7 @@ object PinballManager : IService {
     }
 
     /*
-     功能：校验并结算一个回合；达标后生成奖励或通关，未达标则结束对局。
+     功能：校验并结算一个回合；达标后生成奖励并进入下一关或无尽模式，未达标则结束对局。
      */
     fun handlePinballRoundSettle(player: Player, request: PinballRoundSettleReq): ErrorCode {
         val pinballData = player.dbPlayer.pinballData
@@ -151,15 +152,17 @@ object PinballManager : IService {
             version = runData.version + 1,
             totalScore = runData.totalScore + request.score,
         )
-        if (request.score < ROUND_TARGET_LIST[runData.round - 1]) {
-            finishRun(player, scoredRun, PinballEndReason.PinballEndLose)
+        if (request.score < targetScore(runData.round)) {
+            // 已通关 10 关后无尽关卡失败，仍按通关结算
+            val reason = if (runData.clearedRounds >= ROUND_TARGET_LIST.size) {
+                PinballEndReason.PinballEndWin
+            } else {
+                PinballEndReason.PinballEndLose
+            }
+            finishRun(player, scoredRun, reason)
             return ErrorCode.ErrOk
         }
         val clearedRun = scoredRun.copy(clearedRounds = scoredRun.clearedRounds + 1)
-        if (clearedRun.round >= ROUND_TARGET_LIST.size) {
-            finishRun(player, clearedRun, PinballEndReason.PinballEndWin)
-            return ErrorCode.ErrOk
-        }
         val rewardChoiceList = listOf(
             PinballRewardType.PinballRewardExtraBalls,
             PinballRewardType.PinballRewardSplit,
@@ -227,13 +230,36 @@ object PinballManager : IService {
     }
 
     /*
-     功能：放弃当前弹球对局，记录结果并结算已通过回合的奖励。
+     功能：放弃或主动结束当前弹球对局；已通关 10 关时按通关结算。
      */
     fun handlePinballAbandon(player: Player, request: PinballAbandonReq): ErrorCode {
         val runData = findRun(player.dbPlayer.pinballData, request.runId, request.version)
             ?: return ErrorCode.PinballStateConflict
-        finishRun(player, runData, PinballEndReason.PinballEndAbandon)
+        // 通关 10 关后主动结束，按通关结算
+        val reason = if (runData.clearedRounds >= ROUND_TARGET_LIST.size) {
+            PinballEndReason.PinballEndWin
+        } else {
+            PinballEndReason.PinballEndAbandon
+        }
+        finishRun(player, runData, reason)
         return ErrorCode.ErrOk
+    }
+
+    /*
+     功能：按关卡返回目标分数；超过 10 关后进入无尽模式，目标按固定比例递增。
+     */
+    fun targetScore(round: Int): Int {
+        if (round <= 0) {
+            return ROUND_TARGET_LIST.first()
+        }
+        if (round <= ROUND_TARGET_LIST.size) {
+            return ROUND_TARGET_LIST[round - 1]
+        }
+        var score = ROUND_TARGET_LIST.last().toDouble()
+        repeat(round - ROUND_TARGET_LIST.size) {
+            score *= ENDLESS_TARGET_RATIO
+        }
+        return score.toInt().coerceAtMost(MAX_ROUND_SCORE)
     }
 
     private fun findRun(pinballData: PinballPlayerData, runId: Long, version: Int): PinballRunData? {

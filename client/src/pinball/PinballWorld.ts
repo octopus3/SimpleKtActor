@@ -1,4 +1,6 @@
 import {
+  PINBALL_BONUS_BALLS,
+  PINBALL_BRICK_COLORS,
   PINBALL_CONFIG as config,
   PINBALL_DEFLECTORS,
   PINBALL_DEPLOYABLE,
@@ -9,8 +11,10 @@ import {
   PINBALL_SLOTS,
   pinballBallKey,
   pinballComboMultiplier,
+  pinballStageKind,
   type PinballModifiers,
   type PinballObstacle,
+  type PinballStageKind,
 } from './pinballConfig'
 
 export interface PinballEntity {
@@ -30,6 +34,7 @@ export interface PinballEntity {
   obstacleId2CooldownMap: Map<string, number>
   rescuesLeft: number
   deflectorCooldown: number
+  paddleCooldown: number
   trail: { x: number; y: number }[]
 }
 
@@ -62,8 +67,180 @@ export interface PinballPlacementState {
   obstacle: number
 }
 
-export function buildPinballObstacles(placements: PinballPlacementState[]): PinballObstacle[] {
-  const obstacles = [...PINBALL_FIXED_OBSTACLES]
+export interface PinballBrick {
+  id: string
+  x: number
+  y: number
+  width: number
+  height: number
+  hp: number
+  maxHp: number
+  score: number
+  color: string
+  alive: boolean
+}
+
+export interface PinballDeflector {
+  x1: number
+  y1: number
+  x2: number
+  y2: number
+}
+
+function createLayoutRandom(seed: number): () => number {
+  let randomState = seed >>> 0
+  return () => {
+    randomState = (randomState + 0x6d2b79f5) >>> 0
+    let value = randomState
+    value = Math.imul(value ^ (value >>> 15), value | 1)
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function brickPatternFilled(pattern: number, row: number, col: number, rows: number, cols: number, nextRandom: () => number): boolean {
+  const midCol = (cols - 1) / 2
+  const midRow = (rows - 1) / 2
+  if (pattern === 0) {
+    return nextRandom() > 0.12
+  }
+  if (pattern === 1) {
+    return Math.abs(col - midCol) <= row + 0.6
+  }
+  if (pattern === 2) {
+    return Math.abs(col - midCol) <= (rows - 1 - row) + 0.6
+  }
+  if (pattern === 3) {
+    return Math.abs(col - midCol) + Math.abs(row - midRow) <= Math.max(midCol, midRow) + 0.4
+  }
+  if (pattern === 4) {
+    return (row + col) % 2 === 0 || nextRandom() > 0.55
+  }
+  if (pattern === 5) {
+    return col === 0 || col === cols - 1 || row === 0 || row === rows - 1 || (row === Math.floor(midRow) && col > 1 && col < cols - 2)
+  }
+  if (pattern === 6) {
+    return col < 3 || col > cols - 4 || nextRandom() > 0.7
+  }
+  return col <= row || col >= cols - 1 - row || nextRandom() > 0.65
+}
+
+function buildBrickGridFallback(round: number, wave: number): PinballBrick[] {
+  const rows = Math.min(7, 4 + Math.floor((round + wave - 1) / 2))
+  const totalWidth = config.brickCols * config.brickWidth + (config.brickCols - 1) * config.brickGap
+  const startX = (config.width - totalWidth) / 2
+  const bricks: PinballBrick[] = []
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < config.brickCols; col++) {
+      const hp = row === 0 && (round >= 6 || wave >= 2) ? 2 : 1
+      bricks.push({
+        id: `brick-${wave}-${row}-${col}`,
+        x: startX + col * (config.brickWidth + config.brickGap),
+        y: config.brickStartY + row * (config.brickHeight + config.brickGap),
+        width: config.brickWidth,
+        height: config.brickHeight,
+        hp,
+        maxHp: hp,
+        score: 28 + (rows - row) * 8,
+        color: PINBALL_BRICK_COLORS[row % PINBALL_BRICK_COLORS.length],
+        alive: true,
+      })
+    }
+  }
+  return bricks
+}
+
+export function buildPinballBricks(round: number, wave: number, seed: number): PinballBrick[] {
+  const rows = Math.min(7, 4 + Math.floor((round + wave - 1) / 2))
+  for (let retry = 0; retry < 8; retry++) {
+    const nextRandom = createLayoutRandom(seed + round * 97 + wave * 41 + retry * 17)
+    const pattern = Math.floor(nextRandom() * 8)
+    const startY = config.brickStartY + Math.floor(nextRandom() * 18)
+    const bricks: PinballBrick[] = []
+    for (let row = 0; row < rows; row++) {
+      const rowShift = Math.floor((nextRandom() - 0.5) * 16)
+      const totalWidth = config.brickCols * config.brickWidth + (config.brickCols - 1) * config.brickGap
+      const startX = (config.width - totalWidth) / 2 + rowShift
+      const rowY = startY + row * (config.brickHeight + config.brickGap)
+      for (let col = 0; col < config.brickCols; col++) {
+        if (!brickPatternFilled(pattern, row, col, rows, config.brickCols, nextRandom)) {
+          continue
+        }
+        const hp = (row === 0 || nextRandom() > 0.82) && (round >= 6 || wave >= 2) ? 2 : 1
+        const jitterX = Math.floor((nextRandom() - 0.5) * 6)
+        const brickWidth = config.brickWidth - (nextRandom() > 0.8 ? 6 : 0)
+        bricks.push({
+          id: `brick-${wave}-${row}-${col}`,
+          x: Math.max(16, Math.min(config.width - brickWidth - 16, startX + col * (config.brickWidth + config.brickGap) + jitterX)),
+          y: rowY + Math.floor(nextRandom() * 3),
+          width: brickWidth,
+          height: config.brickHeight,
+          hp,
+          maxHp: hp,
+          score: 28 + (rows - row) * 8,
+          color: PINBALL_BRICK_COLORS[(row + pattern) % PINBALL_BRICK_COLORS.length],
+          alive: true,
+        })
+      }
+    }
+    if (bricks.length >= 16) {
+      return bricks
+    }
+  }
+  return buildBrickGridFallback(round, wave)
+}
+
+function overlapsObstacle(obstacles: PinballObstacle[], x: number, y: number, radius: number): boolean {
+  return obstacles.some((obstacle) => Math.hypot(obstacle.x - x, obstacle.y - y) < obstacle.radius + radius + 10)
+}
+
+function overlapsSlots(x: number, y: number, radius: number, slotCount: number): boolean {
+  return PINBALL_SLOTS.slice(0, slotCount).some((slot) => Math.hypot(slot.x - x, slot.y - y) < radius + 36)
+}
+
+export function buildPinballObstacles(placements: PinballPlacementState[], seed = 1, round = 1, slotCount = PINBALL_SLOTS.length): PinballObstacle[] {
+  const nextRandom = createLayoutRandom(seed + round * 53)
+  const obstacles: PinballObstacle[] = []
+  for (const obstacle of PINBALL_FIXED_OBSTACLES) {
+    let placedX = obstacle.x
+    let placedY = obstacle.y
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const jitterX = (nextRandom() - 0.5) * 34
+      const jitterY = (nextRandom() - 0.5) * 26
+      const candidateX = Math.max(36, Math.min(config.width - 36, obstacle.x + jitterX))
+      const candidateY = Math.max(48, Math.min(500, obstacle.y + jitterY))
+      if (!overlapsObstacle(obstacles, candidateX, candidateY, obstacle.radius)
+        && !overlapsSlots(candidateX, candidateY, obstacle.radius, slotCount)
+      ) {
+        placedX = candidateX
+        placedY = candidateY
+        break
+      }
+    }
+    obstacles.push({
+      ...obstacle,
+      x: placedX,
+      y: placedY,
+    })
+  }
+  const extraCount = round >= 7 ? 3 : round >= 4 ? 2 : 1
+  for (let index = 0; index < extraCount; index++) {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const x = 70 + nextRandom() * 340
+      const y = 130 + nextRandom() * 320
+      if (!overlapsObstacle(obstacles, x, y, 16) && !overlapsSlots(x, y, 16, slotCount)) {
+        obstacles.push({
+          id: `random-bumper-${round}-${index}`,
+          kind: 'bumper',
+          x,
+          y,
+          radius: 14 + Math.floor(nextRandom() * 5),
+          solid: true,
+        })
+        break
+      }
+    }
+  }
   for (const placement of placements) {
     const slot = PINBALL_SLOTS[placement.slot]
     const kind = PINBALL_DEPLOYABLE[placement.obstacle]
@@ -81,6 +258,53 @@ export function buildPinballObstacles(placements: PinballPlacementState[]): Pinb
   return obstacles
 }
 
+export function buildBrickTerrain(seed: number, round: number): PinballObstacle[] {
+  const nextRandom = createLayoutRandom(seed + round * 71)
+  const obstacles: PinballObstacle[] = []
+  const count = 2 + Math.floor(nextRandom() * 3)
+  for (let index = 0; index < count; index++) {
+    for (let attempt = 0; attempt < 12; attempt++) {
+      const x = 80 + nextRandom() * 320
+      const y = 300 + nextRandom() * 150
+      if (!overlapsObstacle(obstacles, x, y, 18)) {
+        const kind = nextRandom() > 0.7 ? 'speed' : 'bumper'
+        obstacles.push({
+          id: `brick-terrain-${round}-${index}`,
+          kind,
+          x,
+          y,
+          radius: 16 + Math.floor(nextRandom() * 6),
+          solid: kind === 'bumper',
+        })
+        break
+      }
+    }
+  }
+  return obstacles
+}
+
+export function buildPinballDeflectors(seed: number, round: number): PinballDeflector[] {
+  const nextRandom = createLayoutRandom(seed + round * 29)
+  return PINBALL_DEFLECTORS.map((segment, index) => {
+    const innerShift = (nextRandom() - 0.5) * 28
+    const yShift = (nextRandom() - 0.5) * 16
+    if (index === 0) {
+      return {
+        x1: 0,
+        y1: segment.y1 + yShift,
+        x2: Math.max(78, Math.min(140, segment.x2 + innerShift)),
+        y2: segment.y2 + yShift * 0.4,
+      }
+    }
+    return {
+      x1: config.width,
+      y1: segment.y1 + yShift,
+      x2: Math.max(340, Math.min(402, segment.x2 - innerShift)),
+      y2: segment.y2 + yShift * 0.4,
+    }
+  })
+}
+
 /** 单回合弹球物理世界，使用固定时间步长，不依赖 Vue 或渲染。 */
 export class PinballWorld {
   balls: PinballEntity[] = []
@@ -94,6 +318,12 @@ export class PinballWorld {
   inventory: PinballModifiers[]
   selectedBallKey: string
   obstacles: PinballObstacle[]
+  deflectors: PinballDeflector[] = []
+  bricks: PinballBrick[] = []
+  stageKind: PinballStageKind
+  paddleX = config.width / 2
+  paddleVx = 0
+  brickWave = 1
   score = 0
   combo = 0
   triggerCount = 0
@@ -102,6 +332,8 @@ export class PinballWorld {
   finished = false
   aimAngle = -Math.PI / 2
   bombId2CooldownMap = new Map<string, number>()
+  bonusBallCount = 0
+  nextBonusScore: number
 
   private comboTime = 0
   private launchCooldown = 0
@@ -109,16 +341,33 @@ export class PinballWorld {
   private nextBallId = 1
   private randomState: number
   private pendingSplits: PinballEntity[] = []
+  private targetScore: number
+  private round: number
+  private seed: number
 
   constructor(
     inventory: PinballModifiers[],
     placements: PinballPlacementState[],
     seed: number,
+    targetScore: number,
+    round: number,
+    totalRounds = 10,
   ) {
     this.inventory = inventory.map((ball) => ({ ...ball }))
-    this.obstacles = buildPinballObstacles(placements)
+    this.stageKind = pinballStageKind(round, totalRounds)
+    this.obstacles = this.stageKind === 'brick'
+      ? buildBrickTerrain(seed, round)
+      : buildPinballObstacles(placements, seed, round)
+    this.deflectors = this.stageKind === 'brick' ? [] : buildPinballDeflectors(seed, round)
     this.randomState = seed >>> 0
     this.selectedBallKey = this.inventory.length ? pinballBallKey(this.inventory[0]) : ''
+    this.targetScore = Math.max(1, targetScore)
+    this.nextBonusScore = Math.max(1, Math.ceil(this.targetScore * config.bonusBallStepRatio))
+    this.round = round
+    this.seed = seed
+    if (this.stageKind === 'brick') {
+      this.bricks = buildPinballBricks(round, this.brickWave, seed)
+    }
   }
 
   private random(): number {
@@ -131,8 +380,17 @@ export class PinballWorld {
   }
 
   aimAt(x: number, y: number): void {
-    const angle = Math.atan2(Math.min(y, config.launchY - 1) - config.launchY, x - config.launchX)
+    const launchX = this.paddleX
+    const launchY = config.paddleY - config.paddleHeight
+    const angle = Math.atan2(Math.min(y, launchY - 1) - launchY, x - launchX)
     this.aimAngle = Math.max(config.minLaunchAngle, Math.min(config.maxLaunchAngle, angle))
+  }
+
+  movePaddle(x: number): void {
+    const halfWidth = config.paddleWidth / 2
+    const nextX = Math.max(halfWidth + 4, Math.min(config.width - halfWidth - 4, x))
+    this.paddleVx = nextX - this.paddleX
+    this.paddleX = nextX
   }
 
   selectBall(key: string): boolean {
@@ -140,6 +398,14 @@ export class PinballWorld {
       return false
     }
     this.selectedBallKey = key
+    return true
+  }
+
+  selectNextBall(): boolean {
+    if (this.finished || this.inventory.length === 0) {
+      return false
+    }
+    this.selectedBallKey = pinballBallKey(this.inventory[0])
     return true
   }
 
@@ -156,7 +422,8 @@ export class PinballWorld {
     if (!this.inventory.some((ball) => pinballBallKey(ball) === this.selectedBallKey)) {
       this.selectedBallKey = ''
     }
-    const ball = this.createBall(config.launchX, config.launchY, modifiers)
+    const launchY = config.paddleY - config.paddleHeight - (modifiers.giant ? config.ballRadius * config.giantScale : config.ballRadius) - 2
+    const ball = this.createBall(this.paddleX, launchY, modifiers)
     ball.vx = Math.cos(this.aimAngle) * config.launchSpeed
     ball.vy = Math.sin(this.aimAngle) * config.launchSpeed
     this.balls.push(ball)
@@ -172,12 +439,15 @@ export class PinballWorld {
     }
     for (const ball of this.balls) {
       ball.vx += (this.random() - 0.5) * config.shakeImpulse
-      ball.vy -= config.shakeImpulse * (0.7 + this.random() * 0.5)
+      ball.vy -= config.shakeImpulse * (0.85 + this.random() * 0.45)
       this.limitSpeed(ball)
-      this.burst(ball.x, ball.y, '#e0f2fe', 4, 150)
+      this.burst(ball.x, ball.y, '#e0f2fe', 10, 280)
     }
-    this.screenShake = Math.max(this.screenShake, 5)
-    this.ring(config.width / 2, config.height / 2, 220, '#7dd3fc', 0.6)
+    this.screenShake = Math.max(this.screenShake, 22)
+    this.ring(config.width / 2, config.height / 2, 280, '#fde047', 0.9)
+    this.ring(config.width / 2, config.height / 2, 180, '#f8fafc', 0.55)
+    this.bannerText = '摇晃！'
+    this.bannerTime = 0.7
     this.shakeCount--
     this.shakeCooldown = config.shakeCooldown
     return true
@@ -219,13 +489,14 @@ export class PinballWorld {
       obstacleId2CooldownMap: new Map(),
       rescuesLeft: config.rescueCount,
       deflectorCooldown: 0,
+      paddleCooldown: 0,
       trail: [],
     }
   }
 
   private step(dt: number): void {
     this.elapsed += dt
-    this.screenShake = Math.max(0, this.screenShake - dt * 22)
+    this.screenShake = Math.max(0, this.screenShake - dt * 14)
     this.rescueFlash = Math.max(0, this.rescueFlash - dt * 2.5)
     this.bannerTime = Math.max(0, this.bannerTime - dt)
     for (const particle of this.particles) {
@@ -256,6 +527,7 @@ export class PinballWorld {
     for (const ball of this.balls) {
       ball.portalCooldown = Math.max(0, ball.portalCooldown - dt)
       ball.deflectorCooldown = Math.max(0, ball.deflectorCooldown - dt)
+      ball.paddleCooldown = Math.max(0, ball.paddleCooldown - dt)
       for (const [obstacleId, cooldown] of ball.obstacleId2CooldownMap) {
         if (cooldown - dt <= 0) {
           ball.obstacleId2CooldownMap.delete(obstacleId)
@@ -263,7 +535,7 @@ export class PinballWorld {
           ball.obstacleId2CooldownMap.set(obstacleId, cooldown - dt)
         }
       }
-      ball.vy += config.gravity * dt
+      ball.vy += (this.stageKind === 'brick' ? config.brickGravity : config.gravity) * dt
       for (const obstacle of this.obstacles) {
         if (obstacle.kind !== 'blackHole') {
           continue
@@ -278,8 +550,16 @@ export class PinballWorld {
         }
       }
       this.limitSpeed(ball)
+      if (this.stageKind === 'brick') {
+        const speed = Math.hypot(ball.vx, ball.vy)
+        if (speed > 0.001 && speed < 320) {
+          ball.vx = (ball.vx / speed) * 320
+          ball.vy = (ball.vy / speed) * 320
+        }
+      }
       ball.x += ball.vx * dt
       ball.y += ball.vy * dt
+      this.collidePaddle(ball)
       this.collideWalls(ball)
     }
     // 每两个物理步记录一次拖尾
@@ -298,6 +578,9 @@ export class PinballWorld {
       if (!ball.alive) {
         continue
       }
+      if (this.stageKind === 'brick') {
+        this.collideBricks(ball)
+      }
       for (const obstacle of this.obstacles) {
         if (!ball.alive) {
           break
@@ -312,9 +595,113 @@ export class PinballWorld {
     }
     this.pendingSplits = []
     this.balls = this.balls.filter((ball) => ball.alive)
+    this.paddleVx *= 0.4
+
+    if (this.stageKind === 'brick' && this.bricks.every((brick) => !brick.alive)) {
+      this.brickWave++
+      this.bricks = buildPinballBricks(this.round, this.brickWave, this.seed)
+      this.bannerText = `第 ${this.brickWave} 波砖块！`
+      this.bannerTime = 1.2
+    }
 
     if (this.inventory.length === 0 && this.balls.length === 0) {
       this.finish()
+    }
+  }
+
+  private collidePaddle(ball: PinballEntity): void {
+    const halfWidth = config.paddleWidth / 2
+    const left = this.paddleX - halfWidth
+    const right = this.paddleX + halfWidth
+    const top = config.paddleY - config.paddleHeight / 2
+    const closestX = Math.max(left, Math.min(right, ball.x))
+    const closestY = Math.max(top, Math.min(top + config.paddleHeight, ball.y))
+    const dx = ball.x - closestX
+    const dy = ball.y - closestY
+    if (dx * dx + dy * dy > ball.radius * ball.radius) {
+      return
+    }
+    if (ball.paddleCooldown > 0) {
+      return
+    }
+    ball.y = top - ball.radius
+    const hit = Math.max(-1, Math.min(1, (ball.x - this.paddleX) / halfWidth))
+    const speed = Math.max(config.paddleKick, Math.hypot(ball.vx, ball.vy) + 40)
+    const angle = -Math.PI / 2 + hit * 1.05
+    ball.vx = Math.cos(angle) * speed + this.paddleVx * 18
+    ball.vy = Math.sin(angle) * speed
+    this.limitSpeed(ball)
+    ball.paddleCooldown = 0.08
+    this.burst(ball.x, top, '#fbbf24', 10, 240)
+    this.ring(ball.x, top, 26, '#fde047', 0.25)
+  }
+
+  private collideBricks(ball: PinballEntity): void {
+    for (const brick of this.bricks) {
+      if (!brick.alive) {
+        continue
+      }
+      const closestX = Math.max(brick.x, Math.min(brick.x + brick.width, ball.x))
+      const closestY = Math.max(brick.y, Math.min(brick.y + brick.height, ball.y))
+      const dx = ball.x - closestX
+      const dy = ball.y - closestY
+      if (dx * dx + dy * dy > ball.radius * ball.radius) {
+        continue
+      }
+      const overlapX = ball.radius - Math.abs(dx)
+      const overlapY = ball.radius - Math.abs(dy)
+      if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) {
+        if (overlapX < overlapY) {
+          ball.x += dx >= 0 ? overlapX : -overlapX
+          ball.vx = dx >= 0 ? Math.abs(ball.vx) : -Math.abs(ball.vx)
+        } else {
+          ball.y += dy >= 0 ? overlapY : -overlapY
+          ball.vy = dy >= 0 ? Math.abs(ball.vy) : -Math.abs(ball.vy)
+        }
+      } else {
+        ball.vy = -Math.abs(ball.vy)
+      }
+      brick.hp--
+      this.combo++
+      this.comboTime = config.comboResetTime
+      this.triggerCount++
+      const points = Math.round(brick.score * ball.multiplier * pinballComboMultiplier(this.combo))
+      this.score = Math.min(1_000_000_000, this.score + points)
+      this.grantBonusBalls()
+      this.pushEffect({
+        x: brick.x + brick.width / 2,
+        y: brick.y,
+        text: `+${points}`,
+        radius: 24,
+        remaining: 0.7,
+        duration: 0.7,
+        color: brick.color,
+        obstacleId: brick.id,
+      })
+      this.burst(ball.x, ball.y, brick.color, 10, 220)
+      if (brick.hp <= 0) {
+        brick.alive = false
+      }
+      if (ball.modifiers.split && ball.splitDepth === 0) {
+        this.queueSplit(ball)
+      }
+      break
+    }
+  }
+
+  private grantBonusBalls(): void {
+    const step = Math.max(1, Math.ceil(this.targetScore * config.bonusBallStepRatio))
+    while (this.score >= this.nextBonusScore && this.bonusBallCount < config.maxBonusBalls) {
+      const bonusBall = PINBALL_BONUS_BALLS[this.bonusBallCount % PINBALL_BONUS_BALLS.length]
+      this.inventory.push({ ...bonusBall })
+      this.bonusBallCount++
+      this.nextBonusScore += step
+      if (!this.selectedBallKey) {
+        this.selectedBallKey = pinballBallKey(bonusBall)
+      }
+      this.bannerText = '分数达标，获得额外弹球！'
+      this.bannerTime = 1.2
+      this.ring(this.paddleX, config.paddleY, 46, '#4ade80', 0.5)
     }
   }
 
@@ -356,7 +743,10 @@ export class PinballWorld {
       this.burst(ball.x, config.height - 12, '#94a3b8', 10, 160)
       return
     }
-    for (const segment of PINBALL_DEFLECTORS) {
+    if (this.stageKind === 'brick') {
+      return
+    }
+    for (const segment of this.deflectors) {
       const sx = segment.x2 - segment.x1
       const sy = segment.y2 - segment.y1
       const lengthSquared = sx * sx + sy * sy
@@ -531,6 +921,7 @@ export class PinballWorld {
     )
     // 不限时回合可能持续很久，限制得分以避免超出服务端结算范围
     this.score = Math.min(1_000_000_000, this.score + points)
+    this.grantBonusBalls()
     const color = PINBALL_OBSTACLE_COLORS[obstacle.kind]
     this.pushEffect({
       x: obstacle.x,
@@ -658,6 +1049,7 @@ export class PinballWorld {
       child.multiplier = parent.multiplier
       child.portalCooldown = parent.portalCooldown
       child.obstacleId2CooldownMap = new Map(parent.obstacleId2CooldownMap)
+      child.paddleCooldown = parent.paddleCooldown
       child.vx = Math.cos(angle) * speed
       child.vy = Math.sin(angle) * speed
       const separation = parent.radius + 1

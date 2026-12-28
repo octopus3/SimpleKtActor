@@ -13,14 +13,14 @@
     <div class="pinball-view-content">
       <section class="content-field">
         <div class="field-stats">
-          <span>回合 {{ run ? `${run.round} / ${run.totalRounds}` : '-' }}</span>
+          <span>{{ roundLabel }} · {{ stageLabel }}</span>
           <span>得分 {{ hud.score }} / {{ run?.targetScore ?? '-' }}</span>
           <span>连击 {{ hud.combo }}（×{{ pinballComboMultiplier(hud.combo) }}）</span>
           <span>{{ hud.score >= (run?.targetScore ?? Infinity) && playing ? "已达标，可继续得分" : "不限时" }}</span>
         </div>
-        <div v-if="playing || canDeploy" class="field-ball-box">
+        <div v-if="playing || canReady" class="field-ball-box">
           <div class="ball-title">
-            {{ playing && hud.inventoryCount > 0 && !hud.selectedBall ? '该类型已用完，请选择下一种弹球' : '选择要发射的弹球' }}
+            {{ ballTitleText }}
           </div>
           <div class="ball-list">
             <button
@@ -39,6 +39,15 @@
             </button>
           </div>
           <div v-if="activeBallGroup" class="ball-desc">{{ ballDescription(activeBallGroup.ball) }}</div>
+          <button
+            type="button"
+            class="btn sm ball-continue-btn"
+            :class="{ 'is-selected': autoContinueBall }"
+            :aria-pressed="autoContinueBall"
+            @click="toggleAutoContinue"
+          >
+            自动续射：{{ autoContinueBall ? '开' : '关' }}
+          </button>
         </div>
         <canvas
           ref="canvasRef"
@@ -48,7 +57,7 @@
           @pointermove="onPointerMove"
           @pointerdown="onPointerDown"
         ></canvas>
-        <div class="field-desc">先选择弹球类型，再移动鼠标瞄准并点击场地发射；可连续发射多个弹球。每个球可被底部护盾救回 {{ PINBALL_CONFIG.rescueCount }} 次，分裂出的小球比原球少一次救援（最少为 0 次）。准备阶段点击虚线槽位可部署机关。</div>
+        <div class="field-desc">移动鼠标即可左右移动底部挡板，用挡板接住小球并弹回去。每关地形和砖块布局都会变化。开启自动续射后，当前类型用完会自动切到下一种并继续发射。分数每达到目标的一半会获得额外弹球。每个球可被底部护盾救回 {{ PINBALL_CONFIG.rescueCount }} 次。</div>
       </section>
 
       <aside class="content-panel">
@@ -74,7 +83,7 @@
               <span>累计 {{ latestRecord.score }} 分，获得 {{ latestRecord.rewardBeans }} 欢乐豆</span>
             </div>
             <div class="section-desc">
-              共 3 回合，每回合达到目标分数后可选择一项强化。每通过一回合累计 {{ profile.beansPerRound }} 欢乐豆，
+              共 {{ campaignRoundCount }} 关，其中第 3、6、8、10 关为打砖块，其余为弹球机关。通关后进入无尽模式，目标分数按 {{ endlessRatioText }} 倍递增。每回合达到目标分数后可选择一项强化。每通过一回合累计 {{ profile.beansPerRound }} 欢乐豆，
               通关额外 {{ profile.winBonusBeans }} 欢乐豆，对局结束时发放，每日上限 {{ profile.dailyBeanLimit }}。
             </div>
             <button class="btn primary" :disabled="pinball.pending" @click="startRun">开始新对局</button>
@@ -82,8 +91,10 @@
 
           <template v-else>
             <div class="panel-section">
-              <h3 class="section-title">第 {{ run.round }} 回合</h3>
+              <h3 class="section-title">{{ roundTitle }} · {{ stageLabel }}</h3>
               <div class="section-desc">本局累计 {{ run.totalScore }} 分</div>
+              <div v-if="brickStage" class="section-desc">打砖块关：砖块布局和中场机关每关随机。移动底部挡板接球，击碎砖块即可得分。本关不能部署弹球机关。</div>
+              <div v-else class="section-desc">弹球机关关：本关机关位置和底部斜板会随种子变化。</div>
 
               <template v-if="pinball.unsettledRound">
                 <div class="section-desc">正在等待服务器确认本回合得分（{{ pinball.unsettledRound.score }}）...</div>
@@ -101,6 +112,14 @@
                 >
                   {{ rewardText[reward] ?? '未知奖励' }}
                 </button>
+                <button
+                  v-if="canEndRun"
+                  class="btn"
+                  :disabled="pinball.pending"
+                  @click="endRun"
+                >
+                  结束本局
+                </button>
               </template>
 
               <template v-else-if="playing">
@@ -108,8 +127,8 @@
                   当前选择：{{ hud.selectedBall ? pinballBallLabel(hud.selectedBall) : '-' }} · 待发射 {{ hud.inventoryCount }} · 场上 {{ hud.activeCount }} · 触发 {{ hud.triggerCount }} 次
                 </div>
                 <div class="section-actions">
-                  <button class="btn primary" :disabled="!hud.selectedBall || roundExhausted" @click="launch">
-                    {{ hud.selectedBall ? `发射：${pinballBallLabel(hud.selectedBall)}` : '发射' }}
+                  <button class="btn primary" :disabled="!canLaunch" @click="launch">
+                    {{ launchButtonText }}
                   </button>
                   <button
                     class="btn"
@@ -124,11 +143,22 @@
                     :disabled="pinball.pending"
                     @click="endRound"
                   >
-                    {{ run.round >= run.totalRounds ? '完成挑战' : '进入下一回合' }}
+                    {{ nextRoundText }}
+                  </button>
+                  <button
+                    v-if="canEndRun"
+                    class="btn"
+                    :disabled="pinball.pending"
+                    @click="endRun"
+                  >
+                    结束本局
                   </button>
                 </div>
                 <div v-if="targetReached" class="section-desc">
                   {{ roundExhausted ? '本回合弹球已用完，请确认进入下一步。' : '已达到目标分数，可以继续得分，也可以现在结束本回合。' }}
+                </div>
+                <div class="section-desc">
+                  待发射 {{ hud.inventoryCount }} · 已获额外弹球 {{ hud.bonusBallCount }} · 下次补球 {{ hud.nextBonusScore }} 分
                 </div>
               </template>
 
@@ -137,6 +167,14 @@
                   <span v-for="(ball, index) in run.balls" :key="index" class="ball-item">{{ pinballBallLabel(ball) }}</span>
                 </div>
                 <button class="btn primary" :disabled="pinball.pending" @click="beginRound">开始回合</button>
+                <button
+                  v-if="canEndRun"
+                  class="btn"
+                  :disabled="pinball.pending"
+                  @click="endRun"
+                >
+                  结束本局
+                </button>
               </template>
             </div>
 
@@ -185,7 +223,7 @@
 
             <div class="panel-section">
               <button class="btn danger" :disabled="pinball.pending || !!pinball.unsettledRound" @click="abandonRun">
-                放弃本局
+                {{ canEndRun ? '结束本局' : '放弃本局' }}
               </button>
             </div>
           </template>
@@ -217,7 +255,7 @@ import { storeToRefs } from 'pinia'
 import { proto } from '../../proto/game_proto'
 import { useGameStore } from '../../stores/gameStore'
 import { usePinballStore } from '../../stores/pinballStore'
-import { PinballWorld, buildPinballObstacles } from '../../pinball/PinballWorld'
+import { PinballWorld, buildBrickTerrain, buildPinballObstacles } from '../../pinball/PinballWorld'
 import { renderPinball } from '../../pinball/pinballRenderer'
 import {
   PINBALL_CONFIG,
@@ -227,6 +265,8 @@ import {
   pinballBallKey,
   pinballBallLabel,
   pinballComboMultiplier,
+  pinballStageKind,
+  pinballStageLabel,
   type PinballModifiers,
 } from '../../pinball/pinballConfig'
 
@@ -253,7 +293,13 @@ const hud = reactive({
   shakeCooldown: 0,
   selectedBall: null as PinballModifiers | null,
   ballCounts: {} as Record<string, number>,
+  bonusBallCount: 0,
+  nextBonusScore: 0,
 })
+const campaignRoundCount = 10
+const endlessRatioText = '1.25'
+const AUTO_CONTINUE_STORAGE_KEY = 'pinball-auto-continue'
+const autoContinueBall = ref(localStorage.getItem(AUTO_CONTINUE_STORAGE_KEY) !== '0')
 
 // 物理世界不放入响应式数据，避免逐帧追踪
 let world: PinballWorld | null = null
@@ -270,15 +316,80 @@ const rewardText: Record<number, string> = {
   [proto.PinballRewardType.PinballRewardSplitter]: '获得分裂机关',
 }
 
-const canDeploy = computed(() =>
+const canReady = computed(() =>
   !!run.value &&
   run.value.phase === proto.PinballPhase.PinballPhaseReady &&
   !playing.value &&
   !pinball.unsettledRound,
 )
+const brickStage = computed(() => !!run.value && pinballStageKind(run.value.round, run.value.totalRounds) === 'brick')
+const stageLabel = computed(() => pinballStageLabel(brickStage.value ? 'brick' : 'pinball'))
+const canDeploy = computed(() => canReady.value && !brickStage.value)
 const availableSlots = computed(() => PINBALL_SLOTS.slice(0, run.value?.slotCount ?? 2))
 const targetReached = computed(() => !!run.value && playing.value && hud.score >= run.value.targetScore)
 const roundExhausted = computed(() => playing.value && hud.exhausted)
+const canLaunch = computed(() => {
+  if (!playing.value || roundExhausted.value || hud.inventoryCount <= 0) {
+    return false
+  }
+  return !!hud.selectedBall || autoContinueBall.value
+})
+const launchButtonText = computed(() => {
+  if (hud.selectedBall) {
+    return `发射：${pinballBallLabel(hud.selectedBall)}`
+  }
+  if (autoContinueBall.value && hud.inventoryCount > 0) {
+    return '发射：自动续射'
+  }
+  return '发射'
+})
+const ballTitleText = computed(() => {
+  if (playing.value && hud.inventoryCount > 0 && !hud.selectedBall) {
+    return autoContinueBall.value ? '当前类型已用完，继续点击会自动切换下一种' : '该类型已用完，请选择下一种弹球'
+  }
+  return '选择要发射的弹球'
+})
+const canEndRun = computed(() => {
+  const currentRun = run.value
+  if (!currentRun) {
+    return false
+  }
+  if (currentRun.round > currentRun.totalRounds) {
+    return true
+  }
+  return currentRun.round >= currentRun.totalRounds
+    && currentRun.phase === proto.PinballPhase.PinballPhaseReward
+})
+const nextRoundText = computed(() => {
+  if (!run.value) {
+    return '进入下一回合'
+  }
+  if (run.value.round > run.value.totalRounds) {
+    return '继续无尽'
+  }
+  if (run.value.round >= run.value.totalRounds) {
+    return '进入无尽模式'
+  }
+  return '进入下一回合'
+})
+const roundLabel = computed(() => {
+  if (!run.value) {
+    return '回合 -'
+  }
+  if (run.value.round > run.value.totalRounds) {
+    return `无尽 第 ${run.value.round - run.value.totalRounds} 关`
+  }
+  return `第 ${run.value.round} / ${run.value.totalRounds} 关`
+})
+const roundTitle = computed(() => {
+  if (!run.value) {
+    return '回合'
+  }
+  if (run.value.round > run.value.totalRounds) {
+    return `无尽第 ${run.value.round - run.value.totalRounds} 关`
+  }
+  return `第 ${run.value.round} 关`
+})
 const preferredBallKey = ref('')
 const activeBallKey = computed(() => {
   if (playing.value) {
@@ -292,19 +403,28 @@ const activeBallKey = computed(() => {
 })
 const ballGroups = computed(() => {
   const key2GroupMap = new Map<string, { key: string; ball: PinballModifiers; count: number }>()
-  for (const ball of run.value?.balls ?? []) {
+  void hud.inventoryCount
+  void hud.ballCounts
+  const sourceBalls = playing.value && world ? world.inventory : (run.value?.balls ?? [])
+  for (const ball of sourceBalls) {
     const key = pinballBallKey(ball)
     const group = key2GroupMap.get(key)
     if (group) {
-      if (!playing.value) {
-        group.count++
-      }
+      group.count++
     } else {
       key2GroupMap.set(key, {
         key,
         ball,
-        count: playing.value ? (hud.ballCounts[key] ?? 0) : 1,
+        count: 1,
       })
+    }
+  }
+  if (playing.value) {
+    for (const ball of run.value?.balls ?? []) {
+      const key = pinballBallKey(ball)
+      if (!key2GroupMap.has(key)) {
+        key2GroupMap.set(key, { key, ball, count: 0 })
+      }
     }
   }
   return [...key2GroupMap.values()]
@@ -338,19 +458,49 @@ function ballColor(ball: PinballModifiers): string {
   return '#bae6fd'
 }
 
+function toggleAutoContinue(): void {
+  autoContinueBall.value = !autoContinueBall.value
+  localStorage.setItem(AUTO_CONTINUE_STORAGE_KEY, autoContinueBall.value ? '1' : '0')
+  if (autoContinueBall.value) {
+    continueNextBall()
+  }
+}
+
+function continueNextBall(): boolean {
+  if (!world || world.finished || world.inventory.length === 0) {
+    return false
+  }
+  if (world.selectedBallKey && world.inventory.some((ball) => pinballBallKey(ball) === world?.selectedBallKey)) {
+    return true
+  }
+  if (!world.selectNextBall()) {
+    return false
+  }
+  preferredBallKey.value = world.selectedBallKey
+  return true
+}
+
 function selectBall(key: string): void {
   if (playing.value && world) {
     if (world.selectBall(key)) {
       preferredBallKey.value = key
       syncHud()
     }
-  } else if (canDeploy.value) {
+  } else if (canReady.value) {
     preferredBallKey.value = key
   }
 }
 
 const ownedObstacles = computed(() => [...new Set(run.value?.obstacles ?? [])])
-const previewObstacles = computed(() => buildPinballObstacles(run.value?.placements ?? []))
+const previewObstacles = computed(() => {
+  const currentRun = run.value
+  const seed = (currentRun?.seed ?? 1) + (currentRun?.round ?? 1)
+  const round = currentRun?.round ?? 1
+  if (brickStage.value) {
+    return buildBrickTerrain(seed, round)
+  }
+  return buildPinballObstacles(currentRun?.placements ?? [], seed, round)
+})
 
 function obstacleName(obstacle: number): string {
   const names: Record<number, string> = { 1: '得分碰撞体', 2: '倍率机关', 3: '分裂机关' }
@@ -396,6 +546,8 @@ function syncHud(): void {
     hud.shakeCooldown = 0
     hud.selectedBall = null
     hud.ballCounts = {}
+    hud.bonusBallCount = 0
+    hud.nextBonusScore = 0
     return
   }
   hud.score = world.score
@@ -414,6 +566,8 @@ function syncHud(): void {
     key2CountMap[key] = (key2CountMap[key] ?? 0) + 1
   }
   hud.ballCounts = key2CountMap
+  hud.bonusBallCount = currentWorld.bonusBallCount
+  hud.nextBonusScore = currentWorld.nextBonusScore
 }
 
 function clearWorld(): void {
@@ -430,7 +584,7 @@ function startRun(): void {
 
 function beginRound(): void {
   const currentRun = run.value
-  if (!currentRun || !canDeploy.value || pinball.pending) {
+  if (!currentRun || !canReady.value || pinball.pending) {
     return
   }
   const initialBallKey = activeBallKey.value
@@ -438,6 +592,9 @@ function beginRound(): void {
     currentRun.balls,
     currentRun.placements,
     currentRun.seed + currentRun.round,
+    currentRun.targetScore,
+    currentRun.round,
+    currentRun.totalRounds,
   )
   world.selectBall(initialBallKey)
   playing.value = true
@@ -471,10 +628,17 @@ function addDeploymentSlot(): void {
 
 function launch(): void {
   if (world && !world.finished && world.inventory.length > 0 && !world.selectedBallKey) {
-    gameStore.showToast('请先选择要发射的弹球类型', true)
-    return
+    if (autoContinueBall.value) {
+      continueNextBall()
+    } else {
+      gameStore.showToast('请先选择要发射的弹球类型', true)
+      return
+    }
   }
   world?.launch()
+  if (autoContinueBall.value) {
+    continueNextBall()
+  }
   syncHud()
 }
 
@@ -520,6 +684,7 @@ function canvasPoint(event: PointerEvent): { x: number; y: number } | null {
 function onPointerMove(event: PointerEvent): void {
   const point = canvasPoint(event)
   if (point && world) {
+    world.movePaddle(point.x)
     world.aimAt(point.x, point.y)
   }
 }
@@ -533,6 +698,7 @@ function onPointerDown(event: PointerEvent): void {
     return
   }
   if (playing.value && world) {
+    world.movePaddle(point.x)
     world.aimAt(point.x, point.y)
     launch()
     return
@@ -554,12 +720,17 @@ function refresh(): void {
   }
 }
 
-function abandonRun(): void {
-  if (window.confirm('确定放弃本局吗？已通过回合累计的欢乐豆仍会发放。')) {
-    if (pinball.abandon()) {
-      clearWorld()
-    }
+function endRun(): void {
+  const message = canEndRun.value
+    ? '确定结束本局吗？已通关 10 关将按通关结算并发放累计欢乐豆。'
+    : '确定放弃本局吗？已通过回合累计的欢乐豆仍会发放。'
+  if (window.confirm(message) && pinball.abandon()) {
+    clearWorld()
   }
+}
+
+function abandonRun(): void {
+  endRun()
 }
 
 function closeView(): void {
@@ -586,7 +757,16 @@ function frame(now: number): void {
   }
   const context = canvasRef.value?.getContext('2d')
   if (context) {
-    renderPinball(context, world?.obstacles ?? previewObstacles.value, world, canDeploy.value, availableSlots.value.length)
+    renderPinball(
+      context,
+      world?.obstacles ?? previewObstacles.value,
+      world,
+      canDeploy.value,
+      availableSlots.value.length,
+      brickStage.value ? 'brick' : 'pinball',
+      run.value?.round ?? 1,
+      (run.value?.seed ?? 1) + (run.value?.round ?? 1),
+    )
   }
   animationId = requestAnimationFrame(frame)
 }
@@ -707,6 +887,14 @@ onBeforeUnmount(() => {
     margin-top: 6px;
     color: #cbd5e1;
     font-size: 12px;
+  }
+  .ball-continue-btn {
+    margin-top: 8px;
+
+    &.is-selected {
+      background: #2563eb;
+      outline: 1px solid #93c5fd;
+    }
   }
   .field-canvas {
     display: block;
@@ -884,6 +1072,14 @@ onBeforeUnmount(() => {
     margin-top: 6px;
     color: #cbd5e1;
     font-size: 12px;
+  }
+  .ball-continue-btn {
+    margin-top: 8px;
+
+    &.is-selected {
+      background: #2563eb;
+      outline: 1px solid #93c5fd;
+    }
   }
   .field-canvas {
     display: block;

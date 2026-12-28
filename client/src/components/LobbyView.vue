@@ -276,7 +276,7 @@
               <h2>弹球 Roguelike</h2>
             </div>
           </div>
-          <p class="card-desc">瞄准发射弹球，触发分裂、传送和爆炸机关，每回合选择强化，挑战 3 个回合。</p>
+          <p class="card-desc">用底部挡板接球，每关地形和砖块布局都会变化，通关 10 关后进入无尽模式。</p>
           <div class="card-tags">
             <span>免费入场</span>
             <span>自动保存进度</span>

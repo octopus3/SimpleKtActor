@@ -1,4 +1,5 @@
 export type PinballObstacleKind = 'bumper' | 'splitter' | 'speed' | 'portal' | 'bomb' | 'blackHole' | 'whiteHole' | 'multiplier'
+export type PinballStageKind = 'pinball' | 'brick'
 
 export interface PinballModifiers {
   split: boolean
@@ -21,8 +22,9 @@ export const PINBALL_CONFIG = {
   fixedStep: 1 / 120,
   maxFrameTime: 0.1,
   gravity: 210,
+  brickGravity: 70,
   launchX: 240,
-  launchY: 570,
+  launchY: 548,
   launchSpeed: 620,
   launchInterval: 0.2,
   minLaunchAngle: -Math.PI + 0.35,
@@ -40,11 +42,22 @@ export const PINBALL_CONFIG = {
   portalCooldown: 0.8,
   comboResetTime: 4.5,
   rescueCount: 2,
-  rescueY: 600,
+  rescueY: 610,
   rescueSpeed: 560,
-  shakeCount: 3,
-  shakeCooldown: 3,
-  shakeImpulse: 330,
+  shakeCount: 4,
+  shakeCooldown: 2.2,
+  shakeImpulse: 720,
+  paddleWidth: 118,
+  paddleHeight: 14,
+  paddleY: 568,
+  paddleKick: 560,
+  brickCols: 8,
+  brickWidth: 50,
+  brickHeight: 18,
+  brickGap: 6,
+  brickStartY: 46,
+  bonusBallStepRatio: 0.5,
+  maxBonusBalls: 12,
   blackHoleRange: 115,
   blackHoleForce: 900,
   bombRange: 120,
@@ -93,8 +106,29 @@ export const PINBALL_SLOTS = [
 
 // 底部两侧的斜挡板，把部分弹球反弹回场地
 export const PINBALL_DEFLECTORS = [
-  { x1: 0, y1: 512, x2: 130, y2: 549 },
-  { x1: 480, y1: 512, x2: 350, y2: 549 },
+  { x1: 0, y1: 500, x2: 108, y2: 532 },
+  { x1: 480, y1: 500, x2: 372, y2: 532 },
+]
+
+export const PINBALL_BRICK_COLORS = ['#fb7185', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a78bfa', '#f472b6']
+
+// 主线第 3/6/8/10 关为打砖块，无尽模式每 3 关插入一关
+export function pinballStageKind(round: number, totalRounds = 10): PinballStageKind {
+  if (round > totalRounds) {
+    return (round - totalRounds) % 3 === 0 ? 'brick' : 'pinball'
+  }
+  return round === 3 || round === 6 || round === 8 || round === 10 ? 'brick' : 'pinball'
+}
+
+export function pinballStageLabel(kind: PinballStageKind): string {
+  return kind === 'brick' ? '打砖块' : '弹球机关'
+}
+
+export const PINBALL_BONUS_BALLS: PinballModifiers[] = [
+  { split: false, giant: false, rainbow: false },
+  { split: true, giant: false, rainbow: false },
+  { split: false, giant: true, rainbow: false },
+  { split: false, giant: false, rainbow: true },
 ]
 
 export const PINBALL_OBSTACLE_COLORS: Record<PinballObstacleKind, string> = {

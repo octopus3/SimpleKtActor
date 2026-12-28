@@ -1,6 +1,5 @@
 import {
   PINBALL_CONFIG as config,
-  PINBALL_DEFLECTORS,
   PINBALL_OBSTACLE_COLORS,
   PINBALL_OBSTACLE_INFO,
   PINBALL_PORTAL_EXIT,
@@ -8,8 +7,17 @@ import {
   pinballBallKey,
   pinballComboMultiplier,
   type PinballObstacle,
+  type PinballStageKind,
 } from './pinballConfig'
-import type { PinballEntity, PinballWorld } from './PinballWorld'
+import {
+  buildBrickTerrain,
+  buildPinballBricks,
+  buildPinballDeflectors,
+  type PinballBrick,
+  type PinballDeflector,
+  type PinballEntity,
+  type PinballWorld,
+} from './PinballWorld'
 
 function circle(context: CanvasRenderingContext2D, x: number, y: number, radius: number): void {
   context.beginPath()
@@ -56,8 +64,22 @@ export function renderPinball(
   world: PinballWorld | null,
   editable: boolean,
   slotCount: number,
+  previewStageKind: PinballStageKind = 'pinball',
+  previewRound = 1,
+  previewSeed = 1,
 ): void {
   const time = world?.elapsed ?? 0
+  const stageKind = world?.stageKind ?? previewStageKind
+  const paddleX = world?.paddleX ?? config.width / 2
+  const bricks: PinballBrick[] = world?.bricks ?? (
+    stageKind === 'brick' ? buildPinballBricks(previewRound, 1, previewSeed) : []
+  )
+  const deflectors: PinballDeflector[] = world?.deflectors ?? (
+    stageKind === 'pinball' ? buildPinballDeflectors(previewSeed, previewRound) : []
+  )
+  const previewObstacles = world?.obstacles ?? (
+    stageKind === 'brick' ? buildBrickTerrain(previewSeed, previewRound) : obstacles
+  )
   context.save()
   context.fillStyle = '#0b1026'
   context.fillRect(0, 0, config.width, config.height)
@@ -116,43 +138,76 @@ export function renderPinball(
   context.lineTo(config.width - 2, config.height)
   context.stroke()
 
-  context.lineCap = 'round'
-  for (const segment of PINBALL_DEFLECTORS) {
-    context.beginPath()
-    context.moveTo(segment.x1, segment.y1)
-    context.lineTo(segment.x2, segment.y2)
-    context.strokeStyle = 'rgba(56, 189, 248, 0.25)'
-    context.lineWidth = 14
-    context.stroke()
-    context.strokeStyle = '#38bdf8'
-    context.lineWidth = 6
-    context.stroke()
-  }
-  context.lineCap = 'butt'
-  context.lineWidth = 2
-
-  PINBALL_SLOTS.slice(0, slotCount).forEach((slot, index) => {
-    context.setLineDash([4, 4])
-    context.strokeStyle = editable ? '#e0e7ff' : '#475569'
-    circle(context, slot.x, slot.y, 29)
-    context.stroke()
-    context.setLineDash([])
-    if (!obstacles.some((obstacle) => obstacle.id === `slot-${index}`)) {
-      label(context, `槽${index + 1}`, slot.x, slot.y, '#cbd5e1')
+  if (stageKind === 'pinball') {
+    context.lineCap = 'round'
+    for (const segment of deflectors) {
+      context.beginPath()
+      context.moveTo(segment.x1, segment.y1)
+      context.lineTo(segment.x2, segment.y2)
+      context.strokeStyle = 'rgba(56, 189, 248, 0.25)'
+      context.lineWidth = 14
+      context.stroke()
+      context.strokeStyle = '#38bdf8'
+      context.lineWidth = 6
+      context.stroke()
     }
-  })
+    context.lineCap = 'butt'
+    context.lineWidth = 2
+  }
 
-  context.save()
-  context.translate(PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y)
-  context.rotate(time * 1.5)
-  context.setLineDash([5, 4])
-  context.strokeStyle = '#c084fc'
-  circle(context, 0, 0, PINBALL_PORTAL_EXIT.radius)
-  context.stroke()
-  context.restore()
-  label(context, '出口', PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y, '#e9d5ff')
+  const paddleLeft = paddleX - config.paddleWidth / 2
+  const paddleTop = config.paddleY - config.paddleHeight / 2
+  context.fillStyle = 'rgba(251, 191, 36, 0.28)'
+  context.fillRect(paddleLeft - 3, paddleTop - 3, config.paddleWidth + 6, config.paddleHeight + 6)
+  const paddleFill = context.createLinearGradient(paddleLeft, paddleTop, paddleLeft, paddleTop + config.paddleHeight)
+  paddleFill.addColorStop(0, '#fde047')
+  paddleFill.addColorStop(1, '#f59e0b')
+  context.fillStyle = paddleFill
+  context.fillRect(paddleLeft, paddleTop, config.paddleWidth, config.paddleHeight)
+  context.strokeStyle = '#fff7ed'
+  context.lineWidth = 2
+  context.strokeRect(paddleLeft, paddleTop, config.paddleWidth, config.paddleHeight)
 
-  for (const obstacle of obstacles) {
+  if (stageKind === 'pinball') {
+    PINBALL_SLOTS.slice(0, slotCount).forEach((slot, index) => {
+      context.setLineDash([4, 4])
+      context.strokeStyle = editable ? '#e0e7ff' : '#475569'
+      circle(context, slot.x, slot.y, 29)
+      context.stroke()
+      context.setLineDash([])
+      if (!obstacles.some((obstacle) => obstacle.id === `slot-${index}`)) {
+        label(context, `槽${index + 1}`, slot.x, slot.y, '#cbd5e1')
+      }
+    })
+
+    context.save()
+    context.translate(PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y)
+    context.rotate(time * 1.5)
+    context.setLineDash([5, 4])
+    context.strokeStyle = '#c084fc'
+    circle(context, 0, 0, PINBALL_PORTAL_EXIT.radius)
+    context.stroke()
+    context.restore()
+    label(context, '出口', PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y, '#e9d5ff')
+  }
+
+  for (const brick of bricks) {
+    if (!brick.alive) {
+      continue
+    }
+    context.globalAlpha = brick.hp < brick.maxHp ? 0.7 : 1
+    context.fillStyle = brick.color
+    context.fillRect(brick.x, brick.y, brick.width, brick.height)
+    context.strokeStyle = '#0f172a'
+    context.lineWidth = 2
+    context.strokeRect(brick.x, brick.y, brick.width, brick.height)
+    if (brick.maxHp > 1) {
+      label(context, String(brick.hp), brick.x + brick.width / 2, brick.y + brick.height / 2, '#0f172a')
+    }
+    context.globalAlpha = 1
+  }
+
+  for (const obstacle of previewObstacles) {
     if (obstacle.kind === 'blackHole') {
       context.strokeStyle = '#a78bfa'
       context.globalAlpha = editable ? 0.4 : 0.16
@@ -180,7 +235,7 @@ export function renderPinball(
     }
   }
 
-  for (const obstacle of obstacles) {
+  for (const obstacle of previewObstacles) {
     const disabled = world?.bombId2CooldownMap.has(obstacle.id) ?? false
     const color = PINBALL_OBSTACLE_COLORS[obstacle.kind]
     const hit = obstacleId2HitMap.get(obstacle.id) ?? 0
@@ -222,6 +277,7 @@ export function renderPinball(
   }
 
   const angle = world?.aimAngle ?? -Math.PI / 2
+  const launchY = config.paddleY - config.paddleHeight - 12
   if (world && !world.finished && world.inventory.length > 0) {
     context.strokeStyle = '#e0f2fe'
     context.lineWidth = 3
@@ -229,8 +285,8 @@ export function renderPinball(
     context.setLineDash([2, 9])
     context.lineDashOffset = -time * 30
     context.beginPath()
-    context.moveTo(config.launchX, config.launchY)
-    context.lineTo(config.launchX + Math.cos(angle) * 110, config.launchY + Math.sin(angle) * 110)
+    context.moveTo(paddleX, launchY)
+    context.lineTo(paddleX + Math.cos(angle) * 110, launchY + Math.sin(angle) * 110)
     context.stroke()
     context.setLineDash([])
     context.lineDashOffset = 0
@@ -238,12 +294,6 @@ export function renderPinball(
     context.lineWidth = 2
   }
 
-  context.save()
-  context.translate(config.launchX, config.launchY)
-  context.rotate(angle)
-  context.fillStyle = '#818cf8'
-  context.fillRect(-8, -7, 30, 14)
-  context.restore()
   const selectedBall = world?.inventory.find((ball) => pinballBallKey(ball) === world?.selectedBallKey)
   let launcherColor = '#c7d2fe'
   if (selectedBall) {
@@ -258,7 +308,7 @@ export function renderPinball(
     }
   }
   context.fillStyle = launcherColor
-  circle(context, config.launchX, config.launchY, 11)
+  circle(context, paddleX, launchY, 11)
   context.fill()
 
   if (!world) {
@@ -374,6 +424,11 @@ export function renderPinball(
     context.textAlign = 'left'
     context.fillStyle = comboColor
     context.fillText(`${world.combo} COMBO  ×${pinballComboMultiplier(world.combo)}`, 12, 20)
+  }
+
+  if (world.screenShake > 8) {
+    context.fillStyle = `rgba(253, 224, 71, ${Math.min(0.22, (world.screenShake - 8) / 60)})`
+    context.fillRect(0, 0, config.width, config.height)
   }
 
   if (world.bannerTime > 0) {
