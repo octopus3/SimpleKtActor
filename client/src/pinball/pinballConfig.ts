@@ -1,0 +1,125 @@
+export type PinballObstacleKind = 'bumper' | 'splitter' | 'speed' | 'portal' | 'bomb' | 'blackHole' | 'whiteHole' | 'multiplier'
+
+export interface PinballModifiers {
+  split: boolean
+  giant: boolean
+  rainbow: boolean
+}
+
+export interface PinballObstacle {
+  id: string
+  kind: PinballObstacleKind
+  x: number
+  y: number
+  radius: number
+  solid: boolean
+}
+
+export const PINBALL_CONFIG = {
+  width: 480,
+  height: 640,
+  fixedStep: 1 / 120,
+  maxFrameTime: 0.1,
+  gravity: 260,
+  launchX: 240,
+  launchY: 570,
+  launchSpeed: 620,
+  launchInterval: 0.2,
+  minLaunchAngle: -Math.PI + 0.35,
+  maxLaunchAngle: -0.35,
+  ballRadius: 8,
+  giantScale: 1.8,
+  rainbowMultiplier: 2,
+  obstacleMultiplier: 1.5,
+  maxBallMultiplier: 6,
+  splitCount: 2,
+  maxSplitDepth: 2,
+  maxBalls: 50,
+  ballLifetime: 12,
+  maxSpeed: 850,
+  triggerCooldown: 0.35,
+  portalCooldown: 0.8,
+  comboResetTime: 3,
+  shakeCount: 3,
+  shakeCooldown: 3,
+  shakeImpulse: 330,
+  blackHoleRange: 115,
+  blackHoleForce: 900,
+  bombRange: 120,
+  bombForce: 380,
+  bombRespawnTime: 3,
+} as const
+
+export const PINBALL_OBSTACLE_INFO: Record<PinballObstacleKind, { label: string; score: number; desc: string }> = {
+  bumper: { label: '碰', score: 10, desc: '碰撞得分并弹开' },
+  splitter: { label: '分', score: 25, desc: '弹球分裂为两个' },
+  speed: { label: '速', score: 25, desc: '弹球加速' },
+  portal: { label: '传', score: 25, desc: '传送到右上方出口' },
+  bomb: { label: '爆', score: 50, desc: '爆炸推开周围弹球' },
+  blackHole: { label: '黑', score: 25, desc: '吸引弹球并送往白洞' },
+  whiteHole: { label: '白', score: 0, desc: '向上喷出弹球' },
+  multiplier: { label: '倍', score: 25, desc: '提高弹球得分倍率' },
+}
+
+export const PINBALL_FIXED_OBSTACLES: PinballObstacle[] = [
+  { id: 'white-hole', kind: 'whiteHole', x: 240, y: 65, radius: 20, solid: false },
+  { id: 'portal-in', kind: 'portal', x: 65, y: 175, radius: 22, solid: false },
+  { id: 'splitter', kind: 'splitter', x: 240, y: 180, radius: 23, solid: false },
+  { id: 'bumper-top-left', kind: 'bumper', x: 150, y: 255, radius: 20, solid: true },
+  { id: 'bumper-top-right', kind: 'bumper', x: 330, y: 255, radius: 20, solid: true },
+  { id: 'black-hole', kind: 'blackHole', x: 410, y: 350, radius: 17, solid: false },
+  { id: 'speed', kind: 'speed', x: 75, y: 365, radius: 23, solid: false },
+  { id: 'bomb', kind: 'bomb', x: 240, y: 355, radius: 21, solid: true },
+  { id: 'bumper-bottom-left', kind: 'bumper', x: 145, y: 455, radius: 20, solid: true },
+  { id: 'bumper-bottom-right', kind: 'bumper', x: 335, y: 455, radius: 20, solid: true },
+]
+
+export const PINBALL_PORTAL_EXIT = { x: 405, y: 120, radius: 22 }
+
+export const PINBALL_SLOTS = [
+  { x: 335, y: 155 },
+  { x: 65, y: 465 },
+]
+
+// 底部两侧的斜挡板，把部分弹球反弹回场地
+export const PINBALL_DEFLECTORS = [
+  { x1: 0, y1: 510, x2: 105, y2: 550 },
+  { x1: 480, y1: 510, x2: 375, y2: 550 },
+]
+
+// 与服务端 PinballObstacleType 枚举值一致
+export const PINBALL_DEPLOYABLE: Record<number, PinballObstacleKind> = {
+  1: 'bumper',
+  2: 'multiplier',
+  3: 'splitter',
+}
+
+export function pinballComboMultiplier(combo: number): number {
+  if (combo >= 16) {
+    return 4
+  }
+  if (combo >= 11) {
+    return 3
+  }
+  if (combo >= 7) {
+    return 2
+  }
+  if (combo >= 4) {
+    return 1.5
+  }
+  return 1
+}
+
+export function pinballBallLabel(modifiers: PinballModifiers): string {
+  const labels: string[] = []
+  if (modifiers.split) {
+    labels.push('分裂')
+  }
+  if (modifiers.giant) {
+    labels.push('巨型')
+  }
+  if (modifiers.rainbow) {
+    labels.push('彩球')
+  }
+  return labels.length ? labels.join('+') : '普通'
+}

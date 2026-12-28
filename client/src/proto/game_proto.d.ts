@@ -1631,7 +1631,9 @@ export namespace proto {
         GoUndoAlreadyPending = 2316,
         GoUndoNoPending = 2317,
         GoReplayUnavailable = 2318,
-        GoSituationUnavailable = 2319
+        GoSituationUnavailable = 2319,
+        PinballStateConflict = 2400,
+        PinballUnavailable = 2401
     }
 
     /** Properties of an AuctionListReq. */
@@ -8585,7 +8587,19 @@ export namespace proto {
         MsgGoCountingOfferPush = 2364,
         MsgGoCountingResultPush = 2366,
         MsgGoUndoOfferPush = 2368,
-        MsgGoUndoResultPush = 2370
+        MsgGoUndoResultPush = 2370,
+        MsgPinballInfoReq = 2401,
+        MsgPinballInfoResp = 2402,
+        MsgPinballStartReq = 2403,
+        MsgPinballStartResp = 2404,
+        MsgPinballDeployReq = 2405,
+        MsgPinballDeployResp = 2406,
+        MsgPinballRoundSettleReq = 2407,
+        MsgPinballRoundSettleResp = 2408,
+        MsgPinballRewardReq = 2409,
+        MsgPinballRewardResp = 2410,
+        MsgPinballAbandonReq = 2411,
+        MsgPinballAbandonResp = 2412
     }
 
     /** Properties of a DdzTierListReq. */
@@ -47857,6 +47871,1917 @@ export namespace proto {
 
         /**
          * Gets the default type url for MobaReplaySummary
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballInfoReq. */
+    interface IPinballInfoReq {
+    }
+
+    /** Represents a PinballInfoReq. */
+    class PinballInfoReq implements IPinballInfoReq {
+
+        /**
+         * Constructs a new PinballInfoReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballInfoReq);
+
+        /**
+         * Creates a new PinballInfoReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballInfoReq instance
+         */
+        public static create(properties?: proto.IPinballInfoReq): proto.PinballInfoReq;
+
+        /**
+         * Encodes the specified PinballInfoReq message. Does not implicitly {@link proto.PinballInfoReq.verify|verify} messages.
+         * @param message PinballInfoReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballInfoReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballInfoReq message, length delimited. Does not implicitly {@link proto.PinballInfoReq.verify|verify} messages.
+         * @param message PinballInfoReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballInfoReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballInfoReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballInfoReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballInfoReq;
+
+        /**
+         * Decodes a PinballInfoReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballInfoReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballInfoReq;
+
+        /**
+         * Verifies a PinballInfoReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballInfoReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballInfoReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballInfoReq;
+
+        /**
+         * Creates a plain object from a PinballInfoReq message. Also converts values to other types if specified.
+         * @param message PinballInfoReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballInfoReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballInfoReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballInfoReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballInfoResp. */
+    interface IPinballInfoResp {
+
+        /** PinballInfoResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballInfoResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballInfoResp. */
+    class PinballInfoResp implements IPinballInfoResp {
+
+        /**
+         * Constructs a new PinballInfoResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballInfoResp);
+
+        /** PinballInfoResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballInfoResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballInfoResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballInfoResp instance
+         */
+        public static create(properties?: proto.IPinballInfoResp): proto.PinballInfoResp;
+
+        /**
+         * Encodes the specified PinballInfoResp message. Does not implicitly {@link proto.PinballInfoResp.verify|verify} messages.
+         * @param message PinballInfoResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballInfoResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballInfoResp message, length delimited. Does not implicitly {@link proto.PinballInfoResp.verify|verify} messages.
+         * @param message PinballInfoResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballInfoResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballInfoResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballInfoResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballInfoResp;
+
+        /**
+         * Decodes a PinballInfoResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballInfoResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballInfoResp;
+
+        /**
+         * Verifies a PinballInfoResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballInfoResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballInfoResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballInfoResp;
+
+        /**
+         * Creates a plain object from a PinballInfoResp message. Also converts values to other types if specified.
+         * @param message PinballInfoResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballInfoResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballInfoResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballInfoResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballStartReq. */
+    interface IPinballStartReq {
+    }
+
+    /** Represents a PinballStartReq. */
+    class PinballStartReq implements IPinballStartReq {
+
+        /**
+         * Constructs a new PinballStartReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballStartReq);
+
+        /**
+         * Creates a new PinballStartReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballStartReq instance
+         */
+        public static create(properties?: proto.IPinballStartReq): proto.PinballStartReq;
+
+        /**
+         * Encodes the specified PinballStartReq message. Does not implicitly {@link proto.PinballStartReq.verify|verify} messages.
+         * @param message PinballStartReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballStartReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballStartReq message, length delimited. Does not implicitly {@link proto.PinballStartReq.verify|verify} messages.
+         * @param message PinballStartReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballStartReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballStartReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballStartReq;
+
+        /**
+         * Decodes a PinballStartReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballStartReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballStartReq;
+
+        /**
+         * Verifies a PinballStartReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballStartReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballStartReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballStartReq;
+
+        /**
+         * Creates a plain object from a PinballStartReq message. Also converts values to other types if specified.
+         * @param message PinballStartReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballStartReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballStartReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballStartReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballStartResp. */
+    interface IPinballStartResp {
+
+        /** PinballStartResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballStartResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballStartResp. */
+    class PinballStartResp implements IPinballStartResp {
+
+        /**
+         * Constructs a new PinballStartResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballStartResp);
+
+        /** PinballStartResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballStartResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballStartResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballStartResp instance
+         */
+        public static create(properties?: proto.IPinballStartResp): proto.PinballStartResp;
+
+        /**
+         * Encodes the specified PinballStartResp message. Does not implicitly {@link proto.PinballStartResp.verify|verify} messages.
+         * @param message PinballStartResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballStartResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballStartResp message, length delimited. Does not implicitly {@link proto.PinballStartResp.verify|verify} messages.
+         * @param message PinballStartResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballStartResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballStartResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballStartResp;
+
+        /**
+         * Decodes a PinballStartResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballStartResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballStartResp;
+
+        /**
+         * Verifies a PinballStartResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballStartResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballStartResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballStartResp;
+
+        /**
+         * Creates a plain object from a PinballStartResp message. Also converts values to other types if specified.
+         * @param message PinballStartResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballStartResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballStartResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballStartResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballDeployReq. */
+    interface IPinballDeployReq {
+
+        /** PinballDeployReq runId */
+        runId?: (number|Long|null);
+
+        /** PinballDeployReq version */
+        version?: (number|null);
+
+        /** PinballDeployReq placements */
+        placements?: (proto.IPinballPlacement[]|null);
+    }
+
+    /** Represents a PinballDeployReq. */
+    class PinballDeployReq implements IPinballDeployReq {
+
+        /**
+         * Constructs a new PinballDeployReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballDeployReq);
+
+        /** PinballDeployReq runId. */
+        public runId: (number|Long);
+
+        /** PinballDeployReq version. */
+        public version: number;
+
+        /** PinballDeployReq placements. */
+        public placements: proto.IPinballPlacement[];
+
+        /**
+         * Creates a new PinballDeployReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballDeployReq instance
+         */
+        public static create(properties?: proto.IPinballDeployReq): proto.PinballDeployReq;
+
+        /**
+         * Encodes the specified PinballDeployReq message. Does not implicitly {@link proto.PinballDeployReq.verify|verify} messages.
+         * @param message PinballDeployReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballDeployReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballDeployReq message, length delimited. Does not implicitly {@link proto.PinballDeployReq.verify|verify} messages.
+         * @param message PinballDeployReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballDeployReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballDeployReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballDeployReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballDeployReq;
+
+        /**
+         * Decodes a PinballDeployReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballDeployReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballDeployReq;
+
+        /**
+         * Verifies a PinballDeployReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballDeployReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballDeployReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballDeployReq;
+
+        /**
+         * Creates a plain object from a PinballDeployReq message. Also converts values to other types if specified.
+         * @param message PinballDeployReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballDeployReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballDeployReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballDeployReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballDeployResp. */
+    interface IPinballDeployResp {
+
+        /** PinballDeployResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballDeployResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballDeployResp. */
+    class PinballDeployResp implements IPinballDeployResp {
+
+        /**
+         * Constructs a new PinballDeployResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballDeployResp);
+
+        /** PinballDeployResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballDeployResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballDeployResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballDeployResp instance
+         */
+        public static create(properties?: proto.IPinballDeployResp): proto.PinballDeployResp;
+
+        /**
+         * Encodes the specified PinballDeployResp message. Does not implicitly {@link proto.PinballDeployResp.verify|verify} messages.
+         * @param message PinballDeployResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballDeployResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballDeployResp message, length delimited. Does not implicitly {@link proto.PinballDeployResp.verify|verify} messages.
+         * @param message PinballDeployResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballDeployResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballDeployResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballDeployResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballDeployResp;
+
+        /**
+         * Decodes a PinballDeployResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballDeployResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballDeployResp;
+
+        /**
+         * Verifies a PinballDeployResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballDeployResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballDeployResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballDeployResp;
+
+        /**
+         * Creates a plain object from a PinballDeployResp message. Also converts values to other types if specified.
+         * @param message PinballDeployResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballDeployResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballDeployResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballDeployResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRoundSettleReq. */
+    interface IPinballRoundSettleReq {
+
+        /** PinballRoundSettleReq runId */
+        runId?: (number|Long|null);
+
+        /** PinballRoundSettleReq version */
+        version?: (number|null);
+
+        /** PinballRoundSettleReq round */
+        round?: (number|null);
+
+        /** PinballRoundSettleReq score */
+        score?: (number|null);
+    }
+
+    /** Represents a PinballRoundSettleReq. */
+    class PinballRoundSettleReq implements IPinballRoundSettleReq {
+
+        /**
+         * Constructs a new PinballRoundSettleReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRoundSettleReq);
+
+        /** PinballRoundSettleReq runId. */
+        public runId: (number|Long);
+
+        /** PinballRoundSettleReq version. */
+        public version: number;
+
+        /** PinballRoundSettleReq round. */
+        public round: number;
+
+        /** PinballRoundSettleReq score. */
+        public score: number;
+
+        /**
+         * Creates a new PinballRoundSettleReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRoundSettleReq instance
+         */
+        public static create(properties?: proto.IPinballRoundSettleReq): proto.PinballRoundSettleReq;
+
+        /**
+         * Encodes the specified PinballRoundSettleReq message. Does not implicitly {@link proto.PinballRoundSettleReq.verify|verify} messages.
+         * @param message PinballRoundSettleReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRoundSettleReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRoundSettleReq message, length delimited. Does not implicitly {@link proto.PinballRoundSettleReq.verify|verify} messages.
+         * @param message PinballRoundSettleReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRoundSettleReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRoundSettleReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRoundSettleReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRoundSettleReq;
+
+        /**
+         * Decodes a PinballRoundSettleReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRoundSettleReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRoundSettleReq;
+
+        /**
+         * Verifies a PinballRoundSettleReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRoundSettleReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRoundSettleReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRoundSettleReq;
+
+        /**
+         * Creates a plain object from a PinballRoundSettleReq message. Also converts values to other types if specified.
+         * @param message PinballRoundSettleReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRoundSettleReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRoundSettleReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRoundSettleReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRoundSettleResp. */
+    interface IPinballRoundSettleResp {
+
+        /** PinballRoundSettleResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballRoundSettleResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballRoundSettleResp. */
+    class PinballRoundSettleResp implements IPinballRoundSettleResp {
+
+        /**
+         * Constructs a new PinballRoundSettleResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRoundSettleResp);
+
+        /** PinballRoundSettleResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballRoundSettleResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballRoundSettleResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRoundSettleResp instance
+         */
+        public static create(properties?: proto.IPinballRoundSettleResp): proto.PinballRoundSettleResp;
+
+        /**
+         * Encodes the specified PinballRoundSettleResp message. Does not implicitly {@link proto.PinballRoundSettleResp.verify|verify} messages.
+         * @param message PinballRoundSettleResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRoundSettleResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRoundSettleResp message, length delimited. Does not implicitly {@link proto.PinballRoundSettleResp.verify|verify} messages.
+         * @param message PinballRoundSettleResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRoundSettleResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRoundSettleResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRoundSettleResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRoundSettleResp;
+
+        /**
+         * Decodes a PinballRoundSettleResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRoundSettleResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRoundSettleResp;
+
+        /**
+         * Verifies a PinballRoundSettleResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRoundSettleResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRoundSettleResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRoundSettleResp;
+
+        /**
+         * Creates a plain object from a PinballRoundSettleResp message. Also converts values to other types if specified.
+         * @param message PinballRoundSettleResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRoundSettleResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRoundSettleResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRoundSettleResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRewardReq. */
+    interface IPinballRewardReq {
+
+        /** PinballRewardReq runId */
+        runId?: (number|Long|null);
+
+        /** PinballRewardReq version */
+        version?: (number|null);
+
+        /** PinballRewardReq reward */
+        reward?: (proto.PinballRewardType|null);
+    }
+
+    /** Represents a PinballRewardReq. */
+    class PinballRewardReq implements IPinballRewardReq {
+
+        /**
+         * Constructs a new PinballRewardReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRewardReq);
+
+        /** PinballRewardReq runId. */
+        public runId: (number|Long);
+
+        /** PinballRewardReq version. */
+        public version: number;
+
+        /** PinballRewardReq reward. */
+        public reward: proto.PinballRewardType;
+
+        /**
+         * Creates a new PinballRewardReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRewardReq instance
+         */
+        public static create(properties?: proto.IPinballRewardReq): proto.PinballRewardReq;
+
+        /**
+         * Encodes the specified PinballRewardReq message. Does not implicitly {@link proto.PinballRewardReq.verify|verify} messages.
+         * @param message PinballRewardReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRewardReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRewardReq message, length delimited. Does not implicitly {@link proto.PinballRewardReq.verify|verify} messages.
+         * @param message PinballRewardReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRewardReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRewardReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRewardReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRewardReq;
+
+        /**
+         * Decodes a PinballRewardReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRewardReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRewardReq;
+
+        /**
+         * Verifies a PinballRewardReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRewardReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRewardReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRewardReq;
+
+        /**
+         * Creates a plain object from a PinballRewardReq message. Also converts values to other types if specified.
+         * @param message PinballRewardReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRewardReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRewardReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRewardReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRewardResp. */
+    interface IPinballRewardResp {
+
+        /** PinballRewardResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballRewardResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballRewardResp. */
+    class PinballRewardResp implements IPinballRewardResp {
+
+        /**
+         * Constructs a new PinballRewardResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRewardResp);
+
+        /** PinballRewardResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballRewardResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballRewardResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRewardResp instance
+         */
+        public static create(properties?: proto.IPinballRewardResp): proto.PinballRewardResp;
+
+        /**
+         * Encodes the specified PinballRewardResp message. Does not implicitly {@link proto.PinballRewardResp.verify|verify} messages.
+         * @param message PinballRewardResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRewardResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRewardResp message, length delimited. Does not implicitly {@link proto.PinballRewardResp.verify|verify} messages.
+         * @param message PinballRewardResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRewardResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRewardResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRewardResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRewardResp;
+
+        /**
+         * Decodes a PinballRewardResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRewardResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRewardResp;
+
+        /**
+         * Verifies a PinballRewardResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRewardResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRewardResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRewardResp;
+
+        /**
+         * Creates a plain object from a PinballRewardResp message. Also converts values to other types if specified.
+         * @param message PinballRewardResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRewardResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRewardResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRewardResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballAbandonReq. */
+    interface IPinballAbandonReq {
+
+        /** PinballAbandonReq runId */
+        runId?: (number|Long|null);
+
+        /** PinballAbandonReq version */
+        version?: (number|null);
+    }
+
+    /** Represents a PinballAbandonReq. */
+    class PinballAbandonReq implements IPinballAbandonReq {
+
+        /**
+         * Constructs a new PinballAbandonReq.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballAbandonReq);
+
+        /** PinballAbandonReq runId. */
+        public runId: (number|Long);
+
+        /** PinballAbandonReq version. */
+        public version: number;
+
+        /**
+         * Creates a new PinballAbandonReq instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballAbandonReq instance
+         */
+        public static create(properties?: proto.IPinballAbandonReq): proto.PinballAbandonReq;
+
+        /**
+         * Encodes the specified PinballAbandonReq message. Does not implicitly {@link proto.PinballAbandonReq.verify|verify} messages.
+         * @param message PinballAbandonReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballAbandonReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballAbandonReq message, length delimited. Does not implicitly {@link proto.PinballAbandonReq.verify|verify} messages.
+         * @param message PinballAbandonReq message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballAbandonReq, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballAbandonReq message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballAbandonReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballAbandonReq;
+
+        /**
+         * Decodes a PinballAbandonReq message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballAbandonReq
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballAbandonReq;
+
+        /**
+         * Verifies a PinballAbandonReq message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballAbandonReq message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballAbandonReq
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballAbandonReq;
+
+        /**
+         * Creates a plain object from a PinballAbandonReq message. Also converts values to other types if specified.
+         * @param message PinballAbandonReq
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballAbandonReq, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballAbandonReq to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballAbandonReq
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballAbandonResp. */
+    interface IPinballAbandonResp {
+
+        /** PinballAbandonResp code */
+        code?: (proto.ErrorCode|null);
+
+        /** PinballAbandonResp profile */
+        profile?: (proto.IPinballProfile|null);
+    }
+
+    /** Represents a PinballAbandonResp. */
+    class PinballAbandonResp implements IPinballAbandonResp {
+
+        /**
+         * Constructs a new PinballAbandonResp.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballAbandonResp);
+
+        /** PinballAbandonResp code. */
+        public code: proto.ErrorCode;
+
+        /** PinballAbandonResp profile. */
+        public profile?: (proto.IPinballProfile|null);
+
+        /**
+         * Creates a new PinballAbandonResp instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballAbandonResp instance
+         */
+        public static create(properties?: proto.IPinballAbandonResp): proto.PinballAbandonResp;
+
+        /**
+         * Encodes the specified PinballAbandonResp message. Does not implicitly {@link proto.PinballAbandonResp.verify|verify} messages.
+         * @param message PinballAbandonResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballAbandonResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballAbandonResp message, length delimited. Does not implicitly {@link proto.PinballAbandonResp.verify|verify} messages.
+         * @param message PinballAbandonResp message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballAbandonResp, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballAbandonResp message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballAbandonResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballAbandonResp;
+
+        /**
+         * Decodes a PinballAbandonResp message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballAbandonResp
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballAbandonResp;
+
+        /**
+         * Verifies a PinballAbandonResp message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballAbandonResp message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballAbandonResp
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballAbandonResp;
+
+        /**
+         * Creates a plain object from a PinballAbandonResp message. Also converts values to other types if specified.
+         * @param message PinballAbandonResp
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballAbandonResp, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballAbandonResp to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballAbandonResp
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** PinballPhase enum. */
+    enum PinballPhase {
+        PinballPhaseNone = 0,
+        PinballPhaseReady = 1,
+        PinballPhaseReward = 2
+    }
+
+    /** PinballRewardType enum. */
+    enum PinballRewardType {
+        PinballRewardNone = 0,
+        PinballRewardExtraBalls = 1,
+        PinballRewardSplit = 2,
+        PinballRewardGiant = 3,
+        PinballRewardRainbow = 4,
+        PinballRewardMultiplier = 5,
+        PinballRewardSplitter = 6
+    }
+
+    /** PinballObstacleType enum. */
+    enum PinballObstacleType {
+        PinballObstacleNone = 0,
+        PinballObstacleBumper = 1,
+        PinballObstacleMultiplier = 2,
+        PinballObstacleSplitter = 3
+    }
+
+    /** PinballEndReason enum. */
+    enum PinballEndReason {
+        PinballEndNone = 0,
+        PinballEndWin = 1,
+        PinballEndLose = 2,
+        PinballEndAbandon = 3
+    }
+
+    /** Properties of a PinballBall. */
+    interface IPinballBall {
+
+        /** PinballBall split */
+        split?: (boolean|null);
+
+        /** PinballBall giant */
+        giant?: (boolean|null);
+
+        /** PinballBall rainbow */
+        rainbow?: (boolean|null);
+    }
+
+    /** Represents a PinballBall. */
+    class PinballBall implements IPinballBall {
+
+        /**
+         * Constructs a new PinballBall.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballBall);
+
+        /** PinballBall split. */
+        public split: boolean;
+
+        /** PinballBall giant. */
+        public giant: boolean;
+
+        /** PinballBall rainbow. */
+        public rainbow: boolean;
+
+        /**
+         * Creates a new PinballBall instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballBall instance
+         */
+        public static create(properties?: proto.IPinballBall): proto.PinballBall;
+
+        /**
+         * Encodes the specified PinballBall message. Does not implicitly {@link proto.PinballBall.verify|verify} messages.
+         * @param message PinballBall message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballBall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballBall message, length delimited. Does not implicitly {@link proto.PinballBall.verify|verify} messages.
+         * @param message PinballBall message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballBall, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballBall message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballBall
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballBall;
+
+        /**
+         * Decodes a PinballBall message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballBall
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballBall;
+
+        /**
+         * Verifies a PinballBall message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballBall message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballBall
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballBall;
+
+        /**
+         * Creates a plain object from a PinballBall message. Also converts values to other types if specified.
+         * @param message PinballBall
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballBall, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballBall to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballBall
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballPlacement. */
+    interface IPinballPlacement {
+
+        /** PinballPlacement slot */
+        slot?: (number|null);
+
+        /** PinballPlacement obstacle */
+        obstacle?: (proto.PinballObstacleType|null);
+    }
+
+    /** Represents a PinballPlacement. */
+    class PinballPlacement implements IPinballPlacement {
+
+        /**
+         * Constructs a new PinballPlacement.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballPlacement);
+
+        /** PinballPlacement slot. */
+        public slot: number;
+
+        /** PinballPlacement obstacle. */
+        public obstacle: proto.PinballObstacleType;
+
+        /**
+         * Creates a new PinballPlacement instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballPlacement instance
+         */
+        public static create(properties?: proto.IPinballPlacement): proto.PinballPlacement;
+
+        /**
+         * Encodes the specified PinballPlacement message. Does not implicitly {@link proto.PinballPlacement.verify|verify} messages.
+         * @param message PinballPlacement message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballPlacement, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballPlacement message, length delimited. Does not implicitly {@link proto.PinballPlacement.verify|verify} messages.
+         * @param message PinballPlacement message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballPlacement, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballPlacement message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballPlacement
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballPlacement;
+
+        /**
+         * Decodes a PinballPlacement message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballPlacement
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballPlacement;
+
+        /**
+         * Verifies a PinballPlacement message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballPlacement message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballPlacement
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballPlacement;
+
+        /**
+         * Creates a plain object from a PinballPlacement message. Also converts values to other types if specified.
+         * @param message PinballPlacement
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballPlacement, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballPlacement to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballPlacement
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRun. */
+    interface IPinballRun {
+
+        /** PinballRun runId */
+        runId?: (number|Long|null);
+
+        /** PinballRun version */
+        version?: (number|null);
+
+        /** PinballRun phase */
+        phase?: (proto.PinballPhase|null);
+
+        /** PinballRun round */
+        round?: (number|null);
+
+        /** PinballRun totalRounds */
+        totalRounds?: (number|null);
+
+        /** PinballRun targetScore */
+        targetScore?: (number|null);
+
+        /** PinballRun roundSeconds */
+        roundSeconds?: (number|null);
+
+        /** PinballRun totalScore */
+        totalScore?: (number|Long|null);
+
+        /** PinballRun balls */
+        balls?: (proto.IPinballBall[]|null);
+
+        /** PinballRun rewardChoices */
+        rewardChoices?: (proto.PinballRewardType[]|null);
+
+        /** PinballRun obstacles */
+        obstacles?: (proto.PinballObstacleType[]|null);
+
+        /** PinballRun placements */
+        placements?: (proto.IPinballPlacement[]|null);
+
+        /** PinballRun seed */
+        seed?: (number|null);
+    }
+
+    /** Represents a PinballRun. */
+    class PinballRun implements IPinballRun {
+
+        /**
+         * Constructs a new PinballRun.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRun);
+
+        /** PinballRun runId. */
+        public runId: (number|Long);
+
+        /** PinballRun version. */
+        public version: number;
+
+        /** PinballRun phase. */
+        public phase: proto.PinballPhase;
+
+        /** PinballRun round. */
+        public round: number;
+
+        /** PinballRun totalRounds. */
+        public totalRounds: number;
+
+        /** PinballRun targetScore. */
+        public targetScore: number;
+
+        /** PinballRun roundSeconds. */
+        public roundSeconds: number;
+
+        /** PinballRun totalScore. */
+        public totalScore: (number|Long);
+
+        /** PinballRun balls. */
+        public balls: proto.IPinballBall[];
+
+        /** PinballRun rewardChoices. */
+        public rewardChoices: proto.PinballRewardType[];
+
+        /** PinballRun obstacles. */
+        public obstacles: proto.PinballObstacleType[];
+
+        /** PinballRun placements. */
+        public placements: proto.IPinballPlacement[];
+
+        /** PinballRun seed. */
+        public seed: number;
+
+        /**
+         * Creates a new PinballRun instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRun instance
+         */
+        public static create(properties?: proto.IPinballRun): proto.PinballRun;
+
+        /**
+         * Encodes the specified PinballRun message. Does not implicitly {@link proto.PinballRun.verify|verify} messages.
+         * @param message PinballRun message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRun, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRun message, length delimited. Does not implicitly {@link proto.PinballRun.verify|verify} messages.
+         * @param message PinballRun message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRun, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRun message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRun
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRun;
+
+        /**
+         * Decodes a PinballRun message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRun
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRun;
+
+        /**
+         * Verifies a PinballRun message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRun message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRun
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRun;
+
+        /**
+         * Creates a plain object from a PinballRun message. Also converts values to other types if specified.
+         * @param message PinballRun
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRun, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRun to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRun
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballRecord. */
+    interface IPinballRecord {
+
+        /** PinballRecord runId */
+        runId?: (number|Long|null);
+
+        /** PinballRecord reason */
+        reason?: (proto.PinballEndReason|null);
+
+        /** PinballRecord round */
+        round?: (number|null);
+
+        /** PinballRecord score */
+        score?: (number|Long|null);
+
+        /** PinballRecord rewardBeans */
+        rewardBeans?: (number|null);
+    }
+
+    /** Represents a PinballRecord. */
+    class PinballRecord implements IPinballRecord {
+
+        /**
+         * Constructs a new PinballRecord.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballRecord);
+
+        /** PinballRecord runId. */
+        public runId: (number|Long);
+
+        /** PinballRecord reason. */
+        public reason: proto.PinballEndReason;
+
+        /** PinballRecord round. */
+        public round: number;
+
+        /** PinballRecord score. */
+        public score: (number|Long);
+
+        /** PinballRecord rewardBeans. */
+        public rewardBeans: number;
+
+        /**
+         * Creates a new PinballRecord instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballRecord instance
+         */
+        public static create(properties?: proto.IPinballRecord): proto.PinballRecord;
+
+        /**
+         * Encodes the specified PinballRecord message. Does not implicitly {@link proto.PinballRecord.verify|verify} messages.
+         * @param message PinballRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballRecord message, length delimited. Does not implicitly {@link proto.PinballRecord.verify|verify} messages.
+         * @param message PinballRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballRecord, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballRecord message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballRecord;
+
+        /**
+         * Decodes a PinballRecord message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballRecord;
+
+        /**
+         * Verifies a PinballRecord message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballRecord message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballRecord
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballRecord;
+
+        /**
+         * Creates a plain object from a PinballRecord message. Also converts values to other types if specified.
+         * @param message PinballRecord
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballRecord, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballRecord to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballRecord
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a PinballProfile. */
+    interface IPinballProfile {
+
+        /** PinballProfile highestScore */
+        highestScore?: (number|Long|null);
+
+        /** PinballProfile totalGames */
+        totalGames?: (number|null);
+
+        /** PinballProfile winGames */
+        winGames?: (number|null);
+
+        /** PinballProfile run */
+        run?: (proto.IPinballRun|null);
+
+        /** PinballProfile records */
+        records?: (proto.IPinballRecord[]|null);
+
+        /** PinballProfile beansPerRound */
+        beansPerRound?: (number|null);
+
+        /** PinballProfile winBonusBeans */
+        winBonusBeans?: (number|null);
+
+        /** PinballProfile dailyBeanLimit */
+        dailyBeanLimit?: (number|null);
+    }
+
+    /** Represents a PinballProfile. */
+    class PinballProfile implements IPinballProfile {
+
+        /**
+         * Constructs a new PinballProfile.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IPinballProfile);
+
+        /** PinballProfile highestScore. */
+        public highestScore: (number|Long);
+
+        /** PinballProfile totalGames. */
+        public totalGames: number;
+
+        /** PinballProfile winGames. */
+        public winGames: number;
+
+        /** PinballProfile run. */
+        public run?: (proto.IPinballRun|null);
+
+        /** PinballProfile records. */
+        public records: proto.IPinballRecord[];
+
+        /** PinballProfile beansPerRound. */
+        public beansPerRound: number;
+
+        /** PinballProfile winBonusBeans. */
+        public winBonusBeans: number;
+
+        /** PinballProfile dailyBeanLimit. */
+        public dailyBeanLimit: number;
+
+        /**
+         * Creates a new PinballProfile instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PinballProfile instance
+         */
+        public static create(properties?: proto.IPinballProfile): proto.PinballProfile;
+
+        /**
+         * Encodes the specified PinballProfile message. Does not implicitly {@link proto.PinballProfile.verify|verify} messages.
+         * @param message PinballProfile message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IPinballProfile, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PinballProfile message, length delimited. Does not implicitly {@link proto.PinballProfile.verify|verify} messages.
+         * @param message PinballProfile message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IPinballProfile, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PinballProfile message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns PinballProfile
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PinballProfile;
+
+        /**
+         * Decodes a PinballProfile message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns PinballProfile
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PinballProfile;
+
+        /**
+         * Verifies a PinballProfile message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PinballProfile message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PinballProfile
+         */
+        public static fromObject(object: { [k: string]: any }): proto.PinballProfile;
+
+        /**
+         * Creates a plain object from a PinballProfile message. Also converts values to other types if specified.
+         * @param message PinballProfile
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.PinballProfile, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PinballProfile to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for PinballProfile
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */

@@ -88,6 +88,10 @@ export function errorCodeText(code: number | null | undefined): string {
       return '棋谱已过期或不可查看'
     case E.GoSituationUnavailable:
       return '形势判断引擎暂不可用'
+    case E.PinballStateConflict:
+      return '弹球对局状态已变化，已同步最新存档'
+    case E.PinballUnavailable:
+      return '正在匹配或其他对局中，暂不能开始弹球'
     case E.ChatEmptyContent:
       return '聊天内容不能为空'
     case E.ChatTooLong:

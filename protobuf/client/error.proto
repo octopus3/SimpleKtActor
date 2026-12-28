@@ -245,4 +245,8 @@ enum ErrorCode {
   GoUndoNoPending = 2317;           // 当前没有可回应的围棋悔棋申请
   GoReplayUnavailable = 2318;       // 围棋棋谱已过期、不存在或当前玩家无权查看
   GoSituationUnavailable = 2319;    // 围棋形势判断引擎暂不可用
+
+  // ==================== 弹球 Roguelike (2400~2499) ====================
+  PinballStateConflict = 2400; // 弹球对局状态已变化，请以最新存档为准
+  PinballUnavailable = 2401;   // 正在匹配或其他对局中，暂不能开始弹球
 }

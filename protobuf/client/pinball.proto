@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+package proto;
+
+option java_package = "game.proto";
+option java_multiple_files = true;
+
+import "error.proto";
+
+// 查询弹球长期资料与未完成对局
+message PinballInfoReq {
+}
+message PinballInfoResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+// 开始新的一局（已有未完成对局时返回原对局）
+message PinballStartReq {
+}
+message PinballStartResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+// 准备阶段保存机关部署
+message PinballDeployReq {
+  int64 runId = 1;                          // 对局 ID
+  int32 version = 2;                        // 客户端持有的存档版本
+  repeated PinballPlacement placements = 3; // 完整部署布局
+}
+message PinballDeployResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+// 提交回合得分
+message PinballRoundSettleReq {
+  int64 runId = 1;   // 对局 ID
+  int32 version = 2; // 客户端持有的存档版本
+  int32 round = 3;   // 结算的回合编号（从 1 开始）
+  int32 score = 4;   // 本回合得分
+}
+message PinballRoundSettleResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+// 选择回合奖励
+message PinballRewardReq {
+  int64 runId = 1;              // 对局 ID
+  int32 version = 2;            // 客户端持有的存档版本
+  PinballRewardType reward = 3; // 选择的奖励（必须在服务端给出的选项中）
+}
+message PinballRewardResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+// 放弃当前对局
+message PinballAbandonReq {
+  int64 runId = 1;   // 对局 ID
+  int32 version = 2; // 客户端持有的存档版本
+}
+message PinballAbandonResp {
+  ErrorCode code = 1;         // 错误码（ErrOk 表示成功）
+  PinballProfile profile = 2; // 玩家弹球资料与存档
+}
+
+//////////下面是一些结构//////////
+
+// 弹球对局阶段
+enum PinballPhase {
+  PinballPhaseNone = 0;   // 无有效阶段
+  PinballPhaseReady = 1;  // 准备或进行当前回合
+  PinballPhaseReward = 2; // 等待选择回合奖励
+}
+
+// 弹球回合奖励类型
+enum PinballRewardType {
+  PinballRewardNone = 0;       // 无奖励
+  PinballRewardExtraBalls = 1; // 增加 2 个普通球
+  PinballRewardSplit = 2;      // 增加 1 个分裂球
+  PinballRewardGiant = 3;      // 增加 1 个巨型球
+  PinballRewardRainbow = 4;    // 增加 1 个彩球
+  PinballRewardMultiplier = 5; // 获得可部署的倍率机关
+  PinballRewardSplitter = 6;   // 获得可部署的分裂机关
+}
+
+// 可部署弹球机关类型
+enum PinballObstacleType {
+  PinballObstacleNone = 0;       // 无机关
+  PinballObstacleBumper = 1;     // 得分碰撞体
+  PinballObstacleMultiplier = 2; // 倍率机关
+  PinballObstacleSplitter = 3;   // 分裂机关
+}
+
+// 弹球对局结束原因
+enum PinballEndReason {
+  PinballEndNone = 0;    // 未结束
+  PinballEndWin = 1;     // 通关
+  PinballEndLose = 2;    // 未达到目标分数
+  PinballEndAbandon = 3; // 主动放弃
+}
+
+// 弹球属性（多个属性可组合，全部为 false 表示普通球）
+message PinballBall {
+  bool split = 1;   // 分裂属性
+  bool giant = 2;   // 巨型属性
+  bool rainbow = 3; // 彩球属性
+}
+
+// 机关部署位置
+message PinballPlacement {
+  int32 slot = 1;                   // 部署槽位编号（从 0 开始）
+  PinballObstacleType obstacle = 2; // 部署的机关类型
+}
+
+// 当前弹球对局存档
+message PinballRun {
+  int64 runId = 1;                               // 对局 ID
+  int32 version = 2;                             // 存档版本（每次变更递增）
+  PinballPhase phase = 3;                        // 当前阶段
+  int32 round = 4;                               // 当前回合编号（从 1 开始）
+  int32 totalRounds = 5;                         // 总回合数
+  int32 targetScore = 6;                         // 当前回合目标分数
+  int32 roundSeconds = 7;                        // 当前回合时长（秒）
+  int64 totalScore = 8;                          // 本局累计分数
+  repeated PinballBall balls = 9;                // 每回合可发射的弹球
+  repeated PinballRewardType rewardChoices = 10; // 服务端生成的待选奖励
+  repeated PinballObstacleType obstacles = 11;   // 本局拥有的可部署机关
+  repeated PinballPlacement placements = 12;     // 当前机关部署
+  int32 seed = 13;                               // 服务端生成的随机种子
+}
+
+// 已结束的弹球对局记录
+message PinballRecord {
+  int64 runId = 1;             // 对局 ID
+  PinballEndReason reason = 2; // 结束原因
+  int32 round = 3;             // 结束时所在回合
+  int64 score = 4;             // 最终累计分数
+  int32 rewardBeans = 5;       // 实际发放的欢乐豆
+}
+
+// 玩家弹球长期资料
+message PinballProfile {
+  int64 highestScore = 1;             // 历史最高累计分数
+  int32 totalGames = 2;               // 已结束的对局数
+  int32 winGames = 3;                 // 通关次数
+  PinballRun run = 4;                 // 未完成的对局（不存在表示没有存档）
+  repeated PinballRecord records = 5; // 最近的对局记录（最新在前）
+  int32 beansPerRound = 6;            // 每通过一回合累计的欢乐豆
+  int32 winBonusBeans = 7;            // 通关额外欢乐豆
+  int32 dailyBeanLimit = 8;           // 每日弹球欢乐豆奖励上限
+}

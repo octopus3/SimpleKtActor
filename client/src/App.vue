@@ -39,6 +39,7 @@ import { useMobaStore } from './stores/mobaStore'
 import { useBallStore } from './stores/ballStore'
 import { useSlgStore } from './stores/slgStore'
 import { useGoStore } from './stores/goStore'
+import { usePinballStore } from './stores/pinballStore'
 import { useMailStore } from './stores/mailStore'
 import { useItemStore } from './stores/itemStore'
 import LoginView from './components/LoginView.vue'
@@ -62,6 +63,7 @@ useMobaStore()
 useBallStore()
 useSlgStore()
 useGoStore()
+usePinballStore()
 useMailStore()
 useItemStore()
 const GameDdz = proto.GameType.GameDdz

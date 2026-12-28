@@ -6,6 +6,7 @@ import game.common.db.model.FishPlayerStats
 import game.common.db.model.GomokuPlayerStats
 import game.common.db.model.MjPlayerStats
 import game.common.db.model.MobaPlayerStats
+import game.common.db.model.PinballPlayerData
 import game.common.db.model.TaskProgress
 import game.common.db.model.activity.PlayerActivityData
 import game.common.db.model.slg.SlgPlayerData
@@ -59,6 +60,7 @@ data class DbPlayer(
     val crossCityObjId: Long = 0L,
     @Contextual val lastMigrateAt: Instant? = null,
     val slgData: SlgPlayerData = SlgPlayerData(),
+    val pinballData: PinballPlayerData = PinballPlayerData(),
 ) : DbDocument<Long> {
 
     /** 当前持有欢乐豆数量（直接读取背包道具 ID=1）。 */

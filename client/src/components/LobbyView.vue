@@ -267,6 +267,28 @@
           </div>
         </article>
 
+        <!-- 卡片：弹球 Roguelike -->
+        <article class="hall-card pinball-card">
+          <div class="card-top">
+            <span class="game-seal">弹</span>
+            <div>
+              <small>单人闯关 · 白盒 Demo</small>
+              <h2>弹球 Roguelike</h2>
+            </div>
+          </div>
+          <p class="card-desc">瞄准发射弹球，触发分裂、传送和爆炸机关，每回合选择强化，挑战 3 个回合。</p>
+          <div class="card-tags">
+            <span>免费入场</span>
+            <span>自动保存进度</span>
+            <span>结算获得欢乐豆</span>
+          </div>
+          <div class="card-actions">
+            <button class="gold-action compact" :disabled="anyMatching" @click="showPinball = true">
+              进入弹球 <small>›</small>
+            </button>
+          </div>
+        </article>
+
         <!-- 卡片 7：王国远征 SLG（仅 1 服开放） -->
         <article v-if="store.player?.sectorId === 1" class="hall-card slg-card">
           <div class="card-top">
@@ -502,6 +524,8 @@
       </div>
     </GameDialog>
 
+    <PinballView v-if="showPinball" @close="showPinball = false" />
+
     <!-- 5v5 英雄峡谷全屏 3D 回放：移出 GameDialog 顶层挂载，彻底避免原生 <dialog> 遮挡 -->
     <MobaReplayPlayer
       v-if="panel === 'history' && moba.replayPlayResp"
@@ -526,6 +550,7 @@ import { useGoStore } from '../stores/goStore'
 import { useMailStore } from '../stores/mailStore'
 import { useItemStore } from '../stores/itemStore'
 import GameDialog from './GameDialog.vue'
+import PinballView from './pinball/PinballView.vue'
 import NoticeDot from './NoticeDot.vue'
 import ChatPanel from './ChatPanel.vue'
 import RankPanel from './RankPanel.vue'
@@ -676,6 +701,7 @@ const notices = computed(() => ({
 }))
 
 const panel = ref<Panel | null>(null)
+const showPinball = ref(false)
 const titles: Record<Panel, string> = {
   chat: '聊天室',
   friend: '好友',

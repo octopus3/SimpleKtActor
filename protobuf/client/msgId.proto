@@ -493,4 +493,18 @@ enum MsgId {
   MsgGoCountingResultPush = 2366;  // 围棋数子回应结果推送
   MsgGoUndoOfferPush = 2368;       // 收到对手围棋悔棋请求推送
   MsgGoUndoResultPush = 2370;      // 围棋悔棋回应结果推送
+
+  // ==================== 弹球 Roguelike (2400~2499) ====================
+  MsgPinballInfoReq = 2401;         // 弹球资料查询请求
+  MsgPinballInfoResp = 2402;        // 弹球资料查询响应
+  MsgPinballStartReq = 2403;        // 弹球开始对局请求
+  MsgPinballStartResp = 2404;       // 弹球开始对局响应
+  MsgPinballDeployReq = 2405;       // 弹球部署机关请求
+  MsgPinballDeployResp = 2406;      // 弹球部署机关响应
+  MsgPinballRoundSettleReq = 2407;  // 弹球回合结算请求
+  MsgPinballRoundSettleResp = 2408; // 弹球回合结算响应
+  MsgPinballRewardReq = 2409;       // 弹球选择奖励请求
+  MsgPinballRewardResp = 2410;      // 弹球选择奖励响应
+  MsgPinballAbandonReq = 2411;      // 弹球放弃对局请求
+  MsgPinballAbandonResp = 2412;     // 弹球放弃对局响应
 }
