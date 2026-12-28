@@ -51,6 +51,7 @@ export const PINBALL_CONFIG = {
   paddleHeight: 14,
   paddleY: 568,
   paddleKick: 560,
+  deflectorLastRound: 5,
   brickCols: 8,
   brickWidth: 50,
   brickHeight: 18,
@@ -76,35 +77,30 @@ export const PINBALL_OBSTACLE_INFO: Record<PinballObstacleKind, { label: string;
   multiplier: { label: '倍', score: 25, desc: '提高弹球得分倍率' },
 }
 
+// 场地自带的特殊机关；得分碰撞体全部由玩家自行摆放
 export const PINBALL_FIXED_OBSTACLES: PinballObstacle[] = [
   { id: 'white-hole', kind: 'whiteHole', x: 240, y: 65, radius: 20, solid: false },
   { id: 'portal-in', kind: 'portal', x: 65, y: 175, radius: 22, solid: false },
   { id: 'splitter', kind: 'splitter', x: 240, y: 180, radius: 23, solid: false },
-  { id: 'bumper-top-left', kind: 'bumper', x: 150, y: 255, radius: 20, solid: true },
-  { id: 'bumper-top-right', kind: 'bumper', x: 330, y: 255, radius: 20, solid: true },
   { id: 'black-hole', kind: 'blackHole', x: 410, y: 350, radius: 17, solid: false },
   { id: 'speed', kind: 'speed', x: 75, y: 365, radius: 23, solid: false },
   { id: 'bomb', kind: 'bomb', x: 240, y: 355, radius: 21, solid: true },
-  { id: 'bumper-bottom-left', kind: 'bumper', x: 145, y: 455, radius: 20, solid: true },
-  { id: 'bumper-bottom-right', kind: 'bumper', x: 335, y: 455, radius: 20, solid: true },
-  { id: 'bumper-middle', kind: 'bumper', x: 240, y: 270, radius: 16, solid: true },
-  { id: 'bumper-lower-left', kind: 'bumper', x: 190, y: 505, radius: 15, solid: true },
-  { id: 'bumper-lower-right', kind: 'bumper', x: 290, y: 505, radius: 15, solid: true },
 ]
 
 export const PINBALL_PORTAL_EXIT = { x: 405, y: 120, radius: 22 }
 
-export const PINBALL_SLOTS = [
-  { x: 335, y: 155 },
-  { x: 65, y: 465 },
-  // 以下槽位通过「新增部署位置」依次解锁
-  { x: 140, y: 110 },
-  { x: 420, y: 245 },
-  { x: 160, y: 350 },
-  { x: 420, y: 455 },
-]
+// 玩家摆放机关的限制（坐标为机关中心），需与服务端 PinballManager 保持一致
+export const PINBALL_PLACE_RULE = {
+  minX: 50,
+  maxX: 430,
+  minY: 50,
+  maxY: 450,
+  radius: 21,
+  // 机关边缘之间的最小间距，保证巨型球也能通过
+  gap: 30,
+} as const
 
-// 底部两侧的斜挡板，把部分弹球反弹回场地
+// 底部两侧的斜挡板，把部分弹球反弹回场地；仅前 deflectorLastRound 关存在
 export const PINBALL_DEFLECTORS = [
   { x1: 0, y1: 500, x2: 108, y2: 532 },
   { x1: 480, y1: 500, x2: 372, y2: 532 },

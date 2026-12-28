@@ -19,7 +19,7 @@ object PinballProtoManager : IService {
      */
     fun toProfile(pinballData: PinballPlayerData): PinballProfile {
         val profileBuilder = PinballProfile.newBuilder()
-            .setHighestScore(pinballData.highestScore)
+            .setHighestScore(pinballData.highestRoundScore)
             .setTotalGames(pinballData.totalGames)
             .setWinGames(pinballData.winGames)
             .setBeansPerRound(PinballManager.BEANS_PER_ROUND)
@@ -37,7 +37,7 @@ object PinballProtoManager : IService {
                     .setTargetScore(PinballManager.targetScore(runData.round))
                     .setSlotCount(runData.slotCount)
                     .setMaxSlotCount(PinballManager.MAX_SLOT_COUNT)
-                    .setTotalScore(runData.totalScore)
+                    .setBestRoundScore(runData.bestRoundScore)
                     .addAllBalls(
                         runData.balls.map {
                             PinballBall.newBuilder()
@@ -50,10 +50,12 @@ object PinballProtoManager : IService {
                     .addAllRewardChoices(runData.rewardChoices.mapNotNull { PinballRewardType.forNumber(it) })
                     .addAllObstacles(runData.obstacles.mapNotNull { PinballObstacleType.forNumber(it) })
                     .addAllPlacements(
-                        runData.placements.map {
+                        // 旧存档的槽位部署没有坐标，不再下发
+                        runData.placements.filter { PinballManager.isInPlaceArea(it) }.map {
                             PinballPlacement.newBuilder()
-                                .setSlot(it.slot)
                                 .setObstacleValue(it.obstacle)
+                                .setX(it.x)
+                                .setY(it.y)
                                 .build()
                         },
                     )

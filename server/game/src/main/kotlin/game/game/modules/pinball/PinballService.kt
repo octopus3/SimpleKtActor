@@ -80,7 +80,7 @@ object PinballService : IService {
     }
 
     /*
-     功能：处理弹球新增部署槽位请求。
+     功能：处理弹球新增可部署机关请求。
      */
     suspend fun handlePinballAddSlot(player: Player, request: PinballAddSlotReq) {
         saveAndReply(player, pinballManager.handlePinballAddSlot(player, request)) { code ->

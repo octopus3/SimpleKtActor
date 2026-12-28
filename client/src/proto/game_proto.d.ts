@@ -49473,11 +49473,14 @@ export namespace proto {
     /** Properties of a PinballPlacement. */
     interface IPinballPlacement {
 
-        /** PinballPlacement slot */
-        slot?: (number|null);
-
         /** PinballPlacement obstacle */
         obstacle?: (proto.PinballObstacleType|null);
+
+        /** PinballPlacement x */
+        x?: (number|null);
+
+        /** PinballPlacement y */
+        y?: (number|null);
     }
 
     /** Represents a PinballPlacement. */
@@ -49489,11 +49492,14 @@ export namespace proto {
          */
         constructor(properties?: proto.IPinballPlacement);
 
-        /** PinballPlacement slot. */
-        public slot: number;
-
         /** PinballPlacement obstacle. */
         public obstacle: proto.PinballObstacleType;
+
+        /** PinballPlacement x. */
+        public x: number;
+
+        /** PinballPlacement y. */
+        public y: number;
 
         /**
          * Creates a new PinballPlacement instance using the specified properties.
@@ -49594,8 +49600,8 @@ export namespace proto {
         /** PinballRun targetScore */
         targetScore?: (number|null);
 
-        /** PinballRun totalScore */
-        totalScore?: (number|Long|null);
+        /** PinballRun bestRoundScore */
+        bestRoundScore?: (number|Long|null);
 
         /** PinballRun balls */
         balls?: (proto.IPinballBall[]|null);
@@ -49646,8 +49652,8 @@ export namespace proto {
         /** PinballRun targetScore. */
         public targetScore: number;
 
-        /** PinballRun totalScore. */
-        public totalScore: (number|Long);
+        /** PinballRun bestRoundScore. */
+        public bestRoundScore: (number|Long);
 
         /** PinballRun balls. */
         public balls: proto.IPinballBall[];

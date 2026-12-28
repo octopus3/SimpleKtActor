@@ -33,7 +33,15 @@ object PinballManager : IService {
     const val BEANS_PER_ROUND = 10
     const val WIN_BONUS_BEANS = 20
     const val DAILY_BEAN_LIMIT = 200
-    const val MAX_SLOT_COUNT = 6
+    const val MAX_SLOT_COUNT = 14
+
+    // 以下摆放限制需与客户端 pinballConfig.ts 的 PINBALL_PLACE_RULE 保持一致
+    private const val PLACE_MIN_X = 50
+    private const val PLACE_MAX_X = 430
+    private const val PLACE_MIN_Y = 50
+    private const val PLACE_MAX_Y = 450
+    private const val PLACE_MIN_DISTANCE = 72
+    private const val INITIAL_BUMPER_COUNT = 8
     private const val MAX_ROUND_SCORE = 1_000_000_000
     private const val MAX_RECORD_COUNT = 5
     private const val REWARD_CHOICE_COUNT = 3
@@ -65,8 +73,8 @@ object PinballManager : IService {
                 PinballBallData(giant = true),
                 PinballBallData(rainbow = true),
             ),
-            obstacles = listOf(bumper),
-            placements = listOf(PinballPlacementData(slot = 0, obstacle = bumper)),
+            obstacles = List(INITIAL_BUMPER_COUNT) { bumper },
+            slotCount = INITIAL_BUMPER_COUNT,
             seed = Random.nextInt(1, Int.MAX_VALUE),
             startedAt = GameClock.now(),
         )
@@ -75,7 +83,7 @@ object PinballManager : IService {
     }
 
     /*
-     功能：校验槽位与本局拥有的机关数量，保存准备阶段的机关部署。
+     功能：校验摆放区域、机关间距与本局拥有的机关数量，保存准备阶段的机关部署。
      */
     fun handlePinballDeploy(player: Player, request: PinballDeployReq): ErrorCode {
         val pinballData = player.dbPlayer.pinballData
@@ -84,10 +92,11 @@ object PinballManager : IService {
             return ErrorCode.PinballStateConflict
         }
         val placementList = request.placementsList.map {
-            PinballPlacementData(slot = it.slot, obstacle = it.obstacleValue)
+            PinballPlacementData(obstacle = it.obstacleValue, x = it.x, y = it.y)
         }
-        if (placementList.any { it.slot !in 0 until runData.slotCount } ||
-            placementList.map { it.slot }.toSet().size != placementList.size
+        if (placementList.size > runData.slotCount ||
+            placementList.any { !isInPlaceArea(it) } ||
+            hasCrowdedPlacement(placementList)
         ) {
             return ErrorCode.ErrInvalidParam
         }
@@ -105,7 +114,7 @@ object PinballManager : IService {
     }
 
     /*
-     功能：准备阶段新增一个部署槽位，并在新槽位放置玩家选择的机关；后续可在此处接入广告奖励校验。
+     功能：准备阶段增加一个可部署数量并发放玩家选择的机关，由玩家自行摆放；后续可在此处接入广告奖励校验。
      */
     fun handlePinballAddSlot(player: Player, request: PinballAddSlotReq): ErrorCode {
         val pinballData = player.dbPlayer.pinballData
@@ -121,15 +130,13 @@ object PinballManager : IService {
         if (request.obstacleValue !in allowedObstacleSet || runData.slotCount >= MAX_SLOT_COUNT) {
             return ErrorCode.ErrInvalidParam
         }
-        val newSlot = runData.slotCount
         updateData(
             player,
             pinballData.copy(
                 run = runData.copy(
                     version = runData.version + 1,
-                    slotCount = newSlot + 1,
+                    slotCount = runData.slotCount + 1,
                     obstacles = runData.obstacles + request.obstacleValue,
-                    placements = runData.placements + PinballPlacementData(slot = newSlot, obstacle = request.obstacleValue),
                 ),
             ),
         )
@@ -150,7 +157,7 @@ object PinballManager : IService {
         }
         val scoredRun = runData.copy(
             version = runData.version + 1,
-            totalScore = runData.totalScore + request.score,
+            bestRoundScore = maxOf(runData.bestRoundScore, request.score.toLong()),
         )
         if (request.score < targetScore(runData.round)) {
             // 已通关 10 关后无尽关卡失败，仍按通关结算
@@ -262,6 +269,26 @@ object PinballManager : IService {
         return score.toInt().coerceAtMost(MAX_ROUND_SCORE)
     }
 
+    /*
+     功能：判断机关中心是否位于允许摆放的区域内，底部挡板与坑洞附近不允许摆放。
+     */
+    fun isInPlaceArea(placement: PinballPlacementData): Boolean {
+        return placement.x in PLACE_MIN_X..PLACE_MAX_X && placement.y in PLACE_MIN_Y..PLACE_MAX_Y
+    }
+
+    private fun hasCrowdedPlacement(placementList: List<PinballPlacementData>): Boolean {
+        for (firstIndex in placementList.indices) {
+            for (secondIndex in firstIndex + 1 until placementList.size) {
+                val deltaX = placementList[firstIndex].x - placementList[secondIndex].x
+                val deltaY = placementList[firstIndex].y - placementList[secondIndex].y
+                if (deltaX * deltaX + deltaY * deltaY < PLACE_MIN_DISTANCE * PLACE_MIN_DISTANCE) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     private fun findRun(pinballData: PinballPlayerData, runId: Long, version: Int): PinballRunData? {
         val runData = pinballData.run ?: return null
         if (runData.runId != runId || runData.version != version) {
@@ -270,16 +297,12 @@ object PinballManager : IService {
         return runData
     }
 
-    // 获得机关时优先放入空槽位，没有空槽位则留在本局库存中
+    // 奖励机关进入库存并同步增加可部署数量，达到上限后只能与场上机关替换
     private fun addObstacle(runData: PinballRunData, obstacle: Int): PinballRunData {
-        val usedSlotSet = runData.placements.map { it.slot }.toSet()
-        val emptySlot = (0 until runData.slotCount).firstOrNull { it !in usedSlotSet }
-        val placementList = if (emptySlot == null) {
-            runData.placements
-        } else {
-            runData.placements + PinballPlacementData(slot = emptySlot, obstacle = obstacle)
-        }
-        return runData.copy(obstacles = runData.obstacles + obstacle, placements = placementList)
+        return runData.copy(
+            obstacles = runData.obstacles + obstacle,
+            slotCount = (runData.slotCount + 1).coerceAtMost(MAX_SLOT_COUNT),
+        )
     }
 
     // 清除当前存档、更新长期统计并一次性发放欢乐豆，后续重复结算会因存档不存在而被拒绝
@@ -310,7 +333,7 @@ object PinballManager : IService {
             runId = runData.runId,
             reason = reason.number,
             round = runData.round,
-            score = runData.totalScore,
+            score = runData.bestRoundScore,
             rewardBeans = rewardBeans,
             startedAt = runData.startedAt,
             finishedAt = GameClock.now(),
@@ -318,7 +341,7 @@ object PinballManager : IService {
         updateData(
             player,
             pinballData.copy(
-                highestScore = maxOf(pinballData.highestScore, runData.totalScore),
+                highestRoundScore = maxOf(pinballData.highestRoundScore, runData.bestRoundScore),
                 totalGames = pinballData.totalGames + 1,
                 winGames = pinballData.winGames + winIncrement,
                 run = null,

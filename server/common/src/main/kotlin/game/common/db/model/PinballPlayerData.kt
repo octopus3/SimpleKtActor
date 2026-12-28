@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PinballPlayerData(
     val lastRunId: Long = 0L,
-    val highestScore: Long = 0L,
+    val highestRoundScore: Long = 0L,
     val totalGames: Int = 0,
     val winGames: Int = 0,
     val run: PinballRunData? = null,

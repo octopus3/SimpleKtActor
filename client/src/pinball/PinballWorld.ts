@@ -7,8 +7,8 @@ import {
   PINBALL_FIXED_OBSTACLES,
   PINBALL_OBSTACLE_COLORS,
   PINBALL_OBSTACLE_INFO,
+  PINBALL_PLACE_RULE as placeRule,
   PINBALL_PORTAL_EXIT,
-  PINBALL_SLOTS,
   pinballBallKey,
   pinballComboMultiplier,
   pinballStageKind,
@@ -63,8 +63,9 @@ export interface PinballParticle {
 }
 
 export interface PinballPlacementState {
-  slot: number
   obstacle: number
+  x: number
+  y: number
 }
 
 export interface PinballBrick {
@@ -190,71 +191,90 @@ export function buildPinballBricks(round: number, wave: number, seed: number): P
   return buildBrickGridFallback(round, wave)
 }
 
+// 传送出口不参与碰撞，但摆放和生成地形时都要避开
+const PORTAL_EXIT_BLOCKER: PinballObstacle = { ...PINBALL_PORTAL_EXIT, id: 'portal-exit', kind: 'portal', solid: false }
+
 function overlapsObstacle(obstacles: PinballObstacle[], x: number, y: number, radius: number): boolean {
   return obstacles.some((obstacle) => Math.hypot(obstacle.x - x, obstacle.y - y) < obstacle.radius + radius + 10)
 }
 
-function overlapsSlots(x: number, y: number, radius: number, slotCount: number): boolean {
-  return PINBALL_SLOTS.slice(0, slotCount).some((slot) => Math.hypot(slot.x - x, slot.y - y) < radius + 36)
-}
-
-export function buildPinballObstacles(placements: PinballPlacementState[], seed = 1, round = 1, slotCount = PINBALL_SLOTS.length): PinballObstacle[] {
+/** 生成场地自带机关：同一种子与关卡结果固定，不包含玩家摆放的机关。 */
+export function buildPinballTerrain(seed: number, round: number): PinballObstacle[] {
   const nextRandom = createLayoutRandom(seed + round * 53)
   const obstacles: PinballObstacle[] = []
   for (const obstacle of PINBALL_FIXED_OBSTACLES) {
     let placedX = obstacle.x
     let placedY = obstacle.y
     for (let attempt = 0; attempt < 10; attempt++) {
-      const jitterX = (nextRandom() - 0.5) * 34
-      const jitterY = (nextRandom() - 0.5) * 26
-      const candidateX = Math.max(36, Math.min(config.width - 36, obstacle.x + jitterX))
-      const candidateY = Math.max(48, Math.min(500, obstacle.y + jitterY))
-      if (!overlapsObstacle(obstacles, candidateX, candidateY, obstacle.radius)
-        && !overlapsSlots(candidateX, candidateY, obstacle.radius, slotCount)
-      ) {
+      const candidateX = Math.max(45, Math.min(config.width - 45, obstacle.x + (nextRandom() - 0.5) * 60))
+      const candidateY = Math.max(48, Math.min(430, obstacle.y + (nextRandom() - 0.5) * 40))
+      if (!overlapsObstacle([...obstacles, PORTAL_EXIT_BLOCKER], candidateX, candidateY, obstacle.radius)) {
         placedX = candidateX
         placedY = candidateY
         break
       }
     }
-    obstacles.push({
-      ...obstacle,
-      x: placedX,
-      y: placedY,
-    })
+    obstacles.push({ ...obstacle, x: placedX, y: placedY })
   }
-  const extraCount = round >= 7 ? 3 : round >= 4 ? 2 : 1
+  const extraCount = round >= 6 ? 2 : 1
   for (let index = 0; index < extraCount; index++) {
+    const kind = nextRandom() > 0.5 ? 'speed' : 'multiplier'
     for (let attempt = 0; attempt < 12; attempt++) {
       const x = 70 + nextRandom() * 340
-      const y = 130 + nextRandom() * 320
-      if (!overlapsObstacle(obstacles, x, y, 16) && !overlapsSlots(x, y, 16, slotCount)) {
-        obstacles.push({
-          id: `random-bumper-${round}-${index}`,
-          kind: 'bumper',
-          x,
-          y,
-          radius: 14 + Math.floor(nextRandom() * 5),
-          solid: true,
-        })
+      const y = 130 + nextRandom() * 300
+      if (!overlapsObstacle([...obstacles, PORTAL_EXIT_BLOCKER], x, y, 20)) {
+        obstacles.push({ id: `random-${kind}-${round}-${index}`, kind, x, y, radius: 20, solid: false })
         break
       }
     }
   }
-  for (const placement of placements) {
-    const slot = PINBALL_SLOTS[placement.slot]
+  return obstacles
+}
+
+/** 校验机关摆放位置，可以摆放时返回空字符串，否则返回原因。 */
+export function checkPinballPlacement(
+  x: number,
+  y: number,
+  others: PinballPlacementState[],
+  terrain: PinballObstacle[],
+): string {
+  if (y > placeRule.maxY) {
+    return '坑洞附近不能摆放'
+  }
+  if (x < placeRule.minX || x > placeRule.maxX || y < placeRule.minY) {
+    return '离场地边缘太近'
+  }
+  const isTooClose = (target: { x: number; y: number }, radius: number): boolean =>
+    Math.hypot(target.x - x, target.y - y) < radius + placeRule.radius + placeRule.gap
+  if (others.some((other) => isTooClose(other, placeRule.radius))
+    || [...terrain, PORTAL_EXIT_BLOCKER].some((obstacle) => isTooClose(obstacle, obstacle.radius))
+  ) {
+    return '离其他机关太近'
+  }
+  return ''
+}
+
+/** 上一关保留的机关可能与本关地形冲突，冲突的机关不生效，等待玩家重新摆放。 */
+export function isPlacementBlocked(placement: PinballPlacementState, terrain: PinballObstacle[]): boolean {
+  return checkPinballPlacement(placement.x, placement.y, [], terrain) !== ''
+}
+
+export function buildPinballObstacles(placements: PinballPlacementState[], seed: number, round: number): PinballObstacle[] {
+  const terrain = buildPinballTerrain(seed, round)
+  const obstacles = [...terrain]
+  placements.forEach((placement, index) => {
     const kind = PINBALL_DEPLOYABLE[placement.obstacle]
-    if (slot && kind) {
+    if (kind && !isPlacementBlocked(placement, terrain)) {
       obstacles.push({
-        id: `slot-${placement.slot}`,
+        id: `placed-${index}`,
         kind,
-        x: slot.x,
-        y: slot.y,
-        radius: 21,
+        x: placement.x,
+        y: placement.y,
+        radius: placeRule.radius,
         solid: kind === 'bumper',
       })
     }
-  }
+  })
   return obstacles
 }
 
@@ -284,6 +304,9 @@ export function buildBrickTerrain(seed: number, round: number): PinballObstacle[
 }
 
 export function buildPinballDeflectors(seed: number, round: number): PinballDeflector[] {
+  if (round > config.deflectorLastRound) {
+    return []
+  }
   const nextRandom = createLayoutRandom(seed + round * 29)
   return PINBALL_DEFLECTORS.map((segment, index) => {
     const innerShift = (nextRandom() - 0.5) * 28

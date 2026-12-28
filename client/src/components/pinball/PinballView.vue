@@ -56,6 +56,9 @@
           :height="PINBALL_CONFIG.height"
           @pointermove="onPointerMove"
           @pointerdown="onPointerDown"
+          @pointerup="onPointerUp"
+          @pointerleave="onPointerLeave"
+          @pointercancel="resetPlacing"
         ></canvas>
         <div class="field-desc">移动鼠标即可左右移动底部挡板，用挡板接住小球并弹回去。每关地形和砖块布局都会变化。开启自动续射后，当前类型用完会自动切到下一种并继续发射。分数每达到目标的一半会获得额外弹球。每个球可被底部护盾救回 {{ PINBALL_CONFIG.rescueCount }} 次。</div>
       </section>
@@ -70,7 +73,7 @@
           <div class="panel-section">
             <h3 class="section-title">我的记录</h3>
             <div class="section-stats">
-              <span>最高分 {{ profile.highestScore }}</span>
+              <span>单关最高分 {{ profile.highestScore }}</span>
               <span>已结束 {{ profile.totalGames }} 局</span>
               <span>通关 {{ profile.winGames }} 局</span>
             </div>
@@ -80,7 +83,7 @@
             <h3 class="section-title">{{ showResult && latestRecord ? '本局结束' : '开始游戏' }}</h3>
             <div v-if="showResult && latestRecord" class="section-result">
               <strong>{{ endReasonText(latestRecord.reason) }}</strong>
-              <span>累计 {{ latestRecord.score }} 分，获得 {{ latestRecord.rewardBeans }} 欢乐豆</span>
+              <span>单关最高 {{ latestRecord.score }} 分，获得 {{ latestRecord.rewardBeans }} 欢乐豆</span>
             </div>
             <div class="section-desc">
               共 {{ campaignRoundCount }} 关，其中第 3、6、8、10 关为打砖块，其余为弹球机关。通关后进入无尽模式，目标分数按 {{ endlessRatioText }} 倍递增。每回合达到目标分数后可选择一项强化。每通过一回合累计 {{ profile.beansPerRound }} 欢乐豆，
@@ -92,9 +95,9 @@
           <template v-else>
             <div class="panel-section">
               <h3 class="section-title">{{ roundTitle }} · {{ stageLabel }}</h3>
-              <div class="section-desc">本局累计 {{ run.totalScore }} 分</div>
+              <div class="section-desc">每关得分从 0 开始，不会带入下一关。本局单关最高 {{ run.bestRoundScore }} 分</div>
               <div v-if="brickStage" class="section-desc">打砖块关：砖块布局和中场机关每关随机。移动底部挡板接球，击碎砖块即可得分。本关不能部署弹球机关。</div>
-              <div v-else class="section-desc">弹球机关关：本关机关位置和底部斜板会随种子变化。</div>
+              <div v-else class="section-desc">弹球机关关：特殊机关的位置每关变化，得分碰撞体由你自己摆放。{{ hasDeflectors ? '' : '从第 6 关起底部斜板已移除，接球全靠挡板。' }}</div>
 
               <template v-if="pinball.unsettledRound">
                 <div class="section-desc">正在等待服务器确认本回合得分（{{ pinball.unsettledRound.score }}）...</div>
@@ -179,8 +182,8 @@
             </div>
 
             <div v-if="canDeploy" class="panel-section">
-              <h3 class="section-title">部署机关</h3>
-              <div class="section-desc">先选择机关，再点击场地上的虚线槽位。</div>
+              <h3 class="section-title">摆放机关（{{ run.placements.length }} / {{ run.slotCount }}）</h3>
+              <div class="section-desc">选择机关后点击场地摆放，按住已摆放的机关可以拖动。虚影变红表示此处不能摆放：机关之间要留出间距，底部坑洞附近也不能摆放。</div>
               <div class="section-actions">
                 <button
                   v-for="obstacle in ownedObstacles"
@@ -192,14 +195,16 @@
                   {{ obstacleName(obstacle) }}（剩余 {{ remainingObstacleCount(obstacle) }}）
                 </button>
                 <button class="btn" :class="{ 'is-selected': selectedObstacle === 0 }" @click="selectedObstacle = 0">
-                  移除机关
+                  点击移除
+                </button>
+                <button class="btn" :disabled="pinball.pending || run.placements.length === 0" @click="pinball.deploy([])">
+                  全部收回
                 </button>
               </div>
-              <div v-for="(_, index) in availableSlots" :key="index" class="section-slot">
-                <span>槽位 {{ index + 1 }}：{{ slotText(index) }}</span>
-                <button class="btn sm" :disabled="pinball.pending" @click="applySlot(index)">应用到此槽位</button>
+              <div v-if="blockedPlacementCount > 0" class="section-warning">
+                有 {{ blockedPlacementCount }} 个机关与本关地形冲突（场地中的红色机关），不拖到别处则本关不会生效。
               </div>
-              <div class="section-desc">新增部署位置时，会同时获得并放置所选机关。</div>
+              <div class="section-desc">还可以新增机关，选择类型后放入库存：</div>
               <div class="section-actions">
                 <button
                   v-for="obstacle in addableObstacles"
@@ -217,7 +222,7 @@
                 :disabled="pinball.pending || run.slotCount >= run.maxSlotCount"
                 @click="addDeploymentSlot"
               >
-                {{ run.slotCount >= run.maxSlotCount ? '部署位置已达上限' : `新增部署位置（${run.slotCount} / ${run.maxSlotCount}）` }}
+                {{ run.slotCount >= run.maxSlotCount ? '机关数量已达上限' : `新增一个机关（${run.slotCount} / ${run.maxSlotCount}）` }}
               </button>
             </div>
 
@@ -240,7 +245,7 @@
           <div v-if="profile.records.length" class="panel-section">
             <h3 class="section-title">最近对局</h3>
             <div v-for="record in profile.records" :key="record.runId" class="section-desc">
-              {{ endReasonText(record.reason) }} · 第 {{ record.round }} 回合 · {{ record.score }} 分 · +{{ record.rewardBeans }} 豆
+              {{ endReasonText(record.reason) }} · 第 {{ record.round }} 回合 · 单关最高 {{ record.score }} 分 · +{{ record.rewardBeans }} 豆
             </div>
           </div>
         </template>
@@ -255,13 +260,21 @@ import { storeToRefs } from 'pinia'
 import { proto } from '../../proto/game_proto'
 import { useGameStore } from '../../stores/gameStore'
 import { usePinballStore } from '../../stores/pinballStore'
-import { PinballWorld, buildBrickTerrain, buildPinballObstacles } from '../../pinball/PinballWorld'
-import { renderPinball } from '../../pinball/pinballRenderer'
+import {
+  PinballWorld,
+  buildBrickTerrain,
+  buildPinballObstacles,
+  buildPinballTerrain,
+  checkPinballPlacement,
+  isPlacementBlocked,
+  type PinballPlacementState,
+} from '../../pinball/PinballWorld'
+import { renderPinball, type PinballGhost } from '../../pinball/pinballRenderer'
 import {
   PINBALL_CONFIG,
   PINBALL_DEPLOYABLE,
   PINBALL_OBSTACLE_INFO,
-  PINBALL_SLOTS,
+  PINBALL_PLACE_RULE,
   pinballBallKey,
   pinballBallLabel,
   pinballComboMultiplier,
@@ -281,6 +294,10 @@ const playing = ref(false)
 const showResult = ref(false)
 const selectedObstacle = ref(1)
 const newSlotObstacle = ref(1)
+// 正在拖动的已有机关下标，-1 表示没有拖动
+const movingIndex = ref(-1)
+const pointerPoint = ref<{ x: number; y: number } | null>(null)
+let pressPoint: { x: number; y: number } | null = null
 const addableObstacles = [1, 2, 3]
 const hud = reactive({
   score: 0,
@@ -325,7 +342,7 @@ const canReady = computed(() =>
 const brickStage = computed(() => !!run.value && pinballStageKind(run.value.round, run.value.totalRounds) === 'brick')
 const stageLabel = computed(() => pinballStageLabel(brickStage.value ? 'brick' : 'pinball'))
 const canDeploy = computed(() => canReady.value && !brickStage.value)
-const availableSlots = computed(() => PINBALL_SLOTS.slice(0, run.value?.slotCount ?? 2))
+const hasDeflectors = computed(() => (run.value?.round ?? 1) <= PINBALL_CONFIG.deflectorLastRound)
 const targetReached = computed(() => !!run.value && playing.value && hud.score >= run.value.targetScore)
 const roundExhausted = computed(() => playing.value && hud.exhausted)
 const canLaunch = computed(() => {
@@ -492,15 +509,65 @@ function selectBall(key: string): void {
 }
 
 const ownedObstacles = computed(() => [...new Set(run.value?.obstacles ?? [])])
+const layoutSeed = computed(() => (run.value?.seed ?? 1) + (run.value?.round ?? 1))
+const terrain = computed(() => buildPinballTerrain(layoutSeed.value, run.value?.round ?? 1))
 const previewObstacles = computed(() => {
-  const currentRun = run.value
-  const seed = (currentRun?.seed ?? 1) + (currentRun?.round ?? 1)
-  const round = currentRun?.round ?? 1
+  const round = run.value?.round ?? 1
   if (brickStage.value) {
-    return buildBrickTerrain(seed, round)
+    return buildBrickTerrain(layoutSeed.value, round)
   }
-  return buildPinballObstacles(currentRun?.placements ?? [], seed, round)
+  const obstacles = buildPinballObstacles(run.value?.placements ?? [], layoutSeed.value, round)
+  // 拖动中的机关只显示虚影
+  return obstacles.filter((obstacle) => obstacle.id !== `placed-${movingIndex.value}`)
 })
+const blockedPlacementCount = computed(() =>
+  (run.value?.placements ?? []).filter((placement) => isPlacementBlocked(placement, terrain.value)).length,
+)
+
+// 跟随指针的虚影：拖动已有机关，或摆放当前选中的机关
+const followingGhost = computed<PinballGhost | null>(() => {
+  const point = pointerPoint.value
+  const placements = run.value?.placements ?? []
+  if (!canDeploy.value || !point) {
+    return null
+  }
+  const moving = movingIndex.value >= 0 ? placements[movingIndex.value] : undefined
+  if (!moving && (placementIndexAt(point) >= 0 || !canPlaceSelected())) {
+    return null
+  }
+  const kind = PINBALL_DEPLOYABLE[moving?.obstacle ?? selectedObstacle.value]
+  if (!kind) {
+    return null
+  }
+  const others = placements.filter((_, index) => index !== movingIndex.value)
+  return { kind, ...point, reason: checkPinballPlacement(point.x, point.y, others, terrain.value), following: true }
+})
+const ghosts = computed<PinballGhost[]>(() => {
+  const ghostList: PinballGhost[] = []
+  ;(run.value?.placements ?? []).forEach((placement, index) => {
+    const kind = PINBALL_DEPLOYABLE[placement.obstacle]
+    if (kind && index !== movingIndex.value && isPlacementBlocked(placement, terrain.value)) {
+      ghostList.push({ kind, x: placement.x, y: placement.y, reason: '与地形冲突', following: false })
+    }
+  })
+  if (followingGhost.value) {
+    ghostList.push(followingGhost.value)
+  }
+  return ghostList
+})
+
+function placementIndexAt(point: { x: number; y: number }): number {
+  return (run.value?.placements ?? []).findIndex(
+    (placement) => Math.hypot(placement.x - point.x, placement.y - point.y) <= PINBALL_PLACE_RULE.radius + 3,
+  )
+}
+
+function canPlaceSelected(): boolean {
+  const currentRun = run.value
+  return !!currentRun
+    && currentRun.placements.length < currentRun.slotCount
+    && remainingObstacleCount(selectedObstacle.value) > 0
+}
 
 function obstacleName(obstacle: number): string {
   const names: Record<number, string> = { 1: '得分碰撞体', 2: '倍率机关', 3: '分裂机关' }
@@ -514,11 +581,6 @@ function remainingObstacleCount(obstacle: number): number {
   const owned = run.value.obstacles.filter((item) => item === obstacle).length
   const placed = run.value.placements.filter((placement) => placement.obstacle === obstacle).length
   return owned - placed
-}
-
-function slotText(slot: number): string {
-  const placement = run.value?.placements.find((item) => item.slot === slot)
-  return placement ? obstacleName(placement.obstacle) : '空'
 }
 
 function endReasonText(reason: number): string {
@@ -587,6 +649,7 @@ function beginRound(): void {
   if (!currentRun || !canReady.value || pinball.pending) {
     return
   }
+  resetPlacing()
   const initialBallKey = activeBallKey.value
   world = new PinballWorld(
     currentRun.balls,
@@ -622,8 +685,10 @@ function addDeploymentSlot(): void {
   if (!canDeploy.value || !run.value || pinball.pending || run.value.slotCount >= run.value.maxSlotCount) {
     return
   }
-  // 后续对接广告：观看广告完成后，再请求服务端新增部署位置
-  pinball.addSlot(newSlotObstacle.value)
+  // 后续对接广告：观看广告完成后，再请求服务端新增机关
+  if (pinball.addSlot(newSlotObstacle.value)) {
+    selectedObstacle.value = newSlotObstacle.value
+  }
 }
 
 function launch(): void {
@@ -647,26 +712,49 @@ function shake(): void {
   syncHud()
 }
 
-function applySlot(slot: number): void {
-  const currentRun = run.value
-  if (!currentRun || !canDeploy.value || pinball.pending || slot < 0 || slot >= currentRun.slotCount) {
+function resetPlacing(): void {
+  movingIndex.value = -1
+  pointerPoint.value = null
+  pressPoint = null
+}
+
+function savePlacements(placements: PinballPlacementState[]): void {
+  if (!pinball.deploy(placements)) {
+    gameStore.showToast('正在保存上一次摆放，请稍候再试', true)
+  }
+}
+
+// 松开指针时提交：拖动已有机关或摆放新机关
+function commitPlacing(): void {
+  const placements = run.value?.placements ?? []
+  const point = pointerPoint.value
+  const start = pressPoint
+  const index = movingIndex.value
+  const ghost = followingGhost.value
+  pressPoint = null
+  movingIndex.value = -1
+  if (!start || !point || !canDeploy.value) {
     return
   }
-  const placements = currentRun.placements.filter((placement) => placement.slot !== slot).map((placement) => ({ ...placement }))
-  const obstacle = selectedObstacle.value
-  if (obstacle !== 0) {
-    if (!PINBALL_DEPLOYABLE[obstacle]) {
-      return
-    }
-    const owned = currentRun.obstacles.filter((item) => item === obstacle).length
-    const used = placements.filter((placement) => placement.obstacle === obstacle).length
-    if (used >= owned) {
-      gameStore.showToast('没有可用的该类型机关，请先移除其他槽位中的机关', true)
-      return
-    }
-    placements.push({ slot, obstacle })
+  // 原地点按已有机关不视为移动
+  if (index >= 0 && Math.hypot(point.x - start.x, point.y - start.y) < 4) {
+    return
   }
-  pinball.deploy(placements)
+  if (!ghost) {
+    if (index < 0 && selectedObstacle.value !== 0 && placementIndexAt(point) < 0) {
+      gameStore.showToast('该机关已全部摆放，可拖动场上的机关或新增机关', true)
+    }
+    return
+  }
+  if (ghost.reason) {
+    gameStore.showToast(ghost.reason, true)
+    return
+  }
+  if (index >= 0) {
+    savePlacements(placements.map((placement, current) => (current === index ? { ...placement, x: point.x, y: point.y } : placement)))
+  } else {
+    savePlacements([...placements, { obstacle: selectedObstacle.value, x: point.x, y: point.y }])
+  }
 }
 
 function canvasPoint(event: PointerEvent): { x: number; y: number } | null {
@@ -681,11 +769,21 @@ function canvasPoint(event: PointerEvent): { x: number; y: number } | null {
   }
 }
 
+// 部署坐标使用整数，与服务端存档一致
+function updatePlacePoint(point: { x: number; y: number }): void {
+  pointerPoint.value = { x: Math.round(point.x), y: Math.round(point.y) }
+}
+
 function onPointerMove(event: PointerEvent): void {
   const point = canvasPoint(event)
-  if (point && world) {
+  if (!point) {
+    return
+  }
+  if (world) {
     world.movePaddle(point.x)
     world.aimAt(point.x, point.y)
+  } else if (canDeploy.value) {
+    updatePlacePoint(point)
   }
 }
 
@@ -703,11 +801,36 @@ function onPointerDown(event: PointerEvent): void {
     launch()
     return
   }
-  if (canDeploy.value) {
-    const slot = availableSlots.value.findIndex((candidate) => Math.hypot(candidate.x - point.x, candidate.y - point.y) <= 32)
-    if (slot >= 0) {
-      applySlot(slot)
+  if (!canDeploy.value) {
+    return
+  }
+  updatePlacePoint(point)
+  const index = placementIndexAt(point)
+  if (selectedObstacle.value === 0) {
+    if (index >= 0) {
+      savePlacements((run.value?.placements ?? []).filter((_, current) => current !== index))
     }
+    return
+  }
+  pressPoint = pointerPoint.value
+  movingIndex.value = index
+  canvasRef.value?.setPointerCapture(event.pointerId)
+}
+
+function onPointerUp(event: PointerEvent): void {
+  if (!pressPoint) {
+    return
+  }
+  commitPlacing()
+  // 触屏没有悬停，松手后收起虚影
+  if (event.pointerType !== 'mouse') {
+    pointerPoint.value = null
+  }
+}
+
+function onPointerLeave(): void {
+  if (!pressPoint) {
+    pointerPoint.value = null
   }
 }
 
@@ -762,7 +885,7 @@ function frame(now: number): void {
       world?.obstacles ?? previewObstacles.value,
       world,
       canDeploy.value,
-      availableSlots.value.length,
+      ghosts.value,
       brickStage.value ? 'brick' : 'pinball',
       run.value?.round ?? 1,
       (run.value?.seed ?? 1) + (run.value?.round ?? 1),
@@ -958,11 +1081,10 @@ onBeforeUnmount(() => {
     border: 1px solid #64748b;
     border-radius: 6px;
   }
-  .section-slot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .section-warning {
+    color: #fca5a5;
     font-size: 13px;
+    line-height: 1.5;
   }
   .section-legend {
     display: grid;
@@ -1144,11 +1266,10 @@ onBeforeUnmount(() => {
     border: 1px solid #64748b;
     border-radius: 6px;
   }
-  .section-slot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .section-warning {
+    color: #fca5a5;
     font-size: 13px;
+    line-height: 1.5;
   }
   .section-legend {
     display: grid;

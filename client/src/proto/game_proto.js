@@ -272945,8 +272945,9 @@ export const proto = $root.proto = (() => {
          * Properties of a PinballPlacement.
          * @memberof proto
          * @interface IPinballPlacement
-         * @property {number|null} [slot] PinballPlacement slot
          * @property {proto.PinballObstacleType|null} [obstacle] PinballPlacement obstacle
+         * @property {number|null} [x] PinballPlacement x
+         * @property {number|null} [y] PinballPlacement y
          */
 
         /**
@@ -272965,20 +272966,28 @@ export const proto = $root.proto = (() => {
         }
 
         /**
-         * PinballPlacement slot.
-         * @member {number} slot
-         * @memberof proto.PinballPlacement
-         * @instance
-         */
-        PinballPlacement.prototype.slot = 0;
-
-        /**
          * PinballPlacement obstacle.
          * @member {proto.PinballObstacleType} obstacle
          * @memberof proto.PinballPlacement
          * @instance
          */
         PinballPlacement.prototype.obstacle = 0;
+
+        /**
+         * PinballPlacement x.
+         * @member {number} x
+         * @memberof proto.PinballPlacement
+         * @instance
+         */
+        PinballPlacement.prototype.x = 0;
+
+        /**
+         * PinballPlacement y.
+         * @member {number} y
+         * @memberof proto.PinballPlacement
+         * @instance
+         */
+        PinballPlacement.prototype.y = 0;
 
         /**
          * Creates a new PinballPlacement instance using the specified properties.
@@ -273008,10 +273017,12 @@ export const proto = $root.proto = (() => {
                 q = 0;
             if (q > $util.recursionLimit)
                 throw Error("max depth exceeded");
-            if (message.slot != null && Object.hasOwnProperty.call(message, "slot"))
-                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.slot);
             if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
                 writer.uint32(/* id 2, wireType 0 =*/16).int32(message.obstacle);
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                writer.uint32(/* id 3, wireType 0 =*/24).int32(message.x);
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int32(message.y);
             return writer;
         };
 
@@ -273062,12 +273073,16 @@ export const proto = $root.proto = (() => {
                 if (tag === error)
                     break;
                 switch (tag >>> 3) {
-                case 1: {
-                        message.slot = reader.int32();
-                        break;
-                    }
                 case 2: {
                         message.obstacle = reader.int32();
+                        break;
+                    }
+                case 3: {
+                        message.x = reader.int32();
+                        break;
+                    }
+                case 4: {
+                        message.y = reader.int32();
                         break;
                     }
                 default:
@@ -273114,9 +273129,6 @@ export const proto = $root.proto = (() => {
                 long = 0;
             if (long > $util.recursionLimit)
                 return "maximum nesting depth exceeded";
-            if (message.slot != null && Object.hasOwnProperty.call(message, "slot"))
-                if (!$util.isInteger(message.slot))
-                    return "slot: integer expected";
             if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
                 switch (message.obstacle) {
                 default:
@@ -273127,6 +273139,12 @@ export const proto = $root.proto = (() => {
                 case 3:
                     break;
                 }
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                if (!$util.isInteger(message.x))
+                    return "x: integer expected";
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                if (!$util.isInteger(message.y))
+                    return "y: integer expected";
             return null;
         };
 
@@ -273148,8 +273166,6 @@ export const proto = $root.proto = (() => {
             if (long > $util.recursionLimit)
                 throw Error("maximum nesting depth exceeded");
             let message = new $root.proto.PinballPlacement();
-            if (object.slot != null)
-                message.slot = object.slot | 0;
             switch (object.obstacle) {
             default:
                 if (typeof object.obstacle === "number") {
@@ -273174,6 +273190,10 @@ export const proto = $root.proto = (() => {
                 message.obstacle = 3;
                 break;
             }
+            if (object.x != null)
+                message.x = object.x | 0;
+            if (object.y != null)
+                message.y = object.y | 0;
             return message;
         };
 
@@ -273195,13 +273215,16 @@ export const proto = $root.proto = (() => {
                 throw Error("max depth exceeded");
             let object = {};
             if (options.defaults) {
-                object.slot = 0;
                 object.obstacle = options.enums === String ? "PinballObstacleNone" : 0;
+                object.x = 0;
+                object.y = 0;
             }
-            if (message.slot != null && Object.hasOwnProperty.call(message, "slot"))
-                object.slot = message.slot;
             if (message.obstacle != null && Object.hasOwnProperty.call(message, "obstacle"))
                 object.obstacle = options.enums === String ? $root.proto.PinballObstacleType[message.obstacle] === undefined ? message.obstacle : $root.proto.PinballObstacleType[message.obstacle] : message.obstacle;
+            if (message.x != null && Object.hasOwnProperty.call(message, "x"))
+                object.x = message.x;
+            if (message.y != null && Object.hasOwnProperty.call(message, "y"))
+                object.y = message.y;
             return object;
         };
 
@@ -273246,7 +273269,7 @@ export const proto = $root.proto = (() => {
          * @property {number|null} [round] PinballRun round
          * @property {number|null} [totalRounds] PinballRun totalRounds
          * @property {number|null} [targetScore] PinballRun targetScore
-         * @property {number|Long|null} [totalScore] PinballRun totalScore
+         * @property {number|Long|null} [bestRoundScore] PinballRun bestRoundScore
          * @property {Array.<proto.IPinballBall>|null} [balls] PinballRun balls
          * @property {Array.<proto.PinballRewardType>|null} [rewardChoices] PinballRun rewardChoices
          * @property {Array.<proto.PinballObstacleType>|null} [obstacles] PinballRun obstacles
@@ -273324,12 +273347,12 @@ export const proto = $root.proto = (() => {
         PinballRun.prototype.targetScore = 0;
 
         /**
-         * PinballRun totalScore.
-         * @member {number|Long} totalScore
+         * PinballRun bestRoundScore.
+         * @member {number|Long} bestRoundScore
          * @memberof proto.PinballRun
          * @instance
          */
-        PinballRun.prototype.totalScore = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
+        PinballRun.prototype.bestRoundScore = $util.Long ? $util.Long.fromBits(0,0,false) : 0;
 
         /**
          * PinballRun balls.
@@ -273427,8 +273450,8 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 5, wireType 0 =*/40).int32(message.totalRounds);
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 writer.uint32(/* id 6, wireType 0 =*/48).int32(message.targetScore);
-            if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
-                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.totalScore);
+            if (message.bestRoundScore != null && Object.hasOwnProperty.call(message, "bestRoundScore"))
+                writer.uint32(/* id 8, wireType 0 =*/64).int64(message.bestRoundScore);
             if (message.balls != null && message.balls.length)
                 for (let i = 0; i < message.balls.length; ++i)
                     $root.proto.PinballBall.encode(message.balls[i], writer.uint32(/* id 9, wireType 2 =*/74).fork(), q + 1).ldelim();
@@ -273528,7 +273551,7 @@ export const proto = $root.proto = (() => {
                         break;
                     }
                 case 8: {
-                        message.totalScore = reader.int64();
+                        message.bestRoundScore = reader.int64();
                         break;
                     }
                 case 9: {
@@ -273657,9 +273680,9 @@ export const proto = $root.proto = (() => {
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 if (!$util.isInteger(message.targetScore))
                     return "targetScore: integer expected";
-            if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
-                if (!$util.isInteger(message.totalScore) && !(message.totalScore && $util.isInteger(message.totalScore.low) && $util.isInteger(message.totalScore.high)))
-                    return "totalScore: integer|Long expected";
+            if (message.bestRoundScore != null && Object.hasOwnProperty.call(message, "bestRoundScore"))
+                if (!$util.isInteger(message.bestRoundScore) && !(message.bestRoundScore && $util.isInteger(message.bestRoundScore.low) && $util.isInteger(message.bestRoundScore.high)))
+                    return "bestRoundScore: integer|Long expected";
             if (message.balls != null && Object.hasOwnProperty.call(message, "balls")) {
                 if (!Array.isArray(message.balls))
                     return "balls: array expected";
@@ -273776,15 +273799,15 @@ export const proto = $root.proto = (() => {
                 message.totalRounds = object.totalRounds | 0;
             if (object.targetScore != null)
                 message.targetScore = object.targetScore | 0;
-            if (object.totalScore != null)
+            if (object.bestRoundScore != null)
                 if ($util.Long)
-                    message.totalScore = $util.Long.fromValue(object.totalScore, false);
-                else if (typeof object.totalScore === "string")
-                    message.totalScore = parseInt(object.totalScore, 10);
-                else if (typeof object.totalScore === "number")
-                    message.totalScore = object.totalScore;
-                else if (typeof object.totalScore === "object")
-                    message.totalScore = new $util.LongBits(object.totalScore.low >>> 0, object.totalScore.high >>> 0).toNumber();
+                    message.bestRoundScore = $util.Long.fromValue(object.bestRoundScore, false);
+                else if (typeof object.bestRoundScore === "string")
+                    message.bestRoundScore = parseInt(object.bestRoundScore, 10);
+                else if (typeof object.bestRoundScore === "number")
+                    message.bestRoundScore = object.bestRoundScore;
+                else if (typeof object.bestRoundScore === "object")
+                    message.bestRoundScore = new $util.LongBits(object.bestRoundScore.low >>> 0, object.bestRoundScore.high >>> 0).toNumber();
             if (object.balls) {
                 if (!Array.isArray(object.balls))
                     throw TypeError(".proto.PinballRun.balls: array expected");
@@ -273920,9 +273943,9 @@ export const proto = $root.proto = (() => {
                 object.targetScore = 0;
                 if ($util.Long) {
                     let long = new $util.Long(0, 0, false);
-                    object.totalScore = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
+                    object.bestRoundScore = options.longs === String ? long.toString() : options.longs === Number ? long.toNumber() : typeof BigInt !== "undefined" && options.longs === BigInt ? long.toBigInt() : long;
                 } else
-                    object.totalScore = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
+                    object.bestRoundScore = options.longs === String ? "0" : typeof BigInt !== "undefined" && options.longs === BigInt ? BigInt("0") : 0;
                 object.seed = 0;
                 object.slotCount = 0;
                 object.maxSlotCount = 0;
@@ -273944,13 +273967,13 @@ export const proto = $root.proto = (() => {
                 object.totalRounds = message.totalRounds;
             if (message.targetScore != null && Object.hasOwnProperty.call(message, "targetScore"))
                 object.targetScore = message.targetScore;
-            if (message.totalScore != null && Object.hasOwnProperty.call(message, "totalScore"))
+            if (message.bestRoundScore != null && Object.hasOwnProperty.call(message, "bestRoundScore"))
                 if (typeof BigInt !== "undefined" && options.longs === BigInt)
-                    object.totalScore = typeof message.totalScore === "number" ? BigInt(message.totalScore) : $util.Long.fromBits(message.totalScore.low >>> 0, message.totalScore.high >>> 0, false).toBigInt();
-                else if (typeof message.totalScore === "number")
-                    object.totalScore = options.longs === String ? String(message.totalScore) : message.totalScore;
+                    object.bestRoundScore = typeof message.bestRoundScore === "number" ? BigInt(message.bestRoundScore) : $util.Long.fromBits(message.bestRoundScore.low >>> 0, message.bestRoundScore.high >>> 0, false).toBigInt();
+                else if (typeof message.bestRoundScore === "number")
+                    object.bestRoundScore = options.longs === String ? String(message.bestRoundScore) : message.bestRoundScore;
                 else
-                    object.totalScore = options.longs === String ? $util.Long.prototype.toString.call(message.totalScore) : options.longs === Number ? new $util.LongBits(message.totalScore.low >>> 0, message.totalScore.high >>> 0).toNumber() : message.totalScore;
+                    object.bestRoundScore = options.longs === String ? $util.Long.prototype.toString.call(message.bestRoundScore) : options.longs === Number ? new $util.LongBits(message.bestRoundScore.low >>> 0, message.bestRoundScore.high >>> 0).toNumber() : message.bestRoundScore;
             if (message.balls && message.balls.length) {
                 object.balls = [];
                 for (let j = 0; j < message.balls.length; ++j)

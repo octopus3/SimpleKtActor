@@ -14,7 +14,7 @@ export interface PinballRunState {
   targetScore: number
   slotCount: number
   maxSlotCount: number
-  totalScore: number
+  bestRoundScore: number
   balls: { split: boolean; giant: boolean; rainbow: boolean }[]
   rewardChoices: number[]
   obstacles: number[]
@@ -93,7 +93,12 @@ export const usePinballStore = defineStore('pinball', () => {
       return false
     }
     const request = proto.PinballDeployReq.fromObject({ runId: run.runId, version: run.version, placements })
-    return send(proto.MsgId.MsgPinballDeployReq, proto.PinballDeployReq.encode(request).finish())
+    if (!send(proto.MsgId.MsgPinballDeployReq, proto.PinballDeployReq.encode(request).finish())) {
+      return false
+    }
+    // 先显示新布局避免拖动后闪回，服务端回包会带上最终存档覆盖
+    run.placements = placements
+    return true
   }
 
   // 后续接入广告时，在观看广告成功后调用此请求
@@ -155,9 +160,9 @@ export const usePinballStore = defineStore('pinball', () => {
             round: run.round ?? 1,
             totalRounds: run.totalRounds ?? 0,
             targetScore: run.targetScore ?? 0,
-            slotCount: run.slotCount || 2,
-            maxSlotCount: run.maxSlotCount || 2,
-            totalScore: Number(run.totalScore ?? 0),
+            slotCount: run.slotCount ?? 0,
+            maxSlotCount: run.maxSlotCount ?? 0,
+            bestRoundScore: Number(run.bestRoundScore ?? 0),
             balls: (run.balls ?? []).map((ball) => ({
               split: !!ball.split,
               giant: !!ball.giant,
@@ -166,8 +171,9 @@ export const usePinballStore = defineStore('pinball', () => {
             rewardChoices: [...(run.rewardChoices ?? [])],
             obstacles: [...(run.obstacles ?? [])],
             placements: (run.placements ?? []).map((placement) => ({
-              slot: placement.slot ?? 0,
               obstacle: placement.obstacle ?? 0,
+              x: placement.x ?? 0,
+              y: placement.y ?? 0,
             })),
             seed: run.seed ?? 0,
           }

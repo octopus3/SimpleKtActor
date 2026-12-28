@@ -7,7 +7,7 @@ import game.game.modules.player.model.Player
 import game.proto.PinballAddSlotReq
 
 /*
- 功能：接收新增弹球部署槽位请求。
+ 功能：接收新增弹球可部署机关请求。
  */
 class MsgPinballAddSlotHandler : AbsPlayerRequestHandler<Player, PinballAddSlotReq>() {
     private val pinballService: PinballService
