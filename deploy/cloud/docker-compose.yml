@@ -1,5 +1,6 @@
 # 腾讯云 4核8G 单机精简部署：只对公网开放 web(8080) 与 game1(20100)，其余端口仅绑定 127.0.0.1
 # 每个容器标准输出日志按 10MB x 3 轮转，Java 进程限制堆内存，防止撑爆内存与硬盘
+# 云端游戏日志级别为 ERROR，INFO/WARN 不再打印；排障时改回 INFO 并重建对应容器
 
 x-logging: &default-logging
   driver: json-file
@@ -72,7 +73,7 @@ services:
 
   portal:
     <<: *game-server
-    command: java -Xms128m -Xmx256m -DlogFile=portal -Dlog.console.level=INFO -jar ../lib/server.jar --kind=portal --id=1
+    command: java -Xms128m -Xmx256m -DlogFile=portal -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=portal --id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=portal
@@ -81,14 +82,14 @@ services:
 
   center:
     <<: *game-server
-    command: java -Xms256m -Xmx512m -DlogFile=center -Dlog.console.level=INFO -jar ../lib/server.jar --kind=center --id=1
+    command: java -Xms256m -Xmx512m -DlogFile=center -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=center --id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=center
 
   room1:
     <<: *game-server
-    command: java -Xms256m -Xmx512m -DlogFile=room1 -Dlog.console.level=INFO -jar ../lib/server.jar --kind=room --id=1
+    command: java -Xms256m -Xmx512m -DlogFile=room1 -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=room --id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=room1
@@ -100,7 +101,7 @@ services:
 
   game1:
     <<: *game-server
-    command: java -Xms256m -Xmx512m -DlogFile=game1 -Dlog.console.level=INFO -jar ../lib/server.jar --kind=game --id=1
+    command: java -Xms256m -Xmx512m -DlogFile=game1 -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=game --id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=game1
@@ -110,7 +111,7 @@ services:
   # 王国远征 SLG：单机只部署 1 服大地图，不开跨服 KvK 战场，仅容器内网互通
   slg1:
     <<: *game-server
-    command: java -Xms256m -Xmx512m -DlogFile=slg1 -Dlog.console.level=INFO -jar ../lib/server.jar --kind=slg --id=1 --map-id=1
+    command: java -Xms256m -Xmx512m -DlogFile=slg1 -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=slg --id=1 --map-id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=slg1
@@ -118,7 +119,7 @@ services:
 
   insight:
     <<: *game-server
-    command: java -Xms128m -Xmx256m -DlogFile=insight -Dlog.console.level=INFO -jar ../lib/server.jar --kind=insight --id=1
+    command: java -Xms128m -Xmx256m -DlogFile=insight -Dlog.console.level=ERROR -jar ../lib/server.jar --kind=insight --id=1
     environment:
       - TZ=${CONTAINER_TIMEZONE}
       - RPC_CONFIG_PRIVATE_IP=insight
