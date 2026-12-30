@@ -1,0 +1,61 @@
+import { STELLAR_MATERIAL_COLOR, STELLAR_PLANET_COLOR } from './stellarConfig'
+import type { StellarWorld } from './StellarWorld'
+
+export function renderStellar(
+  context: CanvasRenderingContext2D,
+  world: StellarWorld,
+  width: number,
+  height: number,
+): void {
+  context.fillStyle = '#050814'
+  context.fillRect(0, 0, width, height)
+  context.save()
+  context.translate(width / 2 - world.star.x, height / 2 - world.star.y)
+
+  context.fillStyle = '#9db8e8'
+  for (let index = 0; index < 180; index++) {
+    const x = ((index * 137.5 + world.star.x * 0.02) % 2200) - 1100
+    const y = ((index * 89.3 + world.star.y * 0.02) % 1600) - 800
+    context.globalAlpha = 0.25 + (index % 5) * 0.08
+    context.fillRect(world.star.x + x, world.star.y + y, index % 4 === 0 ? 2 : 1, index % 4 === 0 ? 2 : 1)
+  }
+  context.globalAlpha = 1
+
+  for (const body of world.bodies) {
+    if (!body.bound || body.trail.length < 2) {
+      continue
+    }
+    context.strokeStyle = body.kind === 'planet' ? 'rgba(147, 197, 253, 0.35)' : 'rgba(148, 163, 184, 0.22)'
+    context.lineWidth = 1
+    context.beginPath()
+    context.moveTo(body.trail[0].x, body.trail[0].y)
+    for (const point of body.trail) {
+      context.lineTo(point.x, point.y)
+    }
+    context.stroke()
+  }
+
+  for (const body of world.bodies) {
+    const color = body.kind === 'planet'
+      ? (STELLAR_PLANET_COLOR[body.planetType] ?? '#9a8c83')
+      : STELLAR_MATERIAL_COLOR[body.material]
+    context.fillStyle = color
+    context.beginPath()
+    context.arc(body.x, body.y, body.radius, 0, Math.PI * 2)
+    context.fill()
+  }
+
+  const glow = context.createRadialGradient(world.star.x, world.star.y, world.star.radius * 0.2, world.star.x, world.star.y, world.star.radius * 2.6)
+  glow.addColorStop(0, 'rgba(255, 236, 179, 0.95)')
+  glow.addColorStop(0.45, 'rgba(251, 191, 36, 0.55)')
+  glow.addColorStop(1, 'rgba(251, 146, 60, 0)')
+  context.fillStyle = glow
+  context.beginPath()
+  context.arc(world.star.x, world.star.y, world.star.radius * 2.6, 0, Math.PI * 2)
+  context.fill()
+  context.fillStyle = '#ffe7a3'
+  context.beginPath()
+  context.arc(world.star.x, world.star.y, world.star.radius, 0, Math.PI * 2)
+  context.fill()
+  context.restore()
+}

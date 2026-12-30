@@ -289,6 +289,28 @@
           </div>
         </article>
 
+        <!-- 卡片：恒星 STELLAR -->
+        <article class="hall-card stellar-card">
+          <div class="card-top">
+            <span class="game-seal stellar">恒</span>
+            <div>
+              <small>单人沙盒 · 引力与轨道</small>
+              <h2>恒星 STELLAR</h2>
+            </div>
+          </div>
+          <p class="card-desc">扮演一颗恒星，吸收物质或把陨石留在轨道上。移动时，已经绕转的天体会跟着恒星一起走。</p>
+          <div class="card-tags">
+            <span>免费进入</span>
+            <span>保留 / 吸收</span>
+            <span>本地试玩</span>
+          </div>
+          <div class="card-actions">
+            <button class="gold-action compact" :disabled="anyMatching" @click="showStellar = true">
+              进入恒星 <small>›</small>
+            </button>
+          </div>
+        </article>
+
         <!-- 卡片 7：王国远征 SLG（仅 1 服开放） -->
         <article v-if="store.player?.sectorId === 1" class="hall-card slg-card">
           <div class="card-top">
@@ -525,6 +547,7 @@
     </GameDialog>
 
     <PinballView v-if="showPinball" @close="showPinball = false" />
+    <StellarView v-if="showStellar" @close="showStellar = false" />
 
     <!-- 5v5 英雄峡谷全屏 3D 回放：移出 GameDialog 顶层挂载，彻底避免原生 <dialog> 遮挡 -->
     <MobaReplayPlayer
@@ -551,6 +574,7 @@ import { useMailStore } from '../stores/mailStore'
 import { useItemStore } from '../stores/itemStore'
 import GameDialog from './GameDialog.vue'
 import PinballView from './pinball/PinballView.vue'
+import StellarView from './stellar/StellarView.vue'
 import NoticeDot from './NoticeDot.vue'
 import ChatPanel from './ChatPanel.vue'
 import RankPanel from './RankPanel.vue'
@@ -702,6 +726,7 @@ const notices = computed(() => ({
 
 const panel = ref<Panel | null>(null)
 const showPinball = ref(false)
+const showStellar = ref(false)
 const titles: Record<Panel, string> = {
   chat: '聊天室',
   friend: '好友',
@@ -839,6 +864,11 @@ h1 { margin:8px 0 0; color:#fff2d5; font:600 clamp(34px,4.4vw,56px)/1.12 var(--d
 .moba-card { background:linear-gradient(160deg, rgba(35,28,70,0.92), rgba(12,18,36,0.96)); border-color:rgba(167,139,250,0.68); }
 .ball-card { background:linear-gradient(160deg, rgba(12,48,74,0.92), rgba(14,22,48,0.96)); border-color:rgba(34,211,238,0.68); }
 .go-card { background:linear-gradient(160deg, rgba(58,42,20,0.92), rgba(24,18,12,0.95)); border-color:rgba(234,179,8,0.6); }
+.stellar-card {
+  background: linear-gradient(160deg, rgba(28, 36, 72, 0.94), rgba(8, 12, 28, 0.96));
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.game-seal.stellar { background: radial-gradient(at 25% 15%, #f59e0b, #7c2d12); border-color: #fde68a; }
 .pinball-card {
   background-color: #080f24;
   background-image: linear-gradient(90deg, #080f24f2 5%, #080f24db 45%, #080f246b 100%),
