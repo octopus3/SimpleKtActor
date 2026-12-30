@@ -1,4 +1,4 @@
-import { STELLAR_MATERIAL_COLOR, STELLAR_PLANET_COLOR } from './stellarConfig'
+import { STELLAR_MATERIAL_COLOR, STELLAR_PLANET_COLOR, stellarOrbitControl } from './stellarConfig'
 import type { StellarWorld } from './StellarWorld'
 
 export function renderStellar(
@@ -24,6 +24,33 @@ export function renderStellar(
   context.translate(width / 2, height / 2)
   context.scale(viewScale, viewScale)
   context.translate(-world.star.x, -world.star.y)
+
+  for (const body of world.bodies) {
+    if (!body.bound || body.orbitRadius <= 0) {
+      continue
+    }
+    if (body.hostKind === 'star') {
+      const control = stellarOrbitControl(body.orbitRadius, world.star.radius)
+      const alpha = (body.kind === 'planet' ? 0.22 : 0.12) + control * 0.22
+      context.strokeStyle = body.kind === 'planet'
+        ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`
+        : `rgba(148, 163, 184, ${alpha.toFixed(3)})`
+      context.lineWidth = (0.8 + control * 0.6) / viewScale
+      context.beginPath()
+      context.arc(world.star.x, world.star.y, body.orbitRadius, 0, Math.PI * 2)
+      context.stroke()
+    } else if (body.hostKind === 'planet') {
+      const hostPlanet = world.bodies.find((item) => item.id === body.hostId)
+      if (!hostPlanet) {
+        continue
+      }
+      context.strokeStyle = 'rgba(196, 181, 253, 0.42)'
+      context.lineWidth = 1 / viewScale
+      context.beginPath()
+      context.arc(hostPlanet.x, hostPlanet.y, body.orbitRadius, 0, Math.PI * 2)
+      context.stroke()
+    }
+  }
 
   for (const body of world.bodies) {
     if (!body.bound || body.trail.length < 2) {
@@ -110,6 +137,16 @@ export function renderStellar(
         2 / viewScale,
       )
     }
+  }
+  context.globalAlpha = 1
+
+  for (const floatText of world.floatTexts) {
+    const progress = Math.min(1, floatText.age / floatText.life)
+    context.globalAlpha = 1 - progress
+    context.fillStyle = floatText.color
+    context.font = `${Math.max(12, 16 / viewScale)}px sans-serif`
+    context.textAlign = 'center'
+    context.fillText(floatText.text, floatText.x, floatText.y)
   }
   context.globalAlpha = 1
   context.restore()

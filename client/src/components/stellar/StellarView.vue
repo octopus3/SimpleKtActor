@@ -3,21 +3,77 @@
     <header class="stellar-view-header">
       <h2 class="header-title">恒星 STELLAR</h2>
       <div class="header-actions">
-        <button class="btn" @click="restart">重新开始</button>
-        <button class="btn" @click="emit('close')">返回大厅</button>
+        <button class="header-restart-btn" type="button" @click="restart">重新开始</button>
+        <button class="header-close-btn" type="button" @click="emit('close')">返回大厅</button>
       </div>
     </header>
 
     <div class="stellar-view-content">
-      <canvas
-        ref="canvasRef"
-        class="content-canvas"
-        @pointermove="onPointerMove"
-        @pointerdown="onPointerDown"
-        @pointerup="onPointerUp"
-        @pointerleave="onPointerUp"
-        @contextmenu.prevent
-      ></canvas>
+      <div class="content-stage">
+        <canvas
+          ref="canvasRef"
+          class="stage-canvas"
+          @pointermove="onPointerMove"
+          @pointerdown="onPointerDown"
+          @pointerup="onPointerUp"
+          @pointerleave="onPointerUp"
+          @contextmenu.prevent
+        ></canvas>
+        <div class="stage-overlay">
+          <div class="overlay-top">
+            <div class="top-stats">
+              <span class="stats-item">质量 {{ hud.mass }}</span>
+              <span class="stats-item">能量 {{ hud.energy }}%</span>
+              <span class="stats-item">行星 {{ hud.planetCount }}</span>
+              <span class="stats-item">卫星 {{ hud.moonCount }}</span>
+              <span class="stats-item">星系财富 {{ hud.systemWealth }}</span>
+            </div>
+            <button
+              class="top-mode-btn"
+              type="button"
+              :class="{ 'is-active': hud.mode === 'preserve' }"
+              @pointerdown.stop
+              @click="toggleMode"
+            >
+              {{ hud.mode === 'preserve' ? '保留轨道' : '直接吸收' }}
+            </button>
+          </div>
+          <div v-if="hud.notice" class="overlay-notice">
+            <div class="notice-text">{{ hud.notice }}</div>
+          </div>
+          <div class="overlay-skills">
+            <div v-if="!hud.skillsUnlocked" class="skills-lock">质量达到 {{ skillUnlockMass }} 后解锁恒星技能</div>
+            <button
+              class="skills-harvest-btn"
+              type="button"
+              :class="{ 'is-disabled': !hud.skillsUnlocked || hud.harvestPulseCooldown > 0 }"
+              :disabled="!hud.skillsUnlocked || hud.harvestPulseCooldown > 0 || hud.ended"
+              @pointerdown.stop
+              @click="useHarvestPulse"
+            >
+              {{ harvestLabel }}
+            </button>
+            <button
+              class="skills-tide-btn"
+              type="button"
+              :class="{ 'is-disabled': !hud.skillsUnlocked || hud.resourceTideCooldown > 0 }"
+              :disabled="!hud.skillsUnlocked || hud.resourceTideCooldown > 0 || hud.ended"
+              @pointerdown.stop
+              @click="useResourceTide"
+            >
+              {{ tideLabel }}
+            </button>
+          </div>
+          <div v-if="hud.ended" class="overlay-end">
+            <div class="end-box">
+              <h3 class="end-title">本局结束</h3>
+              <div class="end-desc">{{ hud.endReason }}</div>
+              <div class="end-desc">存活 {{ hud.elapsed }} 秒，最高质量 {{ hud.peakMass }}，行星 {{ hud.planetCount }}，卫星峰值 {{ hud.peakMoonCount }}。</div>
+              <button class="end-restart-btn" type="button" @pointerdown.stop @click="restart">再来一局</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <aside class="content-panel">
         <div class="panel-section">
           <h3 class="section-title">恒星状态</h3>
@@ -28,29 +84,17 @@
             <span>环绕 {{ hud.boundCount }}</span>
             <span>行星 {{ hud.planetCount }}</span>
             <span>卫星 {{ hud.moonCount }}</span>
+            <span>星系财富 {{ hud.systemWealth }}</span>
             <span>外围星系 {{ hud.npcCount }}</span>
             <span>已吸收 {{ hud.absorbedCount }}</span>
             <span>附近物质 {{ hud.nearbyFreeCount }}</span>
           </div>
         </div>
         <div class="panel-section">
-          <h3 class="section-title">吸积模式</h3>
-          <div class="section-desc">保留模式会捕获飞来的天体，并让它们稳定绕恒星旋转。质量足够的行星还能继续捕获陨石，形成自己的卫星。</div>
-          <button class="btn" :class="{ primary: hud.mode === 'preserve' }" @click="toggleMode">
-            {{ hud.mode === 'preserve' ? '保留轨道' : '直接吸收' }}
-          </button>
-        </div>
-        <div class="panel-section">
-          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。系统外会飞来适量陨石和行星，可吸收补充能量。外围有其他恒星系统，质量更大就能吞噬对方，否则会被吸收；也可以让行星去撞击那些恒星。</div>
-        </div>
-        <div v-if="hud.notice" class="panel-section">
-          <div class="section-desc">{{ hud.notice }}</div>
-        </div>
-        <div v-if="hud.ended" class="panel-section">
-          <h3 class="section-title">本局结束</h3>
-          <div class="section-desc">{{ hud.endReason }}</div>
-          <div class="section-desc">存活 {{ hud.elapsed }} 秒，最高质量 {{ hud.peakMass }}，行星 {{ hud.planetCount }}，卫星峰值 {{ hud.peakMoonCount }}。</div>
-          <button class="btn primary" @click="restart">再来一局</button>
+          <h3 class="section-title">星系规则</h3>
+          <div class="section-desc">只能近距捕获，轨道数量有限。越远的轨道控制力越弱，被撞后可能脱离。行星互撞可以合并，撞上恒星则会被吸收。</div>
+          <div class="section-desc">吸收模式只吃未捕获的自由物质，不会隔空吃掉轨道行星。质量足够后，可在画面上释放急速吸收和资源潮汐。</div>
+          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。外围恒星系统可被吞噬，质量不足则会被对方吸收。</div>
         </div>
       </aside>
     </div>
@@ -58,13 +102,14 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { STELLAR_CONFIG, stellarTargetViewScale } from '../../stellar/stellarConfig'
 import { StellarWorld } from '../../stellar/StellarWorld'
 import { renderStellar } from '../../stellar/stellarRenderer'
 
 const emit = defineEmits<{ close: [] }>()
 const canvasRef = ref<HTMLCanvasElement | null>(null)
+const skillUnlockMass = STELLAR_CONFIG.skillUnlockMass
 const hud = reactive({
   mass: '0',
   energy: '0',
@@ -73,6 +118,7 @@ const hud = reactive({
   planetCount: 0,
   moonCount: 0,
   peakMoonCount: 0,
+  systemWealth: '0',
   notice: '',
   absorbedCount: 0,
   nearbyFreeCount: 0,
@@ -82,6 +128,9 @@ const hud = reactive({
   endReason: '',
   elapsed: '0',
   peakMass: '0',
+  skillsUnlocked: false,
+  harvestPulseCooldown: 0,
+  resourceTideCooldown: 0,
 })
 
 let world = new StellarWorld(Date.now() % 100000)
@@ -89,6 +138,26 @@ let animationId = 0
 let previousTime = 0
 let hudElapsed = 0
 let viewScale = 1
+
+const harvestLabel = computed(() => {
+  if (!hud.skillsUnlocked) {
+    return '急速吸收陨石'
+  }
+  if (hud.harvestPulseCooldown > 0) {
+    return `急速吸收 ${hud.harvestPulseCooldown.toFixed(0)}s`
+  }
+  return '急速吸收陨石'
+})
+
+const tideLabel = computed(() => {
+  if (!hud.skillsUnlocked) {
+    return '外围资源潮汐'
+  }
+  if (hud.resourceTideCooldown > 0) {
+    return `资源潮汐 ${hud.resourceTideCooldown.toFixed(0)}s`
+  }
+  return '外围资源潮汐'
+})
 
 function syncHud(): void {
   hud.mass = world.star.mass.toFixed(1)
@@ -98,6 +167,7 @@ function syncHud(): void {
   hud.planetCount = world.planetCount
   hud.moonCount = world.moonCount
   hud.peakMoonCount = world.peakMoonCount
+  hud.systemWealth = world.systemWealth.toFixed(0)
   hud.notice = world.notice
   hud.absorbedCount = world.absorbedCount
   hud.nearbyFreeCount = world.nearbyFreeCount
@@ -107,6 +177,9 @@ function syncHud(): void {
   hud.endReason = world.endReason
   hud.elapsed = world.elapsed.toFixed(1)
   hud.peakMass = world.peakMass.toFixed(1)
+  hud.skillsUnlocked = world.skillsUnlocked
+  hud.harvestPulseCooldown = world.harvestPulseCooldown
+  hud.resourceTideCooldown = world.resourceTideCooldown
 }
 
 function resizeCanvas(): void {
@@ -149,6 +222,9 @@ function onPointerMove(event: PointerEvent): void {
 }
 
 function onPointerDown(event: PointerEvent): void {
+  if (world.ended) {
+    return
+  }
   aimAt(event)
   if (event.button === 0) {
     world.thrusting = true
@@ -171,6 +247,12 @@ function onKeyDown(event: KeyboardEvent): void {
   if (event.code === 'KeyE') {
     toggleMode()
   }
+  if (event.code === 'KeyQ') {
+    useHarvestPulse()
+  }
+  if (event.code === 'KeyF') {
+    useResourceTide()
+  }
   if (event.code === 'KeyR') {
     restart()
   }
@@ -184,6 +266,16 @@ function onKeyUp(event: KeyboardEvent): void {
 
 function toggleMode(): void {
   world.mode = world.mode === 'absorb' ? 'preserve' : 'absorb'
+  syncHud()
+}
+
+function useHarvestPulse(): void {
+  world.activateHarvestPulse()
+  syncHud()
+}
+
+function useResourceTide(): void {
+  world.activateResourceTide()
   syncHud()
 }
 
@@ -267,6 +359,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     padding: 16px 20px 20px;
     background: #050814;
+    color: #e2e8f0;
   }
   .stellar-view-header {
     display: flex;
@@ -282,6 +375,19 @@ onBeforeUnmount(() => {
     display: flex;
     gap: 8px;
   }
+  .header-restart-btn,
+  .header-close-btn,
+  .top-mode-btn,
+  .skills-harvest-btn,
+  .skills-tide-btn,
+  .end-restart-btn {
+    padding: 8px 14px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
   .stellar-view-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 280px;
@@ -289,13 +395,123 @@ onBeforeUnmount(() => {
     min-height: 0;
     flex: 1;
   }
-  .content-canvas {
+  .content-stage {
+    position: relative;
+    min-height: 0;
+  }
+  .stage-canvas {
     width: 100%;
     height: 100%;
     border: 1px solid #334155;
     border-radius: 12px;
     cursor: crosshair;
     touch-action: none;
+  }
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .overlay-top {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .top-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid #334155;
+    border-radius: 10px;
+  }
+  .stats-item {
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .top-mode-btn {
+    pointer-events: auto;
+  }
+  .top-mode-btn.is-active {
+    border-color: #38bdf8;
+    background: #0c4a6e;
+  }
+  .overlay-notice {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .notice-text {
+    padding: 8px 14px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid #38bdf8;
+    border-radius: 999px;
+    font-size: 14px;
+    color: #e0f2fe;
+  }
+  .overlay-skills {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .skills-lock {
+    padding: 8px 10px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .skills-harvest-btn,
+  .skills-tide-btn {
+    pointer-events: auto;
+  }
+  .skills-harvest-btn.is-disabled,
+  .skills-tide-btn.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .overlay-end {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.55);
+    pointer-events: auto;
+  }
+  .end-box {
+    width: min(420px, calc(100% - 32px));
+    padding: 20px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+  }
+  .end-title {
+    margin: 0 0 10px;
+    font-size: 20px;
+  }
+  .end-desc {
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+  .end-restart-btn {
+    pointer-events: auto;
+    border-color: #38bdf8;
+    background: #0c4a6e;
   }
   .content-panel {
     display: flex;
@@ -336,6 +552,7 @@ onBeforeUnmount(() => {
     flex-direction: column;
     padding: 12px;
     background: #050814;
+    color: #e2e8f0;
   }
   .stellar-view-header {
     display: flex;
@@ -351,6 +568,19 @@ onBeforeUnmount(() => {
     display: flex;
     gap: 6px;
   }
+  .header-restart-btn,
+  .header-close-btn,
+  .top-mode-btn,
+  .skills-harvest-btn,
+  .skills-tide-btn,
+  .end-restart-btn {
+    padding: .08rem .12rem;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #e2e8f0;
+    cursor: pointer;
+  }
   .stellar-view-content {
     display: flex;
     flex-direction: column;
@@ -358,12 +588,122 @@ onBeforeUnmount(() => {
     min-height: 0;
     flex: 1;
   }
-  .content-canvas {
-    width: 100%;
+  .content-stage {
+    position: relative;
     height: 58vh;
+  }
+  .stage-canvas {
+    width: 100%;
+    height: 100%;
     border: 1px solid #334155;
     border-radius: 10px;
     touch-action: none;
+  }
+  .stage-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .overlay-top {
+    position: absolute;
+    top: .1rem;
+    left: .1rem;
+    right: .1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .08rem;
+  }
+  .top-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .06rem;
+    padding: .08rem .1rem;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid #334155;
+    border-radius: 10px;
+  }
+  .stats-item {
+    font-size: .2rem;
+    color: #e2e8f0;
+  }
+  .top-mode-btn {
+    pointer-events: auto;
+  }
+  .top-mode-btn.is-active {
+    border-color: #38bdf8;
+    background: #0c4a6e;
+  }
+  .overlay-notice {
+    position: absolute;
+    top: .72rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .notice-text {
+    padding: .08rem .12rem;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid #38bdf8;
+    border-radius: 999px;
+    font-size: .22rem;
+    color: #e0f2fe;
+  }
+  .overlay-skills {
+    position: absolute;
+    left: .1rem;
+    bottom: .1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .08rem;
+  }
+  .skills-lock {
+    padding: .08rem .1rem;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: .2rem;
+    color: #94a3b8;
+  }
+  .skills-harvest-btn,
+  .skills-tide-btn {
+    pointer-events: auto;
+  }
+  .skills-harvest-btn.is-disabled,
+  .skills-tide-btn.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .overlay-end {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.55);
+    pointer-events: auto;
+  }
+  .end-box {
+    width: min(4.2rem, calc(100% - .32rem));
+    padding: .2rem;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+  }
+  .end-title {
+    margin: 0 0 .1rem;
+    font-size: .32rem;
+  }
+  .end-desc {
+    margin-bottom: .08rem;
+    font-size: .22rem;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+  .end-restart-btn {
+    pointer-events: auto;
+    border-color: #38bdf8;
+    background: #0c4a6e;
   }
   .content-panel {
     display: flex;

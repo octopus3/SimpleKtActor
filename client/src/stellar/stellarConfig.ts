@@ -21,7 +21,11 @@ export const STELLAR_CONFIG = {
   playerBrake: 260,
   maxPlayerSpeed: 300,
   gravityRange: 950,
-  captureRange: 700,
+  captureRange: 400,
+  maxStarBoundCount: 7,
+  minOrbitGap: 34,
+  orbitControlMin: 0.3,
+  orbitKnockSpeed: 38,
   accretionRange: 42,
   surfacePadding: 6,
   starMass: 120,
@@ -42,6 +46,13 @@ export const STELLAR_CONFIG = {
   moonMaxCount: 3,
   moonSettleBlend: 0.1,
   effectLife: 0.72,
+  floatTextLife: 1.35,
+  planetHarvestPadding: 26,
+  skillUnlockMass: 180,
+  harvestPulseCooldown: 12,
+  harvestPulseRange: 560,
+  resourceTideCooldown: 16,
+  resourceTideCount: 10,
   seedPlanetCount: 3,
   nearbyRadius: 1300,
   nearbyFreeTarget: 16,
@@ -186,4 +197,12 @@ export function stellarMoonCircularSpeed(planetMass: number, radius: number): nu
 
 export function stellarPlanetMassCap(starMass: number): number {
   return Math.max(STELLAR_CONFIG.planetMass, starMass * STELLAR_CONFIG.planetMassStarRatio)
+}
+
+/** 捕获控制力随轨道半径衰减：内圈更稳，外圈更容易被撞散。 */
+export function stellarOrbitControl(orbitRadius: number, starRadius: number): number {
+  const inner = starRadius + 100
+  const span = Math.max(1, STELLAR_CONFIG.captureRange - inner)
+  const ratio = Math.min(1, Math.max(0, (orbitRadius - inner) / span))
+  return 1 - ratio * (1 - STELLAR_CONFIG.orbitControlMin)
 }
