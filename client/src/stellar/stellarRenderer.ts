@@ -49,6 +49,23 @@ export function renderStellar(
     context.fill()
   }
 
+  for (const npcStar of world.npcStars) {
+    const glow = context.createRadialGradient(npcStar.x, npcStar.y, npcStar.radius * 0.2, npcStar.x, npcStar.y, npcStar.radius * 2.8)
+    glow.addColorStop(0, npcStar.color)
+    glow.addColorStop(0.4, npcStar.color)
+    glow.addColorStop(1, 'rgba(15, 23, 42, 0)')
+    context.globalAlpha = 0.9
+    context.fillStyle = glow
+    context.beginPath()
+    context.arc(npcStar.x, npcStar.y, npcStar.radius * 2.8, 0, Math.PI * 2)
+    context.fill()
+    context.globalAlpha = 1
+    context.fillStyle = npcStar.color
+    context.beginPath()
+    context.arc(npcStar.x, npcStar.y, npcStar.radius, 0, Math.PI * 2)
+    context.fill()
+  }
+
   const glow = context.createRadialGradient(world.star.x, world.star.y, world.star.radius * 0.2, world.star.x, world.star.y, world.star.radius * 2.6)
   glow.addColorStop(0, 'rgba(255, 236, 179, 0.95)')
   glow.addColorStop(0.45, 'rgba(251, 191, 36, 0.55)')

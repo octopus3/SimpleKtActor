@@ -298,10 +298,10 @@
               <h2>恒星 STELLAR</h2>
             </div>
           </div>
-          <p class="card-desc">扮演一颗恒星，吸收物质或把陨石留在轨道上。移动时，已经绕转的天体会跟着恒星一起走。</p>
+          <p class="card-desc">扮演一颗恒星，带着稳定行星去演化星系。可吸收外围恒星，也能被更大的恒星吞噬。</p>
           <div class="card-tags">
             <span>免费进入</span>
-            <span>保留 / 吸收</span>
+            <span>星系演化</span>
             <span>本地试玩</span>
           </div>
           <div class="card-actions">

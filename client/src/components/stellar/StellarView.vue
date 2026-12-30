@@ -27,19 +27,20 @@
             <span>速度 {{ hud.speed }}</span>
             <span>环绕 {{ hud.boundCount }}</span>
             <span>行星 {{ hud.planetCount }}</span>
+            <span>外围星系 {{ hud.npcCount }}</span>
             <span>已吸收 {{ hud.absorbedCount }}</span>
             <span>附近物质 {{ hud.nearbyFreeCount }}</span>
           </div>
         </div>
         <div class="panel-section">
           <h3 class="section-title">吸积模式</h3>
-          <div class="section-desc">保留模式会把速度合适的天体收成绕恒星的轨道。恒星移动时，这些天体会作为一组一起带走。</div>
+          <div class="section-desc">保留模式会捕获飞来的天体，并让它们稳定绕恒星旋转。移动时，整个星系会一起带走。</div>
           <button class="btn" :class="{ primary: hud.mode === 'preserve' }" @click="toggleMode">
             {{ hud.mode === 'preserve' ? '保留轨道' : '直接吸收' }}
           </button>
         </div>
         <div class="panel-section">
-          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。飞过的区域会继续刷出可吸收的陨石，以及速度合适、可以捕获的较大天体。</div>
+          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。系统外会飞来适量陨石和行星，可吸收补充能量。外围有其他恒星系统，质量更大就能吞噬对方，否则会被吸收；也可以让行星去撞击那些恒星。</div>
         </div>
         <div v-if="hud.ended" class="panel-section">
           <h3 class="section-title">本局结束</h3>
@@ -68,6 +69,7 @@ const hud = reactive({
   planetCount: 0,
   absorbedCount: 0,
   nearbyFreeCount: 0,
+  npcCount: 0,
   mode: 'preserve' as 'absorb' | 'preserve',
   ended: false,
   endReason: '',
@@ -89,6 +91,7 @@ function syncHud(): void {
   hud.planetCount = world.planetCount
   hud.absorbedCount = world.absorbedCount
   hud.nearbyFreeCount = world.nearbyFreeCount
+  hud.npcCount = world.npcStars.length
   hud.mode = world.mode
   hud.ended = world.ended
   hud.endReason = world.endReason

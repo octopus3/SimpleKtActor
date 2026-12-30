@@ -1,5 +1,5 @@
 export type StellarMaterial = 'rock' | 'ice' | 'gas' | 'metal'
-export type StellarBodyKind = 'asteroid' | 'planet'
+export type StellarBodyKind = 'asteroid' | 'planet' | 'star'
 export type StellarAccretionMode = 'absorb' | 'preserve'
 
 export interface StellarComposition {
@@ -20,36 +20,44 @@ export const STELLAR_CONFIG = {
   playerBrake: 260,
   maxPlayerSpeed: 300,
   gravityRange: 950,
-  captureRange: 620,
+  captureRange: 700,
   accretionRange: 42,
   surfacePadding: 6,
   starMass: 120,
   starEnergy: 100,
-  baseDrain: 0.42,
-  massDrain: 0.0018,
-  thrustDrain: 1.2,
+  baseDrain: 0.11,
+  massDrain: 0.00045,
+  thrustDrain: 0.26,
   collapseMass: 720,
   planetMass: 32,
-  boundOrbitSeconds: 4,
-  seedOrbitCount: 16,
-  seedDriftCount: 72,
+  boundOrbitSeconds: 3.2,
+  orbitSettleBlend: 0.018,
+  captureSettleBlend: 0.42,
+  seedPlanetCount: 3,
   nearbyRadius: 1300,
-  nearbyFreeTarget: 78,
-  spawnMinRadius: 240,
-  spawnMaxRadius: 1180,
-  despawnRadius: 2300,
-  maxFreeBodies: 130,
-  refreshInterval: 0.28,
-  planetSpawnInterval: 5.5,
-  nearbyPlanetTarget: 2,
+  nearbyFreeTarget: 16,
+  inboundSpawnMinRadius: 760,
+  inboundSpawnMaxRadius: 1120,
+  inboundSpeedMin: 16,
+  inboundSpeedMax: 32,
+  inboundPlanetChance: 0.16,
+  despawnRadius: 2400,
+  maxFreeBodies: 32,
+  refreshInterval: 0.62,
+  npcSystemCount: 4,
+  npcSpawnMinRadius: 1180,
+  npcSpawnMaxRadius: 1960,
+  npcPlanetMinCount: 2,
+  npcPlanetMaxCount: 4,
+  starAbsorbPadding: 10,
   starScreenMinRadiusRatio: 0.034,
   starScreenMaxRadiusRatio: 0.085,
   glowScreenRadiusRatio: 0.2,
   systemScreenRadiusRatio: 0.47,
   cameraFocusStarMultiple: 8,
-  cameraMinFrameRadius: 210,
-  cameraNearOrbitMultiple: 16,
-  cameraNearOrbitRadius: 280,
+  cameraMinFrameRadius: 240,
+  cameraNearOrbitMultiple: 18,
+  cameraNearOrbitRadius: 380,
   minViewScale: 0.18,
   maxViewScale: 1.15,
   viewScaleLerp: 2.2,
@@ -77,11 +85,14 @@ export function stellarTargetViewScale(starRadius: number, systemRadius: number,
 }
 
 export const STELLAR_MATERIAL_GAIN: Record<StellarMaterial, number> = {
-  rock: 2.2,
-  ice: 5.5,
-  gas: 15,
-  metal: 3.2,
+  rock: 4.5,
+  ice: 8,
+  gas: 16,
+  metal: 6.5,
 }
+
+export const STELLAR_NPC_STAR_MASSES = [78, 168, 246, 910] as const
+export const STELLAR_NPC_STAR_COLOR = ['#fb7185', '#38bdf8', '#c084fc', '#f97316'] as const
 
 export const STELLAR_MATERIAL_COLOR: Record<StellarMaterial, string> = {
   rock: '#9ba5b8',
@@ -101,6 +112,17 @@ export const STELLAR_PLANET_COLOR: Record<string, string> = {
 
 export function stellarStarRadius(mass: number): number {
   return Math.max(13, Math.sqrt(mass) * 1.45)
+}
+
+export function stellarAbsorbEnergy(kind: StellarBodyKind, material: StellarMaterial, mass: number): number {
+  const materialGain = STELLAR_MATERIAL_GAIN[material] ?? 4
+  if (kind === 'planet') {
+    return 10 + mass * 0.22 + materialGain
+  }
+  if (kind === 'star') {
+    return 18 + mass * 0.08
+  }
+  return materialGain + mass * 0.08
 }
 
 export function stellarBodyRadius(mass: number): number {
