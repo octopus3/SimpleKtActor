@@ -1103,18 +1103,14 @@ export class StellarWorld {
   }
 
   private snapCaptureRadius(radius: number): number {
+    const occupiedOrbits = this.bodies
+      .filter((body) => body.bound && body.hostKind === 'star' && body.orbitRadius > 0)
+      .map((body) => body.orbitRadius)
+      .sort((left, right) => left - right)
     let snapped = radius
-    let moved = true
-    while (moved) {
-      moved = false
-      for (const body of this.bodies) {
-        if (!body.bound || body.hostKind !== 'star') {
-          continue
-        }
-        if (Math.abs(snapped - body.orbitRadius) < config.minOrbitGap) {
-          snapped = body.orbitRadius + config.minOrbitGap
-          moved = true
-        }
+    for (const orbitRadius of occupiedOrbits) {
+      if (Math.abs(snapped - orbitRadius) < config.minOrbitGap) {
+        snapped = orbitRadius + config.minOrbitGap
       }
     }
     return snapped
