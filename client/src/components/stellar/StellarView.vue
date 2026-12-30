@@ -92,7 +92,7 @@
         </div>
         <div class="panel-section">
           <h3 class="section-title">星系规则</h3>
-          <div class="section-desc">只能近距捕获，轨道数量有限。越远的轨道控制力越弱，被撞后可能脱离。行星互撞可以合并，撞上恒星则会被吸收。</div>
+          <div class="section-desc">只能近距捕获，轨道数量有限。越远的轨道控制力越弱。捕获、撞散后会进入约 1.8 秒冷却，避免同一天体被反复判定。行星互撞可以合并，撞上恒星则会被吸收。</div>
           <div class="section-desc">吸收模式只吃未捕获的自由物质，不会隔空吃掉轨道行星。质量足够后，可在画面上释放急速吸收和资源潮汐。</div>
           <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。外围恒星系统可被吞噬，质量不足则会被对方吸收。</div>
         </div>

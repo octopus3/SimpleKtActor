@@ -39,6 +39,7 @@ export interface StellarBody {
   orbitRadius: number
   orbitAngle: number
   orbitDir: number
+  interactCooldown: number
   composition: StellarComposition
   planetType: string
   trail: { x: number; y: number }[]
@@ -240,8 +241,12 @@ export class StellarWorld {
   }
 
   private seedIncomingBodies(): void {
-    for (let index = 0; index < 6; index++) {
-      this.spawnInboundBody(index % 5 === 0)
+    for (let index = 0; index < 20; index++) {
+      if (index % 4 !== 3) {
+        this.spawnNearbyAsteroid()
+      } else {
+        this.spawnInboundBody(index % 8 === 0)
+      }
     }
   }
 
@@ -385,6 +390,7 @@ export class StellarWorld {
       orbitRadius: 0,
       orbitAngle: 0,
       orbitDir: 1,
+      interactCooldown: 0,
       composition: stellarComposition(options.material),
       planetType: '',
       trail: [],
@@ -407,6 +413,7 @@ export class StellarWorld {
     this.refreshResources(dt)
     this.updateEnergy(dt)
     this.updateEffects(dt)
+    this.tickInteractCooldowns(dt)
     this.harvestPulseCooldown = Math.max(0, this.harvestPulseCooldown - dt)
     this.resourceTideCooldown = Math.max(0, this.resourceTideCooldown - dt)
     this.peakMass = Math.max(this.peakMass, this.star.mass)
@@ -744,7 +751,7 @@ export class StellarWorld {
       if (ownedBound || npcPlanet) {
         continue
       }
-      if (!body.bound && this.canBind(body)) {
+      if (!body.bound && body.interactCooldown <= 0 && this.canBind(body)) {
         this.bindBody(body)
       } else if (!body.bound) {
         body.orbitTime = 0
@@ -804,6 +811,7 @@ export class StellarWorld {
     this.lockOrbit(body)
     body.x = this.star.x + body.relX
     body.y = this.star.y + body.relY
+    body.interactCooldown = config.interactCooldown
     this.pushEffect('capture', body.x, body.y, '#7dd3fc')
     const captureText = body.mass >= config.planetMass ? '捕获行星' : '捕获环绕天体'
     this.pushNotice(body.mass >= config.planetMass ? '近距捕获了一颗行星' : '近距捕获了一颗环绕天体')
@@ -850,7 +858,42 @@ export class StellarWorld {
     if (this.nearbyFreeCount >= config.nearbyFreeTarget || freeCount >= config.maxFreeBodies) {
       return
     }
-    this.spawnInboundBody(this.random() < config.inboundPlanetChance)
+    const spawnBudget = Math.min(
+      config.refreshBurstCount,
+      config.maxFreeBodies - freeCount,
+      config.nearbyFreeTarget - this.nearbyFreeCount,
+    )
+    for (let index = 0; index < spawnBudget; index++) {
+      if (this.random() < config.nearbyAsteroidChance) {
+        this.spawnNearbyAsteroid()
+      } else {
+        this.spawnInboundBody(this.random() < config.inboundPlanetChance)
+      }
+    }
+  }
+
+  private spawnNearbyAsteroid(): void {
+    const angle = this.random() * Math.PI * 2
+    const closeSpawn = this.random() < config.nearbySpawnCloseChance
+    const spawnMinRadius = closeSpawn ? config.nearbySpawnMinRadius : config.nearbySpawnCloseMaxRadius
+    const spawnMaxRadius = closeSpawn ? config.nearbySpawnCloseMaxRadius : config.nearbySpawnMaxRadius
+    const distance = spawnMinRadius + this.random() * (spawnMaxRadius - spawnMinRadius)
+    const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
+    const mass = 4 + this.random() * 11
+    const tangent = (this.random() < 0.5 ? -1 : 1) * (18 + this.random() * 16)
+    const inward = 7 + this.random() * 9
+    this.bodies.push(this.createBody({
+      kind: 'asteroid',
+      material,
+      mass,
+      x: this.star.x + Math.cos(angle) * distance,
+      y: this.star.y + Math.sin(angle) * distance,
+      vx: this.star.vx + (-Math.sin(angle)) * tangent - Math.cos(angle) * inward,
+      vy: this.star.vy + Math.cos(angle) * tangent - Math.sin(angle) * inward,
+      bound: false,
+      hostKind: 'star',
+      hostId: 0,
+    }))
   }
 
   private spawnInboundBody(asPlanet: boolean): void {
@@ -922,7 +965,7 @@ export class StellarWorld {
 
   private resolveMoonCapture(): void {
     for (const body of this.bodies) {
-      if (body.bound || body.kind === 'planet' || body.kind === 'moon') {
+      if (body.bound || body.kind === 'planet' || body.kind === 'moon' || body.interactCooldown > 0) {
         continue
       }
       const planet = this.findMoonHost(body)
@@ -963,7 +1006,7 @@ export class StellarWorld {
   }
 
   private tryCaptureMoonOnContact(keeper: StellarBody, eaten: StellarBody): boolean {
-    if (keeper.kind !== 'planet' || eaten.kind === 'planet' || eaten.kind === 'moon') {
+    if (keeper.kind !== 'planet' || eaten.kind === 'planet' || eaten.kind === 'moon' || eaten.interactCooldown > 0) {
       return false
     }
     if (keeper.mass < config.moonHostMass || this.moonCountOf(keeper.id) >= config.moonMaxCount) {
@@ -990,6 +1033,7 @@ export class StellarWorld {
     body.x = planet.x + body.relX
     body.y = planet.y + body.relY
     this.lockOrbit(body)
+    body.interactCooldown = config.interactCooldown
     this.pushEffect('moon', body.x, body.y, '#c4b5fd')
     this.pushNotice('行星捕获了一颗卫星')
     this.pushFloatText('捕获卫星', body.x, body.y - body.radius - 8, '#c4b5fd')
@@ -1009,7 +1053,7 @@ export class StellarWorld {
         if (distance > planet.radius + body.radius + config.planetHarvestPadding) {
           continue
         }
-        if (planet.mass >= config.moonHostMass && this.moonCountOf(planet.id) < config.moonMaxCount) {
+        if (body.interactCooldown <= 0 && planet.mass >= config.moonHostMass && this.moonCountOf(planet.id) < config.moonMaxCount) {
           this.bindMoon(body, planet)
           continue
         }
@@ -1062,6 +1106,10 @@ export class StellarWorld {
     }
     const bound = firstOwned ? first : second
     const hitter = firstOwned ? second : first
+    if (bound.interactCooldown > 0 || hitter.interactCooldown > 0) {
+      this.separateBodies(bound, hitter)
+      return true
+    }
     if (!this.shouldKnockOrbit(bound, hitter)) {
       return false
     }
@@ -1093,9 +1141,44 @@ export class StellarWorld {
     this.releaseBody(bound)
     bound.vx += (dx / distance) * push
     bound.vy += (dy / distance) * push
+    bound.interactCooldown = config.interactCooldown
+    hitter.interactCooldown = config.interactCooldown
+    this.separateBodies(bound, hitter)
     this.pushEffect('merge', bound.x, bound.y, '#fb7185')
     this.pushNotice('轨道被撞散，天体脱离了控制')
     this.pushFloatText('轨道被撞散', bound.x, bound.y - bound.radius - 8, '#fb7185')
+  }
+
+  private separateBodies(first: StellarBody, second: StellarBody): void {
+    const dx = first.x - second.x
+    const dy = first.y - second.y
+    const distance = Math.hypot(dx, dy) || 1
+    const overlap = first.radius + second.radius + 4 - distance
+    if (overlap <= 0) {
+      return
+    }
+    const pushX = (dx / distance) * (overlap * 0.5 + 2)
+    const pushY = (dy / distance) * (overlap * 0.5 + 2)
+    first.x += pushX
+    first.y += pushY
+    second.x -= pushX
+    second.y -= pushY
+    if (first.bound) {
+      first.relX = first.x - (this.hostOf(first)?.x ?? this.star.x)
+      first.relY = first.y - (this.hostOf(first)?.y ?? this.star.y)
+    }
+    if (second.bound) {
+      second.relX = second.x - (this.hostOf(second)?.x ?? this.star.x)
+      second.relY = second.y - (this.hostOf(second)?.y ?? this.star.y)
+    }
+  }
+
+  private tickInteractCooldowns(dt: number): void {
+    for (const body of this.bodies) {
+      if (body.interactCooldown > 0) {
+        body.interactCooldown = Math.max(0, body.interactCooldown - dt)
+      }
+    }
   }
 
   private starBoundCount(): number {
@@ -1161,6 +1244,8 @@ export class StellarWorld {
     body.hostKind = 'star'
     body.hostId = 0
     body.orbitTime = 0
+    body.orbitRadius = 0
+    body.interactCooldown = Math.max(body.interactCooldown, config.interactCooldown)
     if (body.kind === 'moon') {
       body.kind = body.mass >= config.planetMass ? 'planet' : 'asteroid'
     }
@@ -1225,6 +1310,9 @@ export class StellarWorld {
       life: config.floatTextLife,
       color,
     })
+    if (this.floatTexts.length > 10) {
+      this.floatTexts.shift()
+    }
   }
 
   private recordMilestones(silent = false): void {
