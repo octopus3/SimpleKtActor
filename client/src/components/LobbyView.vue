@@ -272,7 +272,7 @@
           <div class="card-top">
             <span class="game-seal">弹</span>
             <div>
-              <small>单人闯关 · 白盒 Demo</small>
+              <small>单人闯关 · 无尽挑战</small>
               <h2>弹球 Roguelike</h2>
             </div>
           </div>
@@ -839,6 +839,14 @@ h1 { margin:8px 0 0; color:#fff2d5; font:600 clamp(34px,4.4vw,56px)/1.12 var(--d
 .moba-card { background:linear-gradient(160deg, rgba(35,28,70,0.92), rgba(12,18,36,0.96)); border-color:rgba(167,139,250,0.68); }
 .ball-card { background:linear-gradient(160deg, rgba(12,48,74,0.92), rgba(14,22,48,0.96)); border-color:rgba(34,211,238,0.68); }
 .go-card { background:linear-gradient(160deg, rgba(58,42,20,0.92), rgba(24,18,12,0.95)); border-color:rgba(234,179,8,0.6); }
+.pinball-card {
+  background-color: #080f24;
+  background-image: linear-gradient(90deg, #080f24f2 5%, #080f24db 45%, #080f246b 100%),
+    url('../assets/game/pinball/pinball-lobby-cover.webp');
+  background-position: center right;
+  background-size: cover;
+  border-color: #818cf89c;
+}
 .card-top { display:flex; align-items:center; gap:14px; }
 .game-seal {
   width:50px; height:50px; border-radius:10px; display:grid; place-items:center; flex-shrink:0;

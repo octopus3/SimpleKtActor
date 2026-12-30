@@ -1,7 +1,7 @@
 <template>
   <div class="pinball-view-container">
     <header class="pinball-view-header">
-      <h2 class="header-title">弹球 Roguelike · 白盒 Demo</h2>
+      <h2 class="header-title">弹球 Roguelike</h2>
       <div class="header-actions">
         <button class="btn" :disabled="pinball.pending" @click="refresh">刷新存档</button>
         <button class="btn" @click="closeView">返回大厅</button>
@@ -34,7 +34,7 @@
               :title="ballDescription(group.ball)"
               @click="selectBall(group.key)"
             >
-              <span class="item-icon" :style="{ background: ballColor(group.ball) }"></span>
+              <img class="item-icon" :src="pinballBallSprite(group.ball)" alt="" />
               {{ pinballBallLabel(group.ball) }} ×{{ group.count }}
             </button>
           </div>
@@ -209,7 +209,8 @@
             <h3 class="section-title">机关说明</h3>
             <div class="section-legend">
               <span v-for="(info, kind) in PINBALL_OBSTACLE_INFO" :key="kind" class="legend-item">
-                <b class="legend-mark">{{ info.label }}</b>{{ info.desc }}
+                <img class="item-icon" :src="pinballObstacleSprite(kind, run?.bumperLevel)" :alt="info.label" />
+                {{ info.desc }}
               </span>
             </div>
           </div>
@@ -237,6 +238,7 @@ import {
   buildBrickTerrain,
   buildPinballObstacles,
 } from '../../pinball/PinballWorld'
+import { pinballBallSprite, pinballObstacleSprite } from '../../pinball/pinballArt'
 import { renderPinball } from '../../pinball/pinballRenderer'
 import {
   PINBALL_CONFIG,
@@ -434,19 +436,6 @@ function ballDescription(ball: PinballModifiers): string {
     descriptions.push('初始得分 ×2')
   }
   return descriptions.length ? descriptions.join('，') : '普通弹球，碰撞机关获得分数'
-}
-
-function ballColor(ball: PinballModifiers): string {
-  if (ball.rainbow) {
-    return 'linear-gradient(135deg, #f472b6, #fde047, #4ade80, #60a5fa)'
-  }
-  if (ball.giant) {
-    return '#fdba74'
-  }
-  if (ball.split) {
-    return '#86efac'
-  }
-  return '#bae6fd'
 }
 
 function toggleAutoContinue(): void {
@@ -701,6 +690,7 @@ function frame(now: number): void {
       brickStage.value ? 'brick' : 'pinball',
       run.value?.round ?? 1,
       layoutSeed.value,
+      activeBallGroup.value?.ball,
     )
   }
   animationId = requestAnimationFrame(frame)
@@ -808,16 +798,16 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 5px;
 
+    .item-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
     &.is-selected {
       background: #2563eb;
       outline: 1px solid #93c5fd;
     }
-  }
-  .item-icon {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
   }
   .ball-desc {
     margin-top: 6px;
@@ -932,15 +922,12 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     gap: 6px;
-  }
-  .legend-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
+
+    .item-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
   }
 }
 
@@ -1014,16 +1001,16 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 5px;
 
+    .item-icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+    }
+
     &.is-selected {
       background: #2563eb;
       outline: 1px solid #93c5fd;
     }
-  }
-  .item-icon {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
   }
   .ball-desc {
     margin-top: 6px;
@@ -1139,15 +1126,12 @@ onBeforeUnmount(() => {
     display: flex;
     align-items: center;
     gap: 5px;
-  }
-  .legend-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 19px;
-    height: 19px;
-    flex-shrink: 0;
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
+
+    .item-icon {
+      width: 1.375rem;
+      height: 1.375rem;
+      flex-shrink: 0;
+    }
   }
 }
 </style>

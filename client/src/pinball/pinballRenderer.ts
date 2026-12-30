@@ -1,3 +1,4 @@
+import { PINBALL_BACKGROUNDS, PINBALL_PORTAL_EXIT_SPRITE, pinballBallSprite, pinballObstacleSprite } from './pinballArt'
 import {
   PINBALL_CONFIG as config,
   PINBALL_OBSTACLE_COLORS,
@@ -6,6 +7,7 @@ import {
   pinballBallKey,
   pinballBumperColor,
   pinballComboMultiplier,
+  type PinballModifiers,
   type PinballObstacle,
   type PinballStageKind,
 } from './pinballConfig'
@@ -18,20 +20,52 @@ import {
   type PinballWorld,
 } from './PinballWorld'
 
+const spriteUrl2ImageMap = new Map<string, HTMLImageElement>()
+// 精灵主体占 128px 画布的 120px，绘制时补偿透明留边，使主体匹配物理半径。
+const SPRITE_RADIUS_SCALE = 128 / 120
+
+function loadedImage(imageUrl: string): HTMLImageElement | undefined {
+  let image = spriteUrl2ImageMap.get(imageUrl)
+  if (!image) {
+    image = new Image()
+    image.src = imageUrl
+    spriteUrl2ImageMap.set(imageUrl, image)
+  }
+  return image.complete && image.naturalWidth > 0 ? image : undefined
+}
+
+function drawSprite(context: CanvasRenderingContext2D, imageUrl: string, x: number, y: number, radius: number): boolean {
+  const image = loadedImage(imageUrl)
+  if (!image) {
+    return false
+  }
+  const spriteRadius = radius * SPRITE_RADIUS_SCALE
+  context.drawImage(image, x - spriteRadius, y - spriteRadius, spriteRadius * 2, spriteRadius * 2)
+  return true
+}
+
 function circle(context: CanvasRenderingContext2D, x: number, y: number, radius: number): void {
   context.beginPath()
   context.arc(x, y, Math.max(0, radius), 0, Math.PI * 2)
 }
 
-function label(context: CanvasRenderingContext2D, text: string, x: number, y: number, color = '#f8fafc'): void {
+function label(context: CanvasRenderingContext2D, text: string, x: number, y: number, color = '#f8fafc', outline = false): void {
   context.fillStyle = color
   context.font = 'bold 13px sans-serif'
   context.textAlign = 'center'
   context.textBaseline = 'middle'
+  if (outline) {
+    context.save()
+    context.strokeStyle = '#080612'
+    context.lineWidth = 3
+    context.lineJoin = 'round'
+    context.strokeText(text, x, y)
+    context.restore()
+  }
   context.fillText(text, x, y)
 }
 
-function ballColor(ball: PinballEntity, time: number): string {
+function ballColor(ball: Pick<PinballEntity, 'id' | 'modifiers'>, time: number): string {
   if (ball.modifiers.rainbow) {
     return `hsl(${(time * 180 + ball.id * 40) % 360}, 95%, 68%)`
   }
@@ -56,7 +90,7 @@ function glow(context: CanvasRenderingContext2D, x: number, y: number, radius: n
   context.globalAlpha = previousAlpha
 }
 
-/** 使用程序绘制的几何图形、粒子和光效渲染弹球场地。 */
+/** 绘制关卡贴图、弹球、机关与动态特效，贴图不可用时回退到几何图形。 */
 export function renderPinball(
   context: CanvasRenderingContext2D,
   obstacles: PinballObstacle[],
@@ -64,6 +98,7 @@ export function renderPinball(
   previewStageKind: PinballStageKind = 'pinball',
   previewRound = 1,
   previewSeed = 1,
+  previewBall?: PinballModifiers,
 ): void {
   const time = world?.elapsed ?? 0
   const stageKind = world?.stageKind ?? previewStageKind
@@ -75,33 +110,36 @@ export function renderPinball(
     stageKind === 'pinball' ? buildPinballDeflectors(previewSeed, previewRound) : []
   )
   context.save()
-  context.fillStyle = '#0b1026'
-  context.fillRect(0, 0, config.width, config.height)
   context.beginPath()
   context.rect(0, 0, config.width, config.height)
   context.clip()
+
+  const background = loadedImage(PINBALL_BACKGROUNDS[stageKind])
+  if (background) {
+    context.drawImage(background, 0, 0, config.width, config.height)
+  } else {
+    const gradient = context.createLinearGradient(0, 0, 0, config.height)
+    gradient.addColorStop(0, '#172554')
+    gradient.addColorStop(0.55, '#111936')
+    gradient.addColorStop(1, '#1e1035')
+    context.fillStyle = gradient
+    context.fillRect(0, 0, config.width, config.height)
+
+    // 贴图尚未加载时保留原来的背景星点。
+    context.fillStyle = '#c7d2fe'
+    for (let index = 0; index < 42; index++) {
+      const x = (index * 137.5 + 19) % config.width
+      const y = (index * 83.7 + 31) % (config.height - 40)
+      context.globalAlpha = 0.15 + 0.2 * (0.5 + 0.5 * Math.sin(time * 1.8 + index))
+      context.fillRect(x, y, index % 3 === 0 ? 2 : 1, index % 3 === 0 ? 2 : 1)
+    }
+    context.globalAlpha = 1
+  }
 
   if (world && world.screenShake > 0) {
     const intensity = world.screenShake
     context.translate(Math.sin(time * 91) * intensity, Math.cos(time * 73) * intensity)
   }
-
-  const background = context.createLinearGradient(0, 0, 0, config.height)
-  background.addColorStop(0, '#172554')
-  background.addColorStop(0.55, '#111936')
-  background.addColorStop(1, '#1e1035')
-  context.fillStyle = background
-  context.fillRect(-10, -10, config.width + 20, config.height + 20)
-
-  // 背景星点
-  context.fillStyle = '#c7d2fe'
-  for (let index = 0; index < 42; index++) {
-    const x = (index * 137.5 + 19) % config.width
-    const y = (index * 83.7 + 31) % (config.height - 40)
-    context.globalAlpha = 0.15 + 0.2 * (0.5 + 0.5 * Math.sin(time * 1.8 + index))
-    context.fillRect(x, y, index % 3 === 0 ? 2 : 1, index % 3 === 0 ? 2 : 1)
-  }
-  context.globalAlpha = 1
 
   context.fillStyle = '#080612'
   context.fillRect(0, config.height - 28, config.width, 28)
@@ -163,15 +201,19 @@ export function renderPinball(
   context.strokeRect(paddleLeft, paddleTop, config.paddleWidth, config.paddleHeight)
 
   if (stageKind === 'pinball') {
+    const { x, y, radius } = PINBALL_PORTAL_EXIT
     context.save()
-    context.translate(PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y)
+    context.translate(x, y)
     context.rotate(time * 1.5)
-    context.setLineDash([5, 4])
-    context.strokeStyle = '#c084fc'
-    circle(context, 0, 0, PINBALL_PORTAL_EXIT.radius)
-    context.stroke()
+    const drawn = drawSprite(context, PINBALL_PORTAL_EXIT_SPRITE, 0, 0, radius)
+    if (!drawn) {
+      context.setLineDash([5, 4])
+      context.strokeStyle = '#c084fc'
+      circle(context, 0, 0, radius)
+      context.stroke()
+    }
     context.restore()
-    label(context, '出口', PINBALL_PORTAL_EXIT.x, PINBALL_PORTAL_EXIT.y, '#e9d5ff')
+    label(context, '出口', x, drawn ? y + radius + 8 : y, '#e9d5ff', drawn)
   }
 
   for (const brick of bricks) {
@@ -227,6 +269,13 @@ export function renderPinball(
     const radius = obstacle.radius * (1 + hit * 0.22)
     context.globalAlpha = disabled ? 0.3 : 1
     glow(context, obstacle.x, obstacle.y, radius, color, 0.25 + hit * 0.65)
+    if (drawSprite(context, pinballObstacleSprite(obstacle.kind, obstacle.level), obstacle.x, obstacle.y, radius)) {
+      if (isBumper && (obstacle.level ?? 1) > 1) {
+        label(context, `Lv${obstacle.level}`, obstacle.x, obstacle.y + radius * 0.65, '#f8fafc', true)
+      }
+      context.globalAlpha = 1
+      continue
+    }
     context.strokeStyle = color
     context.lineWidth = 2
 
@@ -280,22 +329,14 @@ export function renderPinball(
     context.lineWidth = 2
   }
 
-  const selectedBall = world?.inventory.find((ball) => pinballBallKey(ball) === world?.selectedBallKey)
-  let launcherColor = '#c7d2fe'
-  if (selectedBall) {
-    if (selectedBall.rainbow) {
-      launcherColor = `hsl(${(time * 180) % 360}, 95%, 68%)`
-    } else if (selectedBall.giant) {
-      launcherColor = '#fdba74'
-    } else if (selectedBall.split) {
-      launcherColor = '#86efac'
-    } else {
-      launcherColor = '#bae6fd'
-    }
+  const selectedBall = world
+    ? world.inventory.find((ball) => pinballBallKey(ball) === world.selectedBallKey)
+    : previewBall
+  if (!drawSprite(context, pinballBallSprite(selectedBall), paddleX, launchY, 11)) {
+    context.fillStyle = selectedBall ? ballColor({ modifiers: selectedBall, id: 0 }, time) : '#c7d2fe'
+    circle(context, paddleX, launchY, 11)
+    context.fill()
   }
-  context.fillStyle = launcherColor
-  circle(context, paddleX, launchY, 11)
-  context.fill()
 
   if (!world) {
     context.restore()
@@ -360,12 +401,15 @@ export function renderPinball(
   for (const ball of world.balls) {
     const color = ballColor(ball, time)
     glow(context, ball.x, ball.y, ball.radius, color, 0.55)
-    context.fillStyle = color
-    context.strokeStyle = '#ffffff'
-    context.lineWidth = 1.5
-    circle(context, ball.x, ball.y, ball.radius)
-    context.fill()
-    context.stroke()
+    const drawn = drawSprite(context, pinballBallSprite(ball.modifiers), ball.x, ball.y, ball.radius)
+    if (!drawn) {
+      context.fillStyle = color
+      context.strokeStyle = '#ffffff'
+      context.lineWidth = 1.5
+      circle(context, ball.x, ball.y, ball.radius)
+      context.fill()
+      context.stroke()
+    }
     if (ball.rescuesLeft > 0) {
       context.strokeStyle = 'rgba(103, 232, 249, 0.55)'
       context.lineWidth = 1
@@ -374,7 +418,7 @@ export function renderPinball(
       context.stroke()
     }
     const mark = ball.modifiers.rainbow ? '彩' : ball.modifiers.split ? '分' : ''
-    if (mark) {
+    if (mark && !drawn) {
       context.fillStyle = '#0f172a'
       context.font = 'bold 10px sans-serif'
       context.textAlign = 'center'
