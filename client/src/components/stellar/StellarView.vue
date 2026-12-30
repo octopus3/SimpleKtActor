@@ -27,6 +27,7 @@
             <span>速度 {{ hud.speed }}</span>
             <span>环绕 {{ hud.boundCount }}</span>
             <span>行星 {{ hud.planetCount }}</span>
+            <span>卫星 {{ hud.moonCount }}</span>
             <span>外围星系 {{ hud.npcCount }}</span>
             <span>已吸收 {{ hud.absorbedCount }}</span>
             <span>附近物质 {{ hud.nearbyFreeCount }}</span>
@@ -34,7 +35,7 @@
         </div>
         <div class="panel-section">
           <h3 class="section-title">吸积模式</h3>
-          <div class="section-desc">保留模式会捕获飞来的天体，并让它们稳定绕恒星旋转。移动时，整个星系会一起带走。</div>
+          <div class="section-desc">保留模式会捕获飞来的天体，并让它们稳定绕恒星旋转。质量足够的行星还能继续捕获陨石，形成自己的卫星。</div>
           <button class="btn" :class="{ primary: hud.mode === 'preserve' }" @click="toggleMode">
             {{ hud.mode === 'preserve' ? '保留轨道' : '直接吸收' }}
           </button>
@@ -42,10 +43,13 @@
         <div class="panel-section">
           <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。系统外会飞来适量陨石和行星，可吸收补充能量。外围有其他恒星系统，质量更大就能吞噬对方，否则会被吸收；也可以让行星去撞击那些恒星。</div>
         </div>
+        <div v-if="hud.notice" class="panel-section">
+          <div class="section-desc">{{ hud.notice }}</div>
+        </div>
         <div v-if="hud.ended" class="panel-section">
           <h3 class="section-title">本局结束</h3>
           <div class="section-desc">{{ hud.endReason }}</div>
-          <div class="section-desc">存活 {{ hud.elapsed }} 秒，最高质量 {{ hud.peakMass }}，行星 {{ hud.planetCount }}。</div>
+          <div class="section-desc">存活 {{ hud.elapsed }} 秒，最高质量 {{ hud.peakMass }}，行星 {{ hud.planetCount }}，卫星峰值 {{ hud.peakMoonCount }}。</div>
           <button class="btn primary" @click="restart">再来一局</button>
         </div>
       </aside>
@@ -67,6 +71,9 @@ const hud = reactive({
   speed: '0',
   boundCount: 0,
   planetCount: 0,
+  moonCount: 0,
+  peakMoonCount: 0,
+  notice: '',
   absorbedCount: 0,
   nearbyFreeCount: 0,
   npcCount: 0,
@@ -89,6 +96,9 @@ function syncHud(): void {
   hud.speed = Math.hypot(world.star.vx, world.star.vy).toFixed(1)
   hud.boundCount = world.boundCount
   hud.planetCount = world.planetCount
+  hud.moonCount = world.moonCount
+  hud.peakMoonCount = world.peakMoonCount
+  hud.notice = world.notice
   hud.absorbedCount = world.absorbedCount
   hud.nearbyFreeCount = world.nearbyFreeCount
   hud.npcCount = world.npcStars.length
@@ -194,7 +204,7 @@ function cameraFocusRadius(): number {
     if (!body.bound) {
       continue
     }
-    const distance = Math.hypot(body.relX, body.relY) + body.radius
+    const distance = Math.hypot(body.x - world.star.x, body.y - world.star.y) + body.radius
     if (distance <= nearLimit) {
       radius = Math.max(radius, distance)
     }

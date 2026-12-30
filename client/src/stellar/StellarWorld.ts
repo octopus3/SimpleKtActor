@@ -7,10 +7,13 @@ import {
   stellarBodyRadius,
   stellarCircularSpeed,
   stellarComposition,
+  stellarMoonCircularSpeed,
+  stellarPlanetMassCap,
   stellarStarRadius,
   type StellarAccretionMode,
   type StellarBodyKind,
   type StellarComposition,
+  type StellarHostKind,
   type StellarMaterial,
 } from './stellarConfig'
 
@@ -29,11 +32,21 @@ export interface StellarBody {
   relVx: number
   relVy: number
   bound: boolean
+  hostKind: StellarHostKind
   hostId: number
   orbitTime: number
   composition: StellarComposition
   planetType: string
   trail: { x: number; y: number }[]
+}
+
+export interface StellarEffect {
+  kind: 'capture' | 'absorb' | 'moon' | 'evolve' | 'merge'
+  x: number
+  y: number
+  age: number
+  life: number
+  color: string
 }
 
 export interface StellarStar {
@@ -73,12 +86,17 @@ export class StellarWorld {
   readonly star: StellarStar
   readonly bodies: StellarBody[] = []
   readonly npcStars: StellarNpcStar[] = []
+  readonly effects: StellarEffect[] = []
   mode: StellarAccretionMode = 'preserve'
   elapsed = 0
   ended = false
   endReason = ''
   absorbedCount = 0
+  notice = ''
+  noticeLife = 0
   peakMass: number
+  peakMoonCount = 0
+  private readonly milestones = new Set<string>()
   targetX = 0
   targetY = 0
   thrusting = false
@@ -106,14 +124,19 @@ export class StellarWorld {
     this.seedPlayerSystem()
     this.seedIncomingBodies()
     this.seedNpcSystems()
+    this.recordMilestones(true)
   }
 
   get planetCount(): number {
-    return this.bodies.filter((body) => body.kind === 'planet' && body.hostId === 0 && body.bound).length
+    return this.bodies.filter((body) => body.kind === 'planet' && body.hostKind === 'star' && body.bound).length
   }
 
   get boundCount(): number {
-    return this.bodies.filter((body) => body.bound && body.hostId === 0).length
+    return this.bodies.filter((body) => body.bound && body.hostKind === 'star').length
+  }
+
+  get moonCount(): number {
+    return this.bodies.filter((body) => body.kind === 'moon' && body.bound && body.hostKind === 'planet').length
   }
 
   get nearbyFreeCount(): number {
@@ -136,7 +159,12 @@ export class StellarWorld {
       const angle = (index / config.seedPlanetCount) * Math.PI * 2 + 0.35
       const radius = 176 + index * 78
       const material = MATERIALS[index % MATERIALS.length]
-      this.spawnBound(this.star, 0, Math.cos(angle) * radius, Math.sin(angle) * radius, 36 + index * 8, material, 1)
+      this.spawnBound(this.star, 'star', 0, Math.cos(angle) * radius, Math.sin(angle) * radius, 36 + index * 8, material, 1)
+    }
+    const hostPlanet = this.bodies.find((body) => body.kind === 'planet' && body.hostKind === 'star')
+    if (hostPlanet) {
+      this.spawnMoon(hostPlanet, hostPlanet.radius + 16, 5.5, 'rock', 1)
+      this.peakMoonCount = this.moonCount
     }
   }
 
@@ -174,6 +202,7 @@ export class StellarWorld {
       const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
       this.spawnBound(
         npcStar,
+        'npc',
         npcStar.id,
         Math.cos(planetAngle) * orbitRadius,
         Math.sin(planetAngle) * orbitRadius,
@@ -184,8 +213,39 @@ export class StellarWorld {
     }
   }
 
+  private spawnMoon(
+    planet: StellarBody,
+    orbitRadius: number,
+    mass: number,
+    material: StellarMaterial,
+    direction: number,
+  ): void {
+    const angle = this.random() * Math.PI * 2
+    const relX = Math.cos(angle) * orbitRadius
+    const relY = Math.sin(angle) * orbitRadius
+    const speed = stellarMoonCircularSpeed(planet.mass, orbitRadius) * direction
+    const moon = this.createBody({
+      kind: 'moon',
+      material,
+      mass,
+      x: planet.x + relX,
+      y: planet.y + relY,
+      vx: planet.vx + (-relY / orbitRadius) * speed,
+      vy: planet.vy + (relX / orbitRadius) * speed,
+      bound: true,
+      hostKind: 'planet',
+      hostId: planet.id,
+    })
+    moon.relX = relX
+    moon.relY = relY
+    moon.relVx = (-relY / orbitRadius) * speed
+    moon.relVy = (relX / orbitRadius) * speed
+    this.bodies.push(moon)
+  }
+
   private spawnBound(
     host: { x: number; y: number; vx: number; vy: number; mass: number },
+    hostKind: StellarHostKind,
     hostId: number,
     relX: number,
     relY: number,
@@ -206,6 +266,7 @@ export class StellarWorld {
       vx: host.vx + relVx,
       vy: host.vy + relVy,
       bound: true,
+      hostKind,
       hostId,
     })
     body.relX = relX
@@ -227,6 +288,7 @@ export class StellarWorld {
     vx: number
     vy: number
     bound: boolean
+    hostKind: StellarHostKind
     hostId: number
   }): StellarBody {
     return {
@@ -244,6 +306,7 @@ export class StellarWorld {
       relVx: options.vx - this.star.vx,
       relVy: options.vy - this.star.vy,
       bound: options.bound,
+      hostKind: options.hostKind,
       hostId: options.hostId,
       orbitTime: 0,
       composition: stellarComposition(options.material),
@@ -260,11 +323,16 @@ export class StellarWorld {
     this.integrateFree(dt)
     this.resolveCollisions()
     this.resolveStarEncounters()
+    this.resolveMoonCapture()
     this.resolveAccretion()
+    this.clampAllPlanets()
     this.syncBoundWorld()
     this.refreshResources(dt)
     this.updateEnergy(dt)
+    this.updateEffects(dt)
     this.peakMass = Math.max(this.peakMass, this.star.mass)
+    this.peakMoonCount = Math.max(this.peakMoonCount, this.moonCount)
+    this.recordMilestones()
     if (this.star.energy <= 0) {
       this.ended = true
       this.endReason = this.star.mass >= config.collapseMass
@@ -318,29 +386,56 @@ export class StellarWorld {
 
   private integrateBound(dt: number): void {
     for (const body of this.bodies) {
-      if (!body.bound) {
+      if (!body.bound || body.hostKind === 'planet') {
         continue
       }
-      const host = this.hostOf(body)
-      if (!host) {
-        body.bound = false
-        body.hostId = 0
-        continue
-      }
-      const acceleration = this.gravityAcceleration(-body.relX, -body.relY, host.mass)
-      body.relVx += acceleration.x * dt
-      body.relVy += acceleration.y * dt
-      body.relX += body.relVx * dt
-      body.relY += body.relVy * dt
-      if (body.hostId === 0) {
-        this.settleBoundOrbit(body, host.mass, config.orbitSettleBlend)
-        this.tryEvolvePlanet(body)
-      }
-      body.orbitTime += dt
-      body.x = host.x + body.relX
-      body.y = host.y + body.relY
-      this.rememberTrail(body)
+      this.integrateBoundBody(body, dt, false)
     }
+    for (const body of this.bodies) {
+      if (!body.bound || body.hostKind !== 'planet') {
+        continue
+      }
+      this.integrateBoundBody(body, dt, true)
+    }
+  }
+
+  private integrateBoundBody(body: StellarBody, dt: number, moonOrbit: boolean): void {
+    const host = this.hostOf(body)
+    if (!host) {
+      this.releaseBody(body)
+      return
+    }
+    const acceleration = moonOrbit
+      ? this.moonAcceleration(-body.relX, -body.relY, host.mass)
+      : this.gravityAcceleration(-body.relX, -body.relY, host.mass)
+    body.relVx += acceleration.x * dt
+    body.relVy += acceleration.y * dt
+    body.relX += body.relVx * dt
+    body.relY += body.relVy * dt
+    if (body.hostKind === 'star') {
+      this.settleBoundOrbit(body, host.mass, config.orbitSettleBlend, false)
+      this.tryEvolvePlanet(body)
+    }
+    if (moonOrbit) {
+      this.settleBoundOrbit(body, host.mass, config.moonSettleBlend, true)
+      const radius = Math.hypot(body.relX, body.relY)
+      const hostBody = this.bodies.find((item) => item.id === body.hostId)
+      if (!hostBody || radius > this.moonCaptureRadius(hostBody) * 1.45) {
+        this.releaseBody(body)
+        return
+      }
+    }
+    body.orbitTime += dt
+    body.x = host.x + body.relX
+    body.y = host.y + body.relY
+    this.rememberTrail(body)
+  }
+
+  private moonAcceleration(dx: number, dy: number, mass: number): { x: number; y: number } {
+    const r2 = dx * dx + dy * dy + config.moonSoftening
+    const distance = Math.sqrt(r2)
+    const force = config.gravityConstant * mass / (r2 * distance)
+    return { x: dx * force, y: dy * force }
   }
 
   private integrateFree(dt: number): void {
@@ -425,8 +520,12 @@ export class StellarWorld {
         }
         const keeper = this.pickCollisionKeeper(first, second)
         const eaten = keeper === first ? second : first
+        if (this.tryCaptureMoonOnContact(keeper, eaten)) {
+          continue
+        }
         this.mergeBodies(keeper, eaten)
         this.bodies.splice(this.bodies.indexOf(eaten), 1)
+        this.releaseMoonsOf(eaten.id)
         right--
       }
     }
@@ -434,7 +533,7 @@ export class StellarWorld {
       const npcStar = this.npcStars[npcIndex]
       for (let bodyIndex = this.bodies.length - 1; bodyIndex >= 0; bodyIndex--) {
         const body = this.bodies[bodyIndex]
-        if (body.hostId === npcStar.id) {
+        if (body.hostKind === 'npc' && body.hostId === npcStar.id) {
           continue
         }
         const distance = Math.hypot(body.x - npcStar.x, body.y - npcStar.y)
@@ -443,7 +542,9 @@ export class StellarWorld {
         }
         npcStar.mass += body.mass
         npcStar.radius = stellarStarRadius(npcStar.mass)
+        this.releaseMoonsOf(body.id)
         this.bodies.splice(bodyIndex, 1)
+        this.pushEffect('absorb', body.x, body.y, '#fb7185')
       }
     }
   }
@@ -455,10 +556,10 @@ export class StellarWorld {
     if (second.kind === 'planet' && first.kind !== 'planet') {
       return second
     }
-    if (first.hostId === 0 && first.bound && !(second.hostId === 0 && second.bound)) {
+    if (first.hostKind === 'star' && first.bound && !(second.hostKind === 'star' && second.bound)) {
       return first
     }
-    if (second.hostId === 0 && second.bound && !(first.hostId === 0 && first.bound)) {
+    if (second.hostKind === 'star' && second.bound && !(first.hostKind === 'star' && first.bound)) {
       return second
     }
     return first.mass >= second.mass ? first : second
@@ -477,8 +578,10 @@ export class StellarWorld {
       keeper.composition[key] = (keeper.composition[key] * keeper.mass + eaten.composition[key] * eaten.mass) / total
     }
     keeper.mass = total
-    keeper.radius = stellarBodyRadius(total)
-    if (keeper.bound && keeper.mass >= config.planetMass) {
+    this.clampPlanetMass(keeper)
+    keeper.radius = stellarBodyRadius(keeper.mass)
+    this.pushEffect('merge', keeper.x, keeper.y, '#fde68a')
+    if (keeper.bound && keeper.kind !== 'moon' && keeper.mass >= config.planetMass) {
       keeper.kind = 'planet'
       const host = this.hostOf(keeper)
       keeper.planetType = classifyStellarPlanet(
@@ -486,8 +589,8 @@ export class StellarWorld {
         keeper.mass,
         Math.hypot(keeper.relX, keeper.relY),
       )
-      if (host && keeper.hostId === 0) {
-        this.settleBoundOrbit(keeper, host.mass, config.captureSettleBlend)
+      if (host && keeper.hostKind === 'star') {
+        this.settleBoundOrbit(keeper, host.mass, config.captureSettleBlend, false)
       }
     }
   }
@@ -518,13 +621,13 @@ export class StellarWorld {
     this.star.radius = stellarStarRadius(this.star.mass)
     this.star.energy = Math.min(100, this.star.energy + stellarAbsorbEnergy('star', 'gas', npcStar.mass))
     this.absorbedCount++
+    this.pushEffect('absorb', npcStar.x, npcStar.y, '#fbbf24')
+    this.pushNotice('吞噬了一颗外围恒星')
     for (const body of this.bodies) {
-      if (body.hostId !== npcStar.id) {
+      if (body.hostKind !== 'npc' || body.hostId !== npcStar.id) {
         continue
       }
-      body.bound = false
-      body.hostId = 0
-      body.orbitTime = 0
+      this.releaseBody(body)
       body.vx = npcStar.vx + body.relVx
       body.vy = npcStar.vy + body.relVy
     }
@@ -536,10 +639,11 @@ export class StellarWorld {
       const distance = Math.hypot(body.x - this.star.x, body.y - this.star.y)
       const touch = this.star.radius + body.radius + config.surfacePadding
       const absorbRange = this.star.radius + body.radius + config.accretionRange
-      const foreignBound = body.bound && body.hostId !== 0
+      const foreignBound = body.bound && body.hostKind !== 'star'
       const shouldAbsorb = distance < touch || (!foreignBound && this.mode === 'absorb' && distance < absorbRange)
       if (shouldAbsorb) {
         this.absorbBody(body)
+        this.releaseMoonsOf(body.id)
         this.bodies.splice(index, 1)
         continue
       }
@@ -548,9 +652,8 @@ export class StellarWorld {
       }
       if (!body.bound && this.canBind(body)) {
         this.bindBody(body)
-      } else if (body.bound && body.hostId === 0 && (distance > config.gravityRange || this.relativeEnergy(body) > 0)) {
-        body.bound = false
-        body.orbitTime = 0
+      } else if (body.bound && body.hostKind === 'star' && (distance > config.gravityRange || this.relativeEnergy(body) > 0)) {
+        this.releaseBody(body)
       } else if (!body.bound) {
         body.orbitTime = 0
       }
@@ -559,6 +662,9 @@ export class StellarWorld {
 
   private canBind(body: StellarBody): boolean {
     if (this.mode !== 'preserve') {
+      return false
+    }
+    if (this.findMoonHost(body)) {
       return false
     }
     const relX = body.x - this.star.x
@@ -582,33 +688,40 @@ export class StellarWorld {
 
   private bindBody(body: StellarBody): void {
     body.bound = true
+    body.hostKind = 'star'
     body.hostId = 0
     body.relX = body.x - this.star.x
     body.relY = body.y - this.star.y
     body.relVx = body.vx - this.star.vx
     body.relVy = body.vy - this.star.vy
     body.orbitTime = 0
-    this.settleBoundOrbit(body, this.star.mass, config.captureSettleBlend)
+    this.settleBoundOrbit(body, this.star.mass, config.captureSettleBlend, false)
+    this.pushEffect('capture', body.x, body.y, '#7dd3fc')
+    this.pushNotice(body.mass >= config.planetMass ? '捕获了一颗行星' : '捕获了一颗环绕天体')
     if (body.mass >= config.planetMass) {
       body.kind = 'planet'
+      this.clampPlanetMass(body)
       body.planetType = classifyStellarPlanet(body.composition, body.mass, Math.hypot(body.relX, body.relY))
     }
   }
 
   private tryEvolvePlanet(body: StellarBody): void {
-    if (body.kind === 'planet' || body.orbitTime < config.boundOrbitSeconds || body.mass < config.planetMass) {
+    if (body.kind === 'planet' || body.kind === 'moon' || body.orbitTime < config.boundOrbitSeconds || body.mass < config.planetMass) {
       return
     }
     body.kind = 'planet'
+    this.clampPlanetMass(body)
     body.planetType = classifyStellarPlanet(body.composition, body.mass, Math.hypot(body.relX, body.relY))
+    this.pushEffect('evolve', body.x, body.y, '#93c5fd')
+    this.pushNotice('一颗环绕天体演化成了行星')
   }
 
-  private settleBoundOrbit(body: StellarBody, hostMass: number, blend: number): void {
+  private settleBoundOrbit(body: StellarBody, hostMass: number, blend: number, moonOrbit: boolean): void {
     const radius = Math.hypot(body.relX, body.relY)
     if (radius < 1) {
       return
     }
-    const circular = stellarCircularSpeed(hostMass, radius)
+    const circular = moonOrbit ? stellarMoonCircularSpeed(hostMass, radius) : stellarCircularSpeed(hostMass, radius)
     const angular = body.relX * body.relVy - body.relY * body.relVx
     const direction = angular >= 0 ? 1 : -1
     const targetVx = (-body.relY / radius) * circular * direction
@@ -628,6 +741,10 @@ export class StellarWorld {
     this.star.radius = stellarStarRadius(this.star.mass)
     this.star.energy = Math.min(100, this.star.energy + stellarAbsorbEnergy(body.kind, body.material, body.mass))
     this.absorbedCount++
+    this.pushEffect('absorb', body.x, body.y, body.kind === 'planet' ? '#fb923c' : '#fde68a')
+    if (body.kind === 'planet' || body.kind === 'moon') {
+      this.pushNotice('吸收了一颗行星，能量回升')
+    }
   }
 
   private refreshResources(dt: number): void {
@@ -662,6 +779,7 @@ export class StellarWorld {
       vx: this.star.vx - dirX * inboundSpeed - dirY * tangent,
       vy: this.star.vy - dirY * inboundSpeed + dirX * tangent,
       bound: false,
+      hostKind: 'star',
       hostId: 0,
     }))
     const spawned = this.bodies[this.bodies.length - 1]
@@ -701,7 +819,7 @@ export class StellarWorld {
   }
 
   private rememberTrail(body: StellarBody): void {
-    if (body.hostId !== 0) {
+    if (body.hostKind === 'npc') {
       return
     }
     body.trail.push({ x: body.x, y: body.y })
@@ -710,11 +828,200 @@ export class StellarWorld {
     }
   }
 
+  private resolveMoonCapture(): void {
+    for (const body of this.bodies) {
+      if (body.bound || body.kind === 'planet' || body.kind === 'moon') {
+        continue
+      }
+      const planet = this.findMoonHost(body)
+      if (!planet) {
+        continue
+      }
+      this.bindMoon(body, planet)
+    }
+  }
+
+  private findMoonHost(body: StellarBody): StellarBody | null {
+    let bestPlanet: StellarBody | null = null
+    let bestDistance = Number.POSITIVE_INFINITY
+    for (const planet of this.bodies) {
+      if (planet.kind !== 'planet' || planet.mass < config.moonHostMass) {
+        continue
+      }
+      if (this.moonCountOf(planet.id) >= config.moonMaxCount) {
+        continue
+      }
+      const distance = Math.hypot(body.x - planet.x, body.y - planet.y)
+      if (distance < planet.radius + body.radius + 2 || distance > this.moonCaptureRadius(planet)) {
+        continue
+      }
+      const relVx = body.vx - planet.vx
+      const relVy = body.vy - planet.vy
+      const energy = 0.5 * (relVx * relVx + relVy * relVy)
+        - config.gravityConstant * planet.mass / Math.sqrt(distance * distance + config.moonSoftening)
+      if (energy >= 18) {
+        continue
+      }
+      if (distance < bestDistance) {
+        bestDistance = distance
+        bestPlanet = planet
+      }
+    }
+    return bestPlanet
+  }
+
+  private tryCaptureMoonOnContact(keeper: StellarBody, eaten: StellarBody): boolean {
+    if (keeper.kind !== 'planet' || eaten.kind === 'planet' || eaten.kind === 'moon') {
+      return false
+    }
+    if (keeper.mass < config.moonHostMass || this.moonCountOf(keeper.id) >= config.moonMaxCount) {
+      return false
+    }
+    this.bindMoon(eaten, keeper)
+    return true
+  }
+
+  private bindMoon(body: StellarBody, planet: StellarBody): void {
+    const relX = body.x - planet.x
+    const relY = body.y - planet.y
+    const radius = Math.max(planet.radius + body.radius + 6, Math.hypot(relX, relY))
+    const angle = Math.atan2(relY, relX)
+    body.kind = 'moon'
+    body.bound = true
+    body.hostKind = 'planet'
+    body.hostId = planet.id
+    body.relX = Math.cos(angle) * radius
+    body.relY = Math.sin(angle) * radius
+    body.relVx = body.vx - planet.vx
+    body.relVy = body.vy - planet.vy
+    body.orbitTime = 0
+    body.x = planet.x + body.relX
+    body.y = planet.y + body.relY
+    this.settleBoundOrbit(body, planet.mass, 0.72, true)
+    this.pushEffect('moon', body.x, body.y, '#c4b5fd')
+    this.pushNotice('行星捕获了一颗卫星')
+  }
+
+  private moonCaptureRadius(planet: StellarBody): number {
+    return planet.radius * config.moonCaptureScale + config.moonCapturePadding
+  }
+
+  private moonCountOf(planetId: number): number {
+    return this.bodies.filter((body) => body.kind === 'moon' && body.hostKind === 'planet' && body.hostId === planetId).length
+  }
+
+  private clampAllPlanets(): void {
+    for (const body of this.bodies) {
+      if (body.kind === 'planet') {
+        this.clampPlanetMass(body)
+      }
+    }
+  }
+
+  private clampPlanetMass(body: StellarBody): void {
+    if (body.kind !== 'planet') {
+      return
+    }
+    const hostMass = body.hostKind === 'npc'
+      ? (this.npcStars.find((npcStar) => npcStar.id === body.hostId)?.mass ?? this.star.mass)
+      : this.star.mass
+    const massCap = stellarPlanetMassCap(hostMass)
+    if (body.mass <= massCap) {
+      return
+    }
+    body.mass = massCap
+    body.radius = stellarBodyRadius(body.mass)
+  }
+
+  private releaseBody(body: StellarBody): void {
+    const host = this.hostOf(body)
+    body.bound = false
+    body.hostKind = 'star'
+    body.hostId = 0
+    body.orbitTime = 0
+    if (body.kind === 'moon') {
+      body.kind = body.mass >= config.planetMass ? 'planet' : 'asteroid'
+    }
+    if (host) {
+      body.vx = host.vx + body.relVx
+      body.vy = host.vy + body.relVy
+    }
+  }
+
+  private releaseMoonsOf(planetId: number): void {
+    for (const body of this.bodies) {
+      if (body.hostKind === 'planet' && body.hostId === planetId) {
+        this.releaseBody(body)
+      }
+    }
+  }
+
+  private updateEffects(dt: number): void {
+    for (let index = this.effects.length - 1; index >= 0; index--) {
+      this.effects[index].age += dt
+      if (this.effects[index].age >= this.effects[index].life) {
+        this.effects.splice(index, 1)
+      }
+    }
+    if (this.noticeLife > 0) {
+      this.noticeLife = Math.max(0, this.noticeLife - dt)
+      if (this.noticeLife === 0) {
+        this.notice = ''
+      }
+    }
+  }
+
+  private pushEffect(kind: StellarEffect['kind'], x: number, y: number, color: string): void {
+    this.effects.push({
+      kind,
+      x,
+      y,
+      age: 0,
+      life: config.effectLife,
+      color,
+    })
+  }
+
+  private pushNotice(text: string): void {
+    this.notice = text
+    this.noticeLife = 2.2
+  }
+
+  private recordMilestones(silent = false): void {
+    if (this.planetCount >= 1) {
+      this.unlockMilestone('诞生第一颗行星', silent)
+    }
+    if (this.moonCount >= 1) {
+      this.unlockMilestone('形成第一颗卫星', silent)
+    }
+    if (this.planetCount >= 5) {
+      this.unlockMilestone('拥有五颗行星的星系', silent)
+    }
+    if (this.star.mass >= 200) {
+      this.unlockMilestone('成为成熟恒星', silent)
+    }
+  }
+
+  private unlockMilestone(text: string, silent = false): void {
+    if (this.milestones.has(text)) {
+      return
+    }
+    this.milestones.add(text)
+    if (silent) {
+      return
+    }
+    this.pushNotice(text)
+    this.pushEffect('evolve', this.star.x, this.star.y, '#fde68a')
+  }
+
   private hostOf(body: StellarBody): { x: number; y: number; vx: number; vy: number; mass: number } | null {
-    if (body.hostId === 0) {
+    if (body.hostKind === 'star') {
       return this.star
     }
-    return this.npcStars.find((npcStar) => npcStar.id === body.hostId) ?? null
+    if (body.hostKind === 'npc') {
+      return this.npcStars.find((npcStar) => npcStar.id === body.hostId) ?? null
+    }
+    return this.bodies.find((planet) => planet.id === body.hostId) ?? null
   }
 
   private hostVelocityX(body: StellarBody): number {

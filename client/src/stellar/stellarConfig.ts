@@ -1,5 +1,6 @@
 export type StellarMaterial = 'rock' | 'ice' | 'gas' | 'metal'
-export type StellarBodyKind = 'asteroid' | 'planet' | 'star'
+export type StellarBodyKind = 'asteroid' | 'planet' | 'star' | 'moon'
+export type StellarHostKind = 'star' | 'npc' | 'planet'
 export type StellarAccretionMode = 'absorb' | 'preserve'
 
 export interface StellarComposition {
@@ -30,9 +31,17 @@ export const STELLAR_CONFIG = {
   thrustDrain: 0.26,
   collapseMass: 720,
   planetMass: 32,
+  planetMassStarRatio: 0.46,
   boundOrbitSeconds: 3.2,
   orbitSettleBlend: 0.018,
   captureSettleBlend: 0.42,
+  moonHostMass: 34,
+  moonCapturePadding: 20,
+  moonCaptureScale: 3.6,
+  moonSoftening: 10,
+  moonMaxCount: 3,
+  moonSettleBlend: 0.1,
+  effectLife: 0.72,
   seedPlanetCount: 3,
   nearbyRadius: 1300,
   nearbyFreeTarget: 16,
@@ -166,4 +175,15 @@ export function stellarCircularSpeed(starMass: number, radius: number): number {
   const softened = safeRadius * safeRadius + STELLAR_CONFIG.softening
   const acceleration = STELLAR_CONFIG.gravityConstant * starMass / softened
   return Math.sqrt(acceleration * safeRadius)
+}
+
+export function stellarMoonCircularSpeed(planetMass: number, radius: number): number {
+  const safeRadius = Math.max(1, radius)
+  const softened = safeRadius * safeRadius + STELLAR_CONFIG.moonSoftening
+  const acceleration = STELLAR_CONFIG.gravityConstant * planetMass / softened
+  return Math.sqrt(acceleration * safeRadius)
+}
+
+export function stellarPlanetMassCap(starMass: number): number {
+  return Math.max(STELLAR_CONFIG.planetMass, starMass * STELLAR_CONFIG.planetMassStarRatio)
 }

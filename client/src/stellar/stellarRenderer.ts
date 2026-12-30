@@ -29,7 +29,11 @@ export function renderStellar(
     if (!body.bound || body.trail.length < 2) {
       continue
     }
-    context.strokeStyle = body.kind === 'planet' ? 'rgba(147, 197, 253, 0.35)' : 'rgba(148, 163, 184, 0.22)'
+    context.strokeStyle = body.kind === 'planet'
+      ? 'rgba(147, 197, 253, 0.35)'
+      : body.kind === 'moon'
+        ? 'rgba(196, 181, 253, 0.4)'
+        : 'rgba(148, 163, 184, 0.22)'
     context.lineWidth = 1 / viewScale
     context.beginPath()
     context.moveTo(body.trail[0].x, body.trail[0].y)
@@ -42,7 +46,9 @@ export function renderStellar(
   for (const body of world.bodies) {
     const color = body.kind === 'planet'
       ? (STELLAR_PLANET_COLOR[body.planetType] ?? '#9a8c83')
-      : STELLAR_MATERIAL_COLOR[body.material]
+      : body.kind === 'moon'
+        ? '#ddd6fe'
+        : STELLAR_MATERIAL_COLOR[body.material]
     context.fillStyle = color
     context.beginPath()
     context.arc(body.x, body.y, body.radius, 0, Math.PI * 2)
@@ -78,5 +84,33 @@ export function renderStellar(
   context.beginPath()
   context.arc(world.star.x, world.star.y, world.star.radius, 0, Math.PI * 2)
   context.fill()
+
+  for (const effect of world.effects) {
+    const progress = Math.min(1, effect.age / effect.life)
+    const ringRadius = 10 + progress * (effect.kind === 'absorb' ? 46 : 34)
+    context.globalAlpha = 1 - progress
+    context.strokeStyle = effect.color
+    context.lineWidth = (effect.kind === 'capture' || effect.kind === 'moon' ? 2.4 : 3.2) / viewScale
+    context.beginPath()
+    context.arc(effect.x, effect.y, ringRadius, 0, Math.PI * 2)
+    context.stroke()
+    if (effect.kind === 'absorb' || effect.kind === 'evolve') {
+      context.beginPath()
+      context.arc(effect.x, effect.y, ringRadius * 0.55, 0, Math.PI * 2)
+      context.stroke()
+    }
+    for (let spark = 0; spark < 6; spark++) {
+      const angle = spark * Math.PI / 3 + progress * 1.8
+      const sparkDistance = ringRadius * (0.35 + progress * 0.7)
+      context.fillStyle = effect.color
+      context.fillRect(
+        effect.x + Math.cos(angle) * sparkDistance,
+        effect.y + Math.sin(angle) * sparkDistance,
+        2 / viewScale,
+        2 / viewScale,
+      )
+    }
+  }
+  context.globalAlpha = 1
   context.restore()
 }
