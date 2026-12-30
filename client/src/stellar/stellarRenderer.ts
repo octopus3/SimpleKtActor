@@ -6,27 +6,31 @@ export function renderStellar(
   world: StellarWorld,
   width: number,
   height: number,
+  viewScale: number,
 ): void {
   context.fillStyle = '#050814'
   context.fillRect(0, 0, width, height)
-  context.save()
-  context.translate(width / 2 - world.star.x, height / 2 - world.star.y)
 
   context.fillStyle = '#9db8e8'
   for (let index = 0; index < 180; index++) {
-    const x = ((index * 137.5 + world.star.x * 0.02) % 2200) - 1100
-    const y = ((index * 89.3 + world.star.y * 0.02) % 1600) - 800
+    const x = ((index * 137.5 + world.star.x * 0.02) % (width + 80)) - 40
+    const y = ((index * 89.3 + world.star.y * 0.02) % (height + 80)) - 40
     context.globalAlpha = 0.25 + (index % 5) * 0.08
-    context.fillRect(world.star.x + x, world.star.y + y, index % 4 === 0 ? 2 : 1, index % 4 === 0 ? 2 : 1)
+    context.fillRect(x, y, index % 4 === 0 ? 2 : 1, index % 4 === 0 ? 2 : 1)
   }
   context.globalAlpha = 1
+
+  context.save()
+  context.translate(width / 2, height / 2)
+  context.scale(viewScale, viewScale)
+  context.translate(-world.star.x, -world.star.y)
 
   for (const body of world.bodies) {
     if (!body.bound || body.trail.length < 2) {
       continue
     }
     context.strokeStyle = body.kind === 'planet' ? 'rgba(147, 197, 253, 0.35)' : 'rgba(148, 163, 184, 0.22)'
-    context.lineWidth = 1
+    context.lineWidth = 1 / viewScale
     context.beginPath()
     context.moveTo(body.trail[0].x, body.trail[0].y)
     for (const point of body.trail) {

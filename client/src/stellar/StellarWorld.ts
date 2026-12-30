@@ -70,6 +70,8 @@ export class StellarWorld {
   braking = false
   private nextId = 1
   private accumulator = 0
+  private refreshElapsed = 0
+  private planetElapsed = 0
   private readonly random: () => number
 
   constructor(seed = 1) {
@@ -95,6 +97,10 @@ export class StellarWorld {
 
   get boundCount(): number {
     return this.bodies.filter((body) => body.bound).length
+  }
+
+  get nearbyFreeCount(): number {
+    return this.bodies.filter((body) => !body.bound && this.distanceToStar(body) <= config.nearbyRadius).length
   }
 
   update(frameTime: number): void {
@@ -133,6 +139,8 @@ export class StellarWorld {
         bound: false,
       }))
     }
+    this.spawnFreePlanet()
+    this.spawnFreePlanet()
   }
 
   private spawnBound(relX: number, relY: number, mass: number, material: StellarMaterial, direction: number): void {
@@ -200,6 +208,7 @@ export class StellarWorld {
     this.resolveCollisions()
     this.resolveAccretion(dt)
     this.syncBoundWorld()
+    this.refreshResources(dt)
     this.updateEnergy(dt)
     this.peakMass = Math.max(this.peakMass, this.star.mass)
     if (this.star.energy <= 0) {
@@ -417,6 +426,92 @@ export class StellarWorld {
     this.star.radius = stellarStarRadius(this.star.mass)
     this.star.energy = Math.min(100, this.star.energy + (STELLAR_MATERIAL_GAIN[body.material] ?? 2))
     this.absorbedCount++
+  }
+
+  private refreshResources(dt: number): void {
+    this.cullDistantBodies()
+    this.refreshElapsed += dt
+    this.planetElapsed += dt
+    if (this.refreshElapsed >= config.refreshInterval) {
+      this.refreshElapsed = 0
+      let missing = config.nearbyFreeTarget - this.nearbyFreeCount
+      const freeCount = this.bodies.filter((body) => !body.bound).length
+      missing = Math.min(missing, config.maxFreeBodies - freeCount, 8)
+      for (let index = 0; index < missing; index++) {
+        this.spawnDrift()
+      }
+    }
+    if (this.planetElapsed >= config.planetSpawnInterval) {
+      this.planetElapsed = 0
+      const nearbyPlanets = this.bodies.filter((body) => (
+        !body.bound && body.mass >= config.planetMass && this.distanceToStar(body) <= config.nearbyRadius
+      )).length
+      if (nearbyPlanets < config.nearbyPlanetTarget) {
+        this.spawnFreePlanet()
+      }
+    }
+  }
+
+  private spawnDrift(): void {
+    const angle = this.spawnAngle()
+    const distance = config.spawnMinRadius + this.random() * (config.spawnMaxRadius - config.spawnMinRadius)
+    const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
+    const mass = 4 + this.random() * 14
+    const radius = distance
+    const circular = stellarCircularSpeed(this.star.mass, radius)
+    const tangent = (this.random() < 0.5 ? -1 : 1) * circular * (0.45 + this.random() * 0.5)
+    const inward = (this.random() - 0.5) * 16
+    this.bodies.push(this.createBody({
+      kind: 'asteroid',
+      material,
+      mass,
+      x: this.star.x + Math.cos(angle) * distance,
+      y: this.star.y + Math.sin(angle) * distance,
+      vx: this.star.vx + Math.cos(angle) * inward - Math.sin(angle) * tangent,
+      vy: this.star.vy + Math.sin(angle) * inward + Math.cos(angle) * tangent,
+      bound: false,
+    }))
+  }
+
+  private spawnFreePlanet(): void {
+    const angle = this.spawnAngle()
+    const distance = 380 + this.random() * 220
+    const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
+    const mass = config.planetMass + 8 + this.random() * 28
+    const direction = this.random() < 0.5 ? -1 : 1
+    const speed = stellarCircularSpeed(this.star.mass, distance) * direction * (0.86 + this.random() * 0.16)
+    this.bodies.push(this.createBody({
+      kind: 'asteroid',
+      material,
+      mass,
+      x: this.star.x + Math.cos(angle) * distance,
+      y: this.star.y + Math.sin(angle) * distance,
+      vx: this.star.vx - Math.sin(angle) * speed,
+      vy: this.star.vy + Math.cos(angle) * speed,
+      bound: false,
+    }))
+  }
+
+  private spawnAngle(): number {
+    const speed = Math.hypot(this.star.vx, this.star.vy)
+    if (speed < 24) {
+      return this.random() * Math.PI * 2
+    }
+    const heading = Math.atan2(this.star.vy, this.star.vx)
+    return heading + (this.random() - 0.5) * 1.8
+  }
+
+  private cullDistantBodies(): void {
+    for (let index = this.bodies.length - 1; index >= 0; index--) {
+      const body = this.bodies[index]
+      if (!body.bound && this.distanceToStar(body) > config.despawnRadius) {
+        this.bodies.splice(index, 1)
+      }
+    }
+  }
+
+  private distanceToStar(body: StellarBody): number {
+    return Math.hypot(body.x - this.star.x, body.y - this.star.y)
   }
 
   private updateEnergy(dt: number): void {

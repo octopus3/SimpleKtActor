@@ -28,6 +28,7 @@
             <span>环绕 {{ hud.boundCount }}</span>
             <span>行星 {{ hud.planetCount }}</span>
             <span>已吸收 {{ hud.absorbedCount }}</span>
+            <span>附近物质 {{ hud.nearbyFreeCount }}</span>
           </div>
         </div>
         <div class="panel-section">
@@ -38,7 +39,7 @@
           </button>
         </div>
         <div class="panel-section">
-          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。靠近恒星表面的物质仍会被吸收。</div>
+          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。飞过的区域会继续刷出可吸收的陨石，以及速度合适、可以捕获的较大天体。</div>
         </div>
         <div v-if="hud.ended" class="panel-section">
           <h3 class="section-title">本局结束</h3>
@@ -53,6 +54,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { STELLAR_CONFIG, stellarTargetViewScale } from '../../stellar/stellarConfig'
 import { StellarWorld } from '../../stellar/StellarWorld'
 import { renderStellar } from '../../stellar/stellarRenderer'
 
@@ -65,6 +67,7 @@ const hud = reactive({
   boundCount: 0,
   planetCount: 0,
   absorbedCount: 0,
+  nearbyFreeCount: 0,
   mode: 'preserve' as 'absorb' | 'preserve',
   ended: false,
   endReason: '',
@@ -76,6 +79,7 @@ let world = new StellarWorld(Date.now() % 100000)
 let animationId = 0
 let previousTime = 0
 let hudElapsed = 0
+let viewScale = 1
 
 function syncHud(): void {
   hud.mass = world.star.mass.toFixed(1)
@@ -84,6 +88,7 @@ function syncHud(): void {
   hud.boundCount = world.boundCount
   hud.planetCount = world.planetCount
   hud.absorbedCount = world.absorbedCount
+  hud.nearbyFreeCount = world.nearbyFreeCount
   hud.mode = world.mode
   hud.ended = world.ended
   hud.endReason = world.endReason
@@ -122,8 +127,8 @@ function aimAt(event: PointerEvent): void {
   if (!point || !canvas) {
     return
   }
-  world.targetX = world.star.x + (point.x - canvas.width / 2)
-  world.targetY = world.star.y + (point.y - canvas.height / 2)
+  world.targetX = world.star.x + (point.x - canvas.width / 2) / viewScale
+  world.targetY = world.star.y + (point.y - canvas.height / 2) / viewScale
 }
 
 function onPointerMove(event: PointerEvent): void {
@@ -171,13 +176,43 @@ function toggleMode(): void {
 
 function restart(): void {
   world = new StellarWorld(Date.now() % 100000)
+  viewScale = currentTargetScale()
   syncHud()
+}
+
+function cameraFocusRadius(): number {
+  const starRadius = world.star.radius
+  let radius = starRadius * STELLAR_CONFIG.cameraFocusStarMultiple
+  const nearLimit = Math.max(
+    starRadius * STELLAR_CONFIG.cameraNearOrbitMultiple,
+    STELLAR_CONFIG.cameraNearOrbitRadius,
+  )
+  for (const body of world.bodies) {
+    if (!body.bound) {
+      continue
+    }
+    const distance = Math.hypot(body.relX, body.relY) + body.radius
+    if (distance <= nearLimit) {
+      radius = Math.max(radius, distance)
+    }
+  }
+  return radius
+}
+
+function currentTargetScale(): number {
+  const canvas = canvasRef.value
+  if (!canvas) {
+    return 1
+  }
+  return stellarTargetViewScale(world.star.radius, cameraFocusRadius(), canvas.width, canvas.height)
 }
 
 function frame(now: number): void {
   const delta = previousTime ? (now - previousTime) / 1000 : 0
   previousTime = now
   world.update(delta)
+  const targetScale = currentTargetScale()
+  viewScale += (targetScale - viewScale) * Math.min(1, delta * STELLAR_CONFIG.viewScaleLerp)
   hudElapsed += delta
   if (hudElapsed >= 0.1) {
     hudElapsed = 0
@@ -186,13 +221,14 @@ function frame(now: number): void {
   const canvas = canvasRef.value
   const context = canvas?.getContext('2d')
   if (canvas && context) {
-    renderStellar(context, world, canvas.width, canvas.height)
+    renderStellar(context, world, canvas.width, canvas.height, viewScale)
   }
   animationId = requestAnimationFrame(frame)
 }
 
 onMounted(() => {
   resizeCanvas()
+  viewScale = currentTargetScale()
   syncHud()
   window.addEventListener('resize', resizeCanvas)
   window.addEventListener('keydown', onKeyDown)

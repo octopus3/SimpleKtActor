@@ -32,8 +32,49 @@ export const STELLAR_CONFIG = {
   planetMass: 32,
   boundOrbitSeconds: 4,
   seedOrbitCount: 16,
-  seedDriftCount: 48,
+  seedDriftCount: 72,
+  nearbyRadius: 1300,
+  nearbyFreeTarget: 78,
+  spawnMinRadius: 240,
+  spawnMaxRadius: 1180,
+  despawnRadius: 2300,
+  maxFreeBodies: 130,
+  refreshInterval: 0.28,
+  planetSpawnInterval: 5.5,
+  nearbyPlanetTarget: 2,
+  starScreenMinRadiusRatio: 0.034,
+  starScreenMaxRadiusRatio: 0.085,
+  glowScreenRadiusRatio: 0.2,
+  systemScreenRadiusRatio: 0.47,
+  cameraFocusStarMultiple: 8,
+  cameraMinFrameRadius: 210,
+  cameraNearOrbitMultiple: 16,
+  cameraNearOrbitRadius: 280,
+  minViewScale: 0.18,
+  maxViewScale: 1.15,
+  viewScaleLerp: 2.2,
 } as const
+
+/** 按恒星半径和附近轨道做相对缩放：保留可玩视场，并在恒星变大时限制屏幕占比。 */
+export function stellarTargetViewScale(starRadius: number, systemRadius: number, width: number, height: number): number {
+  const shortSide = Math.max(1, Math.min(width, height))
+  const safeStarRadius = Math.max(1, starRadius)
+  const minStarScale = (shortSide * STELLAR_CONFIG.starScreenMinRadiusRatio) / safeStarRadius
+  const maxStarScale = (shortSide * STELLAR_CONFIG.starScreenMaxRadiusRatio) / safeStarRadius
+  const glowScale = (shortSide * STELLAR_CONFIG.glowScreenRadiusRatio) / (safeStarRadius * 2.6)
+  const frameRadius = Math.max(
+    STELLAR_CONFIG.cameraMinFrameRadius,
+    safeStarRadius * STELLAR_CONFIG.cameraFocusStarMultiple,
+    systemRadius,
+  )
+  const systemScale = (shortSide * STELLAR_CONFIG.systemScreenRadiusRatio) / Math.max(1, frameRadius)
+  const framedStarScale = Math.max(systemScale, Math.min(minStarScale, systemScale * 1.12))
+  const viewScale = Math.min(STELLAR_CONFIG.maxViewScale, maxStarScale, glowScale, framedStarScale)
+  return Math.min(
+    STELLAR_CONFIG.maxViewScale,
+    Math.max(STELLAR_CONFIG.minViewScale, viewScale),
+  )
+}
 
 export const STELLAR_MATERIAL_GAIN: Record<StellarMaterial, number> = {
   rock: 2.2,
