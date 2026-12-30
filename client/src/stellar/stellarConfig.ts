@@ -56,24 +56,23 @@ export const STELLAR_CONFIG = {
   resourceTideCount: 18,
   seedPlanetCount: 3,
   nearbyRadius: 1300,
-  nearbyFreeTarget: 40,
-  nearbySpawnMinRadius: 108,
-  nearbySpawnMaxRadius: 560,
-  nearbySpawnCloseChance: 0.42,
-  nearbySpawnCloseMaxRadius: 240,
-  inboundSpawnMinRadius: 760,
-  inboundSpawnMaxRadius: 1120,
-  inboundSpeedMin: 16,
-  inboundSpeedMax: 32,
-  inboundPlanetChance: 0.08,
-  nearbyAsteroidChance: 0.74,
-  despawnRadius: 2400,
+  outerFreeTarget: 36,
+  resourceBeltPadding: 150,
+  resourceBeltWidth: 280,
+  inboundPadding: 500,
+  inboundWidth: 340,
+  inboundPlanetChance: 0.1,
+  beltAsteroidChance: 0.78,
+  despawnRadius: 2800,
   maxFreeBodies: 72,
-  refreshInterval: 0.22,
+  refreshInterval: 0.24,
   refreshBurstCount: 2,
-  npcSystemCount: 4,
-  npcSpawnMinRadius: 1180,
-  npcSpawnMaxRadius: 1960,
+  npcSystemCount: 5,
+  npcSpawnPadding: 760,
+  npcSpawnWidth: 820,
+  captureSpeedMinRatio: 0.2,
+  captureSpeedMaxRatio: 1.92,
+  captureTangentMinRatio: 0.16,
   npcPlanetMinCount: 2,
   npcPlanetMaxCount: 4,
   starAbsorbPadding: 10,
@@ -139,6 +138,19 @@ export const STELLAR_PLANET_COLOR: Record<string, string> = {
 
 export function stellarStarRadius(mass: number): number {
   return Math.max(13, Math.sqrt(mass) * 1.45)
+}
+
+/** 捕获环随恒星质量和半径外扩，避免后期恒星变大后可捕获带被挤没。 */
+export function stellarCaptureRange(starMass: number, starRadius: number): number {
+  return Math.max(
+    STELLAR_CONFIG.captureRange,
+    starRadius * 14 + 180,
+    Math.sqrt(Math.max(1, starMass)) * 28,
+  )
+}
+
+export function stellarGravityRange(starMass: number, starRadius: number): number {
+  return Math.max(STELLAR_CONFIG.gravityRange, stellarCaptureRange(starMass, starRadius) + 340)
 }
 
 export function stellarAbsorbEnergy(kind: StellarBodyKind, material: StellarMaterial, mass: number): number {
@@ -207,9 +219,9 @@ export function stellarPlanetMassCap(starMass: number): number {
 }
 
 /** 捕获控制力随轨道半径衰减：内圈更稳，外圈更容易被撞散。 */
-export function stellarOrbitControl(orbitRadius: number, starRadius: number): number {
+export function stellarOrbitControl(orbitRadius: number, starRadius: number, captureRange: number = STELLAR_CONFIG.captureRange): number {
   const inner = starRadius + 100
-  const span = Math.max(1, STELLAR_CONFIG.captureRange - inner)
+  const span = Math.max(1, captureRange - inner)
   const ratio = Math.min(1, Math.max(0, (orbitRadius - inner) / span))
   return 1 - ratio * (1 - STELLAR_CONFIG.orbitControlMin)
 }

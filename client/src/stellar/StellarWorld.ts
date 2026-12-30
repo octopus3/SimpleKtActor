@@ -5,8 +5,10 @@ import {
   classifyStellarPlanet,
   stellarAbsorbEnergy,
   stellarBodyRadius,
+  stellarCaptureRange,
   stellarCircularSpeed,
   stellarComposition,
+  stellarGravityRange,
   stellarMoonCircularSpeed,
   stellarOrbitControl,
   stellarPlanetMassCap,
@@ -157,7 +159,27 @@ export class StellarWorld {
   }
 
   get nearbyFreeCount(): number {
-    return this.bodies.filter((body) => !body.bound && this.distanceToStar(body) <= config.nearbyRadius).length
+    return this.outerFreeCount
+  }
+
+  get outerFreeCount(): number {
+    const inner = this.captureRange
+    const outer = Math.max(config.nearbyRadius, this.captureRange + config.inboundPadding + config.inboundWidth)
+    return this.bodies.filter((body) => {
+      if (body.bound) {
+        return false
+      }
+      const distance = this.distanceToStar(body)
+      return distance > inner && distance <= outer
+    }).length
+  }
+
+  get captureRange(): number {
+    return stellarCaptureRange(this.star.mass, this.star.radius)
+  }
+
+  get gravityRange(): number {
+    return stellarGravityRange(this.star.mass, this.star.radius)
   }
 
   get skillsUnlocked(): boolean {
@@ -189,7 +211,7 @@ export class StellarWorld {
     let absorbed = 0
     for (let index = this.bodies.length - 1; index >= 0; index--) {
       const body = this.bodies[index]
-      if (body.bound || body.kind === 'planet' || body.kind === 'moon' || this.distanceToStar(body) > config.harvestPulseRange) {
+      if (body.bound || body.kind === 'planet' || body.kind === 'moon' || this.distanceToStar(body) > Math.max(config.harvestPulseRange, this.captureRange + 80)) {
         continue
       }
       this.absorbBody(body)
@@ -241,11 +263,11 @@ export class StellarWorld {
   }
 
   private seedIncomingBodies(): void {
-    for (let index = 0; index < 20; index++) {
-      if (index % 4 !== 3) {
-        this.spawnNearbyAsteroid()
+    for (let index = 0; index < 22; index++) {
+      if (index % 3 !== 2) {
+        this.spawnBeltAsteroid()
       } else {
-        this.spawnInboundBody(index % 8 === 0)
+        this.spawnInboundBody(index % 6 === 0)
       }
     }
   }
@@ -258,7 +280,8 @@ export class StellarWorld {
 
   private spawnNpcSystem(presetIndex: number): void {
     const angle = (presetIndex / config.npcSystemCount) * Math.PI * 2 + this.random() * 0.4
-    const distance = config.npcSpawnMinRadius + this.random() * (config.npcSpawnMaxRadius - config.npcSpawnMinRadius)
+    const spawnMinRadius = this.captureRange + config.npcSpawnPadding
+    const distance = spawnMinRadius + this.random() * config.npcSpawnWidth
     const mass = STELLAR_NPC_STAR_MASSES[presetIndex % STELLAR_NPC_STAR_MASSES.length] * (0.92 + this.random() * 0.16)
     const npcStar: StellarNpcStar = {
       id: this.nextNpcId++,
@@ -534,14 +557,14 @@ export class StellarWorld {
       let ax = 0
       let ay = 0
       const starDistance = Math.hypot(this.star.x - body.x, this.star.y - body.y)
-      if (starDistance <= config.gravityRange + this.star.radius) {
+      if (starDistance <= this.gravityRange + this.star.radius) {
         const starPull = this.gravityAcceleration(this.star.x - body.x, this.star.y - body.y, this.star.mass)
         ax += starPull.x
         ay += starPull.y
       }
       for (const npcStar of this.npcStars) {
         const npcDistance = Math.hypot(npcStar.x - body.x, npcStar.y - body.y)
-        if (npcDistance <= config.gravityRange + npcStar.radius) {
+        if (npcDistance <= stellarGravityRange(npcStar.mass, npcStar.radius) + npcStar.radius) {
           const npcPull = this.gravityAcceleration(npcStar.x - body.x, npcStar.y - body.y, npcStar.mass)
           ax += npcPull.x
           ay += npcPull.y
@@ -772,22 +795,22 @@ export class StellarWorld {
     const relX = body.x - this.star.x
     const relY = body.y - this.star.y
     const radius = Math.hypot(relX, relY)
-    if (radius < this.star.radius + body.radius + config.accretionRange || radius > config.captureRange) {
+    if (radius < this.star.radius + body.radius + config.accretionRange || radius > this.captureRange) {
       return false
     }
-    if (this.snapCaptureRadius(radius) > config.captureRange) {
+    if (this.snapCaptureRadius(radius) > this.captureRange) {
       return false
     }
-    const control = stellarOrbitControl(radius, this.star.radius)
     const relVx = body.vx - this.star.vx
     const relVy = body.vy - this.star.vy
-    const energy = 0.5 * (relVx * relVx + relVy * relVy) - config.gravityConstant * this.star.mass / Math.sqrt(radius * radius + config.softening)
-    if (energy >= -18 * (1 - control)) {
+    const relSpeed = Math.hypot(relVx, relVy)
+    const circular = stellarCircularSpeed(this.star.mass, radius)
+    if (relSpeed < circular * config.captureSpeedMinRatio || relSpeed > circular * config.captureSpeedMaxRatio) {
       return false
     }
     const angular = relX * relVy - relY * relVx
-    const angularNeed = 0.28 + (1 - control) * 0.34
-    if (Math.abs(angular) < radius * stellarCircularSpeed(this.star.mass, radius) * angularNeed) {
+    const tangentSpeed = Math.abs(angular) / Math.max(1, radius)
+    if (tangentSpeed < circular * config.captureTangentMinRatio) {
       return false
     }
     return true
@@ -855,33 +878,32 @@ export class StellarWorld {
     }
     this.refreshElapsed = 0
     const freeCount = this.bodies.filter((body) => !body.bound).length
-    if (this.nearbyFreeCount >= config.nearbyFreeTarget || freeCount >= config.maxFreeBodies) {
+    if (this.outerFreeCount >= config.outerFreeTarget || freeCount >= config.maxFreeBodies) {
       return
     }
     const spawnBudget = Math.min(
       config.refreshBurstCount,
       config.maxFreeBodies - freeCount,
-      config.nearbyFreeTarget - this.nearbyFreeCount,
+      config.outerFreeTarget - this.outerFreeCount,
     )
     for (let index = 0; index < spawnBudget; index++) {
-      if (this.random() < config.nearbyAsteroidChance) {
-        this.spawnNearbyAsteroid()
+      if (this.random() < config.beltAsteroidChance) {
+        this.spawnBeltAsteroid()
       } else {
         this.spawnInboundBody(this.random() < config.inboundPlanetChance)
       }
     }
   }
 
-  private spawnNearbyAsteroid(): void {
+  private spawnBeltAsteroid(): void {
     const angle = this.random() * Math.PI * 2
-    const closeSpawn = this.random() < config.nearbySpawnCloseChance
-    const spawnMinRadius = closeSpawn ? config.nearbySpawnMinRadius : config.nearbySpawnCloseMaxRadius
-    const spawnMaxRadius = closeSpawn ? config.nearbySpawnCloseMaxRadius : config.nearbySpawnMaxRadius
-    const distance = spawnMinRadius + this.random() * (spawnMaxRadius - spawnMinRadius)
+    const spawnMinRadius = this.captureRange + config.resourceBeltPadding
+    const distance = spawnMinRadius + this.random() * config.resourceBeltWidth
     const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
     const mass = 4 + this.random() * 11
-    const tangent = (this.random() < 0.5 ? -1 : 1) * (18 + this.random() * 16)
-    const inward = 7 + this.random() * 9
+    const circular = stellarCircularSpeed(this.star.mass, distance)
+    const tangent = (this.random() < 0.5 ? -1 : 1) * circular * (0.42 + this.random() * 0.28)
+    const inward = circular * (0.18 + this.random() * 0.16)
     this.bodies.push(this.createBody({
       kind: 'asteroid',
       material,
@@ -898,11 +920,13 @@ export class StellarWorld {
 
   private spawnInboundBody(asPlanet: boolean): void {
     const angle = this.spawnAngle()
-    const distance = config.inboundSpawnMinRadius + this.random() * (config.inboundSpawnMaxRadius - config.inboundSpawnMinRadius)
+    const spawnMinRadius = this.captureRange + config.inboundPadding
+    const distance = spawnMinRadius + this.random() * config.inboundWidth
     const material = MATERIALS[Math.floor(this.random() * MATERIALS.length)]
     const mass = asPlanet ? config.planetMass + 6 + this.random() * 24 : 4 + this.random() * 12
-    const inboundSpeed = config.inboundSpeedMin + this.random() * (config.inboundSpeedMax - config.inboundSpeedMin)
-    const tangent = (this.random() - 0.5) * 22
+    const circular = stellarCircularSpeed(this.star.mass, distance)
+    const inboundSpeed = circular * (0.28 + this.random() * 0.18)
+    const tangent = (this.random() - 0.5) * circular * 0.7
     const dirX = Math.cos(angle)
     const dirY = Math.sin(angle)
     this.bodies.push(this.createBody({
@@ -1127,9 +1151,9 @@ export class StellarWorld {
     if (body.hostKind === 'planet') {
       const hostPlanet = this.bodies.find((item) => item.id === body.hostId)
       const hostRadius = hostPlanet ? Math.hypot(hostPlanet.relX, hostPlanet.relY) : body.orbitRadius
-      return Math.max(config.orbitControlMin, stellarOrbitControl(hostRadius, this.star.radius) * 0.92)
+      return Math.max(config.orbitControlMin, stellarOrbitControl(hostRadius, this.star.radius, this.captureRange) * 0.92)
     }
-    return stellarOrbitControl(body.orbitRadius || Math.hypot(body.relX, body.relY), this.star.radius)
+    return stellarOrbitControl(body.orbitRadius || Math.hypot(body.relX, body.relY), this.star.radius, this.captureRange)
   }
 
   private knockBodyOffOrbit(bound: StellarBody, hitter: StellarBody): void {

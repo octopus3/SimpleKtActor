@@ -264,6 +264,21 @@ export const useGameStore = defineStore('game', () => {
     }
   })
 
+  function enterLocalHall() {
+    if (!import.meta.env.DEV) {
+      return
+    }
+    lastLoginName.value = '本地试玩'
+    player.value = {
+      nickname: '本地试玩',
+      beans: 1000,
+      score: 1000,
+      sectorId: 1,
+      guildName: '',
+    } as ProtoView<proto.IPlayerBrief>
+    stage.value = 'lobby'
+  }
+
   function resetToLogin(clearKicked = true) {
     replayHistory.close()
     socket.disconnect()
@@ -1485,6 +1500,7 @@ export const useGameStore = defineStore('game', () => {
     isMyTurn,
     showToast,
     resetToLogin,
+    enterLocalHall,
     loginAccount,
     requestSectorList,
     enterSector,

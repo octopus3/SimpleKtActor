@@ -25,12 +25,18 @@ export function renderStellar(
   context.scale(viewScale, viewScale)
   context.translate(-world.star.x, -world.star.y)
 
+  context.strokeStyle = 'rgba(125, 211, 252, 0.18)'
+  context.lineWidth = 1.2 / viewScale
+  context.beginPath()
+  context.arc(world.star.x, world.star.y, world.captureRange, 0, Math.PI * 2)
+  context.stroke()
+
   for (const body of world.bodies) {
     if (!body.bound || body.orbitRadius <= 0) {
       continue
     }
     if (body.hostKind === 'star') {
-      const control = stellarOrbitControl(body.orbitRadius, world.star.radius)
+      const control = stellarOrbitControl(body.orbitRadius, world.star.radius, world.captureRange)
       const alpha = (body.kind === 'planet' ? 0.22 : 0.12) + control * 0.22
       context.strokeStyle = body.kind === 'planet'
         ? `rgba(125, 211, 252, ${alpha.toFixed(3)})`

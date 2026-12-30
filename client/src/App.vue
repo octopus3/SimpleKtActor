@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { proto } from './proto/game_proto'
 import { useGameStore } from './stores/gameStore'
 import { useDdzStore } from './stores/ddzStore'
@@ -55,6 +56,11 @@ import GoRoomView from './components/go/GoRoomView.vue'
 import MobaInviteToast from './components/moba/MobaInviteToast.vue'
 
 const store = useGameStore()
+onMounted(() => {
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('localHall') === '1') {
+    store.enterLocalHall()
+  }
+})
 // 确保各玩法与通用邮件/背包消息监听随应用启动即注册（含断线重连场景）
 useDdzStore()
 useMjStore()

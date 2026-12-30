@@ -87,14 +87,14 @@
             <span>星系财富 {{ hud.systemWealth }}</span>
             <span>外围星系 {{ hud.npcCount }}</span>
             <span>已吸收 {{ hud.absorbedCount }}</span>
-            <span>附近物质 {{ hud.nearbyFreeCount }}</span>
+            <span>外围物质 {{ hud.nearbyFreeCount }}</span>
           </div>
         </div>
         <div class="panel-section">
           <h3 class="section-title">星系规则</h3>
-          <div class="section-desc">只能近距捕获，轨道数量有限。越远的轨道控制力越弱。捕获、撞散后会进入约 1.8 秒冷却，避免同一天体被反复判定。行星互撞可以合并，撞上恒星则会被吸收。</div>
-          <div class="section-desc">吸收模式只吃未捕获的自由物质，不会隔空吃掉轨道行星。质量足够后，可在画面上释放急速吸收和资源潮汐。</div>
-          <div class="section-desc">移动鼠标指定方向，按住左键推进。空格或右键制动。外围恒星系统可被吞噬，质量不足则会被对方吸收。</div>
+          <div class="section-desc">陨石刷在星系外围，飞近捕获环后才能抓。质量变大时，捕获环和飞入速度会一起放大。顺着旋转方向、速度接近轨道速度时更容易捕获。</div>
+          <div class="section-desc">只能在捕获环内捕获，轨道数量有限。越远的轨道控制力越弱。捕获、撞散后会进入约 1.8 秒冷却。行星互撞可以合并，撞上恒星则会被吸收。</div>
+          <div class="section-desc">吸收模式只吃未捕获的自由物质。外围会刷新其他恒星系统。移动鼠标指定方向，按住左键推进。空格或右键制动。</div>
         </div>
       </aside>
     </div>

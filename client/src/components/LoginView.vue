@@ -8,6 +8,7 @@
         <label for="account">棋手账号</label>
         <input id="account" v-model="loginName" class="field" placeholder="输入账号名" autocomplete="username" maxlength="32" />
         <button class="gold-action" :disabled="store.connecting">{{ store.connecting ? '连接中…' : '登录账号' }}</button>
+        <button v-if="isDev" class="link local-hall" type="button" @click="store.enterLocalHall()">本地大厅试玩</button>
       </form>
       <div v-else class="entry">
         <div class="account-line">{{ store.lastLoginName }} <button class="link" @click="store.resetToLogin()">切换账号</button></div>
@@ -34,6 +35,7 @@ import { computed, ref } from 'vue'
 import GameDialog from './GameDialog.vue'
 import { useGameStore } from '../stores/gameStore'
 const store = useGameStore()
+const isDev = import.meta.env.DEV
 const loginName = ref(store.lastLoginName)
 const settings = ref(false), choosing = ref(false), selectedId = ref(0)
 const selected = computed(() => store.sectors.find(s => s.sectorId === selectedId.value) || store.sectors[0])
@@ -54,5 +56,6 @@ h1 { font: 600 clamp(68px,6.4vw,94px)/1.12 var(--display); margin:0; white-space
 .sector-row,.account-line { display:flex;align-items:center;justify-content:space-between; }.sector-row {width:100%;}.sector-row small {color:#c5d4c7;}
 .sector-row i {display:inline-block;width:7px;height:7px;border-radius:50%;background:#85d6a5;margin-right:9px;}
 .link {padding:4px 0;background:none;border:0;border-bottom:1px solid #bfad87;color:#efdfbb;}
+.local-hall {justify-self:center;margin-top:4px;}
 @media(max-width:650px){.login-scene{background-position:66% center}.cover{width:min(310px,86vw)}.wordmark .seal{position:static;transform:none;margin-left:4px}}
 </style>
